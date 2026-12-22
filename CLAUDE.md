@@ -26,6 +26,16 @@ Un sitio en español para comparar mortgages, inversiones y ahorro en Estados Un
 - **Sin guiones largos.** Puntos, comas y dos puntos.
 - **Celular primero:** revisa cada página en 375 px de ancho. Nada se sale de la pantalla.
 
+## Cómo crear una página nueva
+1. **Dónde va:** un archivo `.html` en la carpeta de su tema: `mortgages/`, `inversiones/`, `ahorro/` o `guias/`. Nombre corto, en minúsculas, sin tildes y con guiones: `guias/rate-y-apr.html` queda en `/guias/rate-y-apr`. Alfredo decide la estructura y las direcciones, por el SEO. Una página publicada no cambia de dirección sin una redirección en `vercel.json`.
+2. **Qué se copia de `index.html`, sin cambiarlo:** los enlaces de letras, íconos y estilos del `<head>`, el dibujo del logo que está al principio del `<body>`, el menú, el pie y la franja de prueba. En la página nueva, los enlaces del menú y del pie llevan `/` adelante: `/#comparar`. El script del home no se copia entero: solo la parte que la página use.
+3. **Qué se escribe para cada página:** `<title>`, descripción, `og:title`, `og:description` y `og:url`. Un solo `<h1>`.
+4. **El orden de una guía:** la respuesta en la primera frase, el dato con su fecha y su ejemplo, la explicación, la tabla o la calculadora si ayuda, el autor (`.autor`), las fuentes y la nota de que es información, no asesoría personal.
+5. **El orden de un comparativo:** el título, con qué dato se ordena y la fecha, el aviso de quién nos paga arriba de la tabla (`.aviso`), la tabla (`.comparar`), cómo leerla y las fuentes.
+6. **Las piezas:** se usan las de `marca/piezas.html` y las del home, con su misma clase. El texto corrido va en líneas de hasta 70 letras. Todavía no hay una plantilla aprobada de guía ni de comparativo: la primera página de cada tipo la revisa Leo y queda como modelo.
+7. **Los datos de ejemplo del home** (Lender A, Banco B, las tasas) son inventados. No se copian a otra página ni se citan como reales.
+8. **La franja de prueba:** en una página con datos reales dice "Sitio de prueba. Página en revisión.", porque "Todos los datos son inventados" ya no sería cierto.
+
 ## Cómo se hace un cambio
 1. Crea una rama nueva desde `main`, con un nombre corto: `alfredo/guia-apr` o `leo/menu`.
 2. Haz el cambio y revísalo en el navegador, en computador y en celular.
@@ -33,8 +43,10 @@ Un sitio en español para comparar mortgages, inversiones y ahorro en Estados Un
 4. Revisa la vista previa de Vercel que aparece en el pull request.
 5. Con el visto bueno de la persona, se une a `main`. **Lo que llega a `main` sale en vivo.**
 
-- Nunca subas cambios directo a `main`.
+- `main` tiene candado: GitHub rechaza los cambios directos. Todo entra por pull request.
+- Una sola tarea por rama. Antes de empezar, trae lo último de `main`.
 - Los cambios de contenido los aprueba Alfredo. Los de diseño (estilos, logo, colores, piezas, menú) los aprueba Leo.
+- Un cambio de contenido no toca `estilos/`, `marca/` ni el menú. Si hace falta, va en otro pull request para Leo.
 - Si se une algo por error, avisa y revierte el pull request.
 
 ## Mientras sea un sitio de prueba
