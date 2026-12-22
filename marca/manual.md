@@ -26,6 +26,7 @@ Versión 2.2, 2026-12-22. **En revisión: falta el visto bueno de Alfredo.** La 
 - **Un solo color:** todo blanco o todo noche petróleo.
 - **Cómo está hecho:** Bricolage Grotesque 700, con su dibujo para tamaños chicos (opsz 20). Solo se usa en el logo. La "y" va al 88%. La A del símbolo va calada en el círculo y deja ver el fondo, con más aire abajo. En E1 y J1, "Invierte" y "y Ahorra" miden el mismo ancho. En J1 el símbolo mide tres cuartos del ancho del nombre.
 - **Espacio libre:** el ancho de una A del nombre por cada lado.
+- **Pestaña del navegador y foto de perfil:** el símbolo S, redondo. En la pestaña, con fondo transparente. Círculo noche petróleo `#0A3744` y A turquesa suave `#A7E5EC`, 8% más grande que en el logo. El ícono del iPhone usa los mismos colores en un cuadrado lleno.
 - **Tamaño mínimo:** A1 160 px de ancho, E1 110 px, J1 64 px, S 32 px (16 px solo en la pestaña).
 - **No se hace:** estirarlo, inclinarlo, quitarle el símbolo, ponerle otro color, escribirlo con otra letra ni sacar la A del círculo.
 - **Archivos:** `logo/svg/` para web y diseño, `logo/png/` para redes y documentos.
