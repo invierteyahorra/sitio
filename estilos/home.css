@@ -86,3 +86,8 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; background:var(--no
   .pie { padding-top:40px; } .pie .cols { gap:26px 20px; } .pie a { padding:9px 0; min-height:44px; font-size:16.5px; }
 }
 @media (max-width:350px) { .campos { gap:10px; } .calc .campo label { font-size:13.5px; } .campo input,.campo select { font-size:16px; padding-left:11px; } .campo select { padding-right:34px; background-position:right 11px center; } }
+
+/* logo A1: simbolo antes del nombre */
+.menu .logo,.pie .logo { height:auto; flex:none; }
+@media (max-width:760px) { .menu .logo { width:196px; } }
+@media (max-width:350px) { .menu .logo { width:180px; } }
