@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invierte y Ahorra · Manual de marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500&display=swap" rel="stylesheet">
+<style>
+  :root { --tinta:#0A3744; --papel:#fff; --fondo:#FBF8F1; --gris:#52666C; --linea:#E3DDCF; --serif:Literata, Georgia, "Times New Roman", serif; --sans:Archivo, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--fondo); color:var(--tinta); font-family:var(--sans); line-height:1.5; font-size:16px; }
+  .marco { display:grid; grid-template-columns:230px 1fr; max-width:1240px; margin:0 auto; }
+  nav { position:sticky; top:0; align-self:start; height:100vh; overflow:auto; padding:28px 18px; border-right:1px solid var(--linea); }
+  nav .marca { display:flex; align-items:center; gap:9px; font-family:var(--serif); font-weight:600; font-size:17px; margin-bottom:4px; }
+  nav .sub { font-size:12px; color:var(--gris); margin-bottom:22px; }
+  nav a { white-space:nowrap; display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--tinta); text-decoration:none; padding:7px 4px; border-radius:6px; font-size:14px; }
+  nav a:hover { background:#F2ECDD; }
+  main { padding:36px 36px 90px; min-width:0; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:36px; margin:0 0 6px; letter-spacing:-.01em; }
+  .bajada { color:var(--gris); max-width:660px; margin:0 0 14px; }
+  .leyenda { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--gris); margin-bottom:30px; }
+  section { background:var(--papel); border:1px solid var(--linea); border-radius:14px; padding:28px; margin-bottom:24px; scroll-margin-top:16px; }
+  .cab { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+  .num { font-size:13px; font-weight:700; color:var(--gris); }
+  h2 { font-family:var(--serif); font-weight:600; font-size:25px; margin:0; }
+  h3 { font-size:13px; letter-spacing:.07em; text-transform:uppercase; color:var(--gris); font-weight:600; margin:26px 0 10px; }
+  p { margin:0 0 12px; max-width:720px; }
+  .chip { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; border-radius:20px; white-space:nowrap; }
+  .ok { background:var(--tinta); color:#fff; }
+  .curso { background:#fff; color:var(--tinta); border:1.5px solid var(--tinta); }
+  .pend { background:#fff; color:var(--gris); border:1.5px dashed #aaa; }
+  table { border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums lining-nums; }
+  th { text-align:left; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--gris); font-weight:600; padding:8px 10px; border-bottom:2px solid var(--tinta); }
+  td { padding:10px; border-bottom:1px solid var(--linea); vertical-align:top; }
+  td.n, th.n { text-align:right; }
+  td.n { font-weight:600; }
+  td:first-child { font-weight:600; width:30%; }
+  table.datos td:first-child { font-weight:400; width:auto; }
+  .rejilla { display:grid; gap:16px; }
+  .rejilla > * { min-width:0; }
+  .g2 { grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); } .g4 { grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); } .g3 { grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+  .caja { border:1px solid var(--linea); border-radius:10px; padding:30px 16px 18px; display:flex; align-items:center; justify-content:center; gap:14px; min-height:140px; position:relative; }
+  .caja.neg { background:var(--tinta); color:#fff; border-color:var(--tinta); }
+  .rot { position:absolute; top:8px; left:12px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--gris); }
+  .neg .rot { color:#B9C6CA; }
+  .lock { display:flex; align-items:center; gap:13px; }
+  .sim { background:var(--tinta); color:#fff; display:inline-flex; align-items:center; justify-content:center; border-radius:24%; flex:none; }
+  .neg .sim { background:#fff; color:var(--tinta); }
+  .sim.red { border-radius:50%; }
+  .sim { overflow:hidden; } .sim svg { width:100%; height:100%; }
+  .nota { font-size:13px; color:var(--gris); margin-top:10px; }
+  ul { margin:0 0 12px; padding-left:20px; max-width:720px; } li { margin-bottom:5px; }
+  .b4 { display:inline-block; border-radius:50%; background:var(--tinta); color:#fff; flex:none; overflow:hidden; line-height:0; }
+  .b4 svg { width:100%; height:100%; } .b4.inv { background:#fff; color:var(--tinta); }
+  .gp { grid-template-columns:1fr 1fr; } @media (max-width:560px){ .gp { grid-template-columns:1fr; } }
+  .caja.alta { min-height:230px; } .aire { outline:1px dashed #c2185b; line-height:0; display:inline-block; }
+  .mal { position:relative; } .mal::after { content:"No"; position:absolute; top:8px; right:12px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .mini { text-align:center; font-size:13px; color:var(--gris); } .mini > * { display:block; margin:0 auto 10px; color:var(--tinta); } .mini .b4 { color:#fff; }
+  .mins { display:flex; flex-wrap:wrap; gap:36px; align-items:flex-end; justify-content:center; }
+  /* tarjeta de tasa */
+  .tasa { border:1px solid var(--linea); border-radius:14px; padding:22px; }
+  .tasa h4 { font-family:var(--serif); font-weight:600; font-size:20px; margin:0 0 14px; padding-bottom:12px; border-bottom:1px solid var(--linea); }
+  .par { display:grid; grid-template-columns:1fr 1fr; gap:14px 10px; }
+  .eti { font-size:13px; color:var(--gris); }
+  .cifra { font-size:20px; white-space:nowrap; font-weight:600; font-variant-numeric:tabular-nums lining-nums; letter-spacing:-.01em; }
+  .cifra small { font-size:13px; font-weight:500; display:block; }
+  .btn { display:block; text-align:center; margin-top:18px; background:#006580; color:#fff; border-radius:9px; padding:11px; font-weight:600; font-size:14px; }
+  @media (max-width:620px){ .esc > div:nth-child(1) > div { font-size:10vw !important; } .esc > div:nth-child(2) > div { font-size:44px !important; } .esc > div:nth-child(3) > div { font-size:27px !important; } .esc > div:nth-child(4) > div { font-size:22px !important; } }
+  .muestra-serif { font-family:var(--serif); font-weight:600; font-size:34px; line-height:1.12; letter-spacing:-.01em; margin:0 0 10px; }
+  .si { border-left:4px solid var(--tinta); padding:4px 0 4px 14px; margin:8px 0; }
+  .no { border-left:4px dashed #aaa; padding:4px 0 4px 14px; margin:8px 0; color:var(--gris); text-decoration:line-through; text-decoration-color:#bbb; }
+  @media (max-width:900px){ .marco{grid-template-columns:1fr;} nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--linea);} main{padding:24px 16px 70px;} section{padding:20px 16px;} table.datos{display:block;overflow-x:auto;} .g2{grid-template-columns:1fr;}  }
+  #logo .caja:not(.neg) { background:#FBF8F1; }
+  .gama { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; } .gama i { display:block; height:84px; border-radius:10px; border:1px solid #0A37441f; margin-bottom:8px; } .gama b, .gama code { display:block; } .gama span { font-size:14px; color:var(--gris); } code { font-size:13px; }
+  .fondos { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; } .fondos div { border-radius:10px; border:1px solid #0A37441f; padding:14px 16px 18px; font-size:13px; } .fondos .bt { margin-top:10px; }
+  .caja { --a:#006580; } .caja.neg { --a:#A7E5EC; } .caja.uno { --a:currentColor; }
+  .esc { display:grid; gap:18px; } .esc > div { border-bottom:1px solid var(--linea); padding-bottom:16px; } .esc small { display:block; font:500 13px var(--sans); color:var(--gris); margin-bottom:5px; }
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:6px 24px; } .duo .no, .duo .si { margin:4px 0; } #cerrar td:first-child { width:34px; } #cerrar a, #voz a { color:#006580; }
+  @media (max-width:620px){ .duo { grid-template-columns:1fr; } }
+  @media (max-width:620px){ .gama, .fondos { grid-template-columns:1fr 1fr; } }
+  .bt { display:inline-block; font-weight:600; font-size:14px; padding:10px 16px; border-radius:10px; white-space:nowrap; }
+  .barra { display:flex; height:64px; border-radius:10px; overflow:hidden; border:1px solid #0A374433; } .ancha { overflow-x:auto; } .mu { display:inline-block; padding:5px 11px; border-radius:7px; font-weight:600; border:1px solid #0A37441a; white-space:nowrap; }
+  .apl { display:grid; grid-template-columns:1fr 1.45fr 1.2fr; gap:16px; margin:18px 0 22px; align-items:end; } .apl figure { margin:0; } #durazno ~ ul { margin-top:18px; } .apl figcaption { font-size:13px; color:var(--gris); margin-top:8px; }
+  .ap { background:#0A3744; color:#fff; border-radius:12px; overflow:hidden; --a:#A7E5EC; } .ap.cu, .ap.vi, .ap.co > div { padding:18px; display:flex; flex-direction:column; align-items:flex-start; } .ap.cu { aspect-ratio:4/5; } .ap.vi { aspect-ratio:16/9; } .ap svg { flex:none; } .ap b { font:600 21px/1.15 var(--serif); margin-top:auto; } .ap.vi b { font-size:22px; max-width:16ch; } .ap.co b { font-size:19px; margin-top:26px; } .ap.co { background:#fff; border:1px solid var(--linea); } .ap.co > div { background:#0A3744; } .ap.co p { color:#0A3744; font-size:14px; margin:0; padding:16px 18px 22px; }
+  .dz { background:#F7B593; color:#0A3744; font-weight:600; font-size:13px; border-radius:7px; padding:6px 11px; margin-top:13px; }
+  @media (max-width:620px){ .apl { grid-template-columns:1fr; } .ap.cu { aspect-ratio:1; } }
+  .icos { display:flex; flex-wrap:wrap; gap:22px 34px; margin:18px 0; } .icos div { text-align:center; font-size:13px; color:var(--gris); } .icos svg { display:block; margin:0 auto 8px; color:#006580; }
+  .ejc { max-width:330px; border:1.5px solid #0A374430; border-radius:18px; padding:22px 24px 8px; margin:16px 0 20px; background:#FBF8F1; } .ejc .t { display:flex; align-items:center; gap:11px; color:#006580; } .ejc .t b { font:600 23px var(--serif); color:#0A3744; } .ejc p { margin:8px 0 14px; font-size:15px; color:var(--gris); } .ejc .f { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--linea); padding:13px 0; font-weight:600; font-size:16px; }
+  .luz { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0; } .luz div { height:92px; border-radius:12px; border:1px solid #0A374430; display:grid; place-items:center; font-weight:600; font-size:14px; } @media (max-width:620px){ .luz { grid-template-columns:1fr 1fr; } }
+  .osc th { background:#0A3744; color:#fff; border:0; padding:12px 10px; } .osc small { color:var(--gris); font-size:13px; } .sn { margin:5px 0 0; display:inline-block; font-size:12px; padding:3px 8px; border-radius:6px; } .np { background:#D9F1F3; font-size:12px; font-weight:500; border-radius:5px; padding:2px 8px; white-space:nowrap; }
+  .cel { display:block; width:100%; height:auto; border-radius:14px; margin:16px 0 20px; } @media (max-width:620px){ .largo { overflow-x:auto; } .largo .cel { width:900px; max-width:none; } }
+  .gama > div:last-child { grid-column:1/-1; } .sn { white-space:nowrap; } .np { margin-left:3px; } .esc > div:first-child > div { text-wrap:balance; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="b1" viewBox="0 0 1000 128.302"><path fill="currentColor" d="M0 107.134L0 19.406L19.44 19.406L19.44 107.134ZM33.483 107.134L33.483 65.137L33.479 37.311L49.157 37.311L49.03 58.886L51.521 58.886Q53.201 51.015 56.338 45.814Q59.475 40.614 64.372 38.052Q69.27 35.49 75.947 35.49Q88.005 35.49 94.263 43.938Q100.521 52.385 100.521 70.427L100.521 107.134L81.316 107.134L81.316 72.5Q81.316 61.578 78.134 56.546Q74.952 51.515 68.678 51.515Q63.39 51.515 59.84 54.795Q56.289 58.074 54.469 63.611Q52.648 69.148 52.567 76.06L52.567 107.134ZM126.687 107.134L103.434 37.432L124.56 37.432L139.217 91.938L141.234 91.938L156.011 37.432L176.271 37.432L152.916 107.134ZM182.149 107.134L182.149 37.351L201.29 37.351L201.29 107.134ZM191.853 27.249Q186.27 27.249 183.279 24.856Q180.289 22.464 180.289 17.944Q180.289 13.425 183.279 11.032Q186.27 8.64 191.853 8.64Q197.568 8.64 200.559 11.032Q203.55 13.425 203.55 17.944Q203.55 22.464 200.559 24.856Q197.568 27.249 191.853 27.249ZM246.924 108.954Q238.222 108.954 231.502 106.554Q224.782 104.154 220.142 99.577Q215.501 95.001 213.077 88.429Q210.653 81.856 210.653 73.507Q210.653 65.27 212.993 58.303Q215.333 51.337 219.805 46.221Q224.278 41.106 230.793 38.298Q237.308 35.49 245.56 35.49Q253.595 35.49 259.82 38.138Q266.046 40.786 270.188 45.966Q274.331 51.145 276.255 58.619Q278.179 66.093 277.519 75.754L223.075 76.193L223.075 65.721L266.268 65.295L259.832 70.683Q260.677 63.675 258.89 59.171Q257.103 54.666 253.604 52.51Q250.106 50.354 245.74 50.354Q240.685 50.354 236.893 53.048Q233.1 55.742 231.038 60.809Q228.976 65.877 228.976 73.121Q228.976 84.347 233.852 89.657Q238.729 94.968 246.883 94.968Q250.621 94.968 253.181 93.97Q255.74 92.972 257.415 91.366Q259.09 89.761 260.058 87.73Q261.026 85.699 261.554 83.632L278.264 87.096Q277.272 91.973 274.962 95.977Q272.653 99.981 268.828 102.886Q265.003 105.79 259.601 107.372Q254.199 108.954 246.924 108.954ZM287.296 107.134L287.296 73.187L287.292 37.311L303.18 37.311L303.153 61.49L305.664 61.49Q306.663 52.46 309.215 46.792Q311.766 41.124 316.365 38.411Q320.965 35.698 327.76 35.698Q329.019 35.698 330.498 35.846Q331.976 35.995 333.868 36.462L333.094 56.776Q330.948 55.827 328.575 55.446Q326.203 55.065 324.315 55.065Q319.174 55.065 315.456 57.435Q311.737 59.806 309.515 64.339Q307.292 68.872 306.47 75.422L306.47 107.134ZM368.914 108.76Q357.167 108.76 351.648 102.543Q346.129 96.326 346.129 82.889L346.129 52.4L336.174 52.4L336.475 37.567L343.02 37.567Q347.344 37.482 349.423 36.086Q351.502 34.69 352.008 31.151L353.585 21.76L364.472 21.76L364.472 37.311L382.067 37.311L382.067 52.942L364.472 52.942L364.472 82.05Q364.472 86.804 366.749 88.989Q369.026 91.175 373.593 91.175Q376.065 91.175 378.411 90.609Q380.757 90.043 382.528 88.86L382.528 106.652Q378.416 107.986 374.987 108.373Q371.558 108.76 368.914 108.76ZM423.241 108.954Q414.539 108.954 407.819 106.554Q401.1 104.154 396.459 99.577Q391.818 95.001 389.394 88.429Q386.971 81.856 386.971 73.507Q386.971 65.27 389.31 58.303Q391.65 51.337 396.122 46.221Q400.595 41.106 407.11 38.298Q413.625 35.49 421.877 35.49Q429.912 35.49 436.138 38.138Q442.363 40.786 446.506 45.966Q450.648 51.145 452.572 58.619Q454.496 66.093 453.836 75.754L399.392 76.193L399.392 65.721L442.585 65.295L436.149 70.683Q436.995 63.675 435.207 59.171Q433.42 54.666 429.922 52.51Q426.423 50.354 422.058 50.354Q417.002 50.354 413.21 53.048Q409.418 55.742 407.355 60.809Q405.293 65.877 405.293 73.121Q405.293 84.347 410.169 89.657Q415.046 94.968 423.2 94.968Q426.938 94.968 429.498 93.97Q432.058 92.972 433.733 91.366Q435.408 89.761 436.376 87.73Q437.343 85.699 437.871 83.632L454.582 87.096Q453.589 91.973 451.279 95.977Q448.97 99.981 445.145 102.886Q441.321 105.79 435.919 107.372Q430.517 108.954 423.241 108.954ZM508.53 128.302Q503.943 128.302 499.077 127.471Q494.212 126.639 489.911 124.96Q485.609 123.282 482.495 120.644L487.132 104.919Q491.069 108.805 496.745 110.686Q502.422 112.568 507.744 112.568Q513.965 112.568 518.034 110.112Q522.102 107.657 524.255 102.612Q526.408 97.566 526.701 90L527.313 79.608L524.743 79.608Q523.736 87.288 521.102 92.158Q518.467 97.029 514.426 99.323Q510.385 101.616 504.922 101.616Q498.173 101.616 493.632 98.232Q489.091 94.847 486.814 88.047Q484.536 81.247 484.536 71.175L484.536 45.531L502.442 45.531L502.442 66.779Q502.442 77.533 504.733 82.235Q507.024 86.937 511.908 86.937Q514.483 86.937 516.561 85.508Q518.639 84.08 520.107 81.404Q521.576 78.729 522.378 74.849Q523.181 70.97 523.215 66.07L523.215 45.531L541.042 45.531L541.042 90.687Q541.042 97.998 539.737 103.985Q538.432 109.973 535.855 114.5Q533.278 119.027 529.381 122.127Q525.483 125.228 520.299 126.765Q515.115 128.302 508.53 128.302ZM676.616 107.134L676.616 63.885L676.612 12.328L695.783 12.328L695.783 33.764Q695.783 36.483 695.581 39.522Q695.378 42.562 694.933 45.72Q694.487 48.877 694.019 52.061Q693.551 55.245 692.953 58.282L695.754 58.282Q697.567 51.143 700.44 46.06Q703.312 40.977 707.912 38.233Q712.513 35.49 719.412 35.49Q731.61 35.49 737.632 44.015Q743.654 52.541 743.654 70.099L743.654 107.134L724.449 107.134L724.449 72.911Q724.449 61.978 721.271 56.707Q718.093 51.436 711.638 51.436Q706.386 51.436 702.932 54.644Q699.478 57.852 697.69 63.323Q695.902 68.795 695.7 75.821L695.7 107.134ZM787.449 108.954Q776.963 108.954 768.978 104.8Q760.993 100.646 756.468 92.444Q751.942 84.243 751.942 72.07Q751.942 59.76 756.533 51.65Q761.124 43.54 769.15 39.515Q777.177 35.49 787.407 35.49Q797.831 35.49 805.859 39.616Q813.888 43.741 818.448 51.893Q823.009 60.045 823.009 72.288Q823.009 84.743 818.351 92.912Q813.692 101.08 805.615 105.017Q797.538 108.954 787.449 108.954ZM788.049 94.775Q793.183 94.775 796.686 92.354Q800.188 89.933 801.994 85.107Q803.8 80.28 803.8 73.37Q803.8 66.066 801.873 60.958Q799.945 55.85 796.234 53.096Q792.523 50.342 786.936 50.342Q781.933 50.342 778.369 52.737Q774.805 55.133 772.987 59.933Q771.17 64.732 771.17 71.808Q771.17 83.042 775.622 88.908Q780.074 94.775 788.049 94.775ZM832.328 107.134L832.328 73.187L832.324 37.311L848.212 37.311L848.185 61.49L850.696 61.49Q851.695 52.46 854.246 46.792Q856.798 41.124 861.397 38.411Q865.996 35.698 872.792 35.698Q874.051 35.698 875.529 35.846Q877.008 35.995 878.9 36.462L878.126 56.776Q875.98 55.827 873.607 55.446Q871.234 55.065 869.346 55.065Q864.206 55.065 860.488 57.435Q856.769 59.806 854.547 64.339Q852.324 68.872 851.502 75.422L851.502 107.134ZM885.583 107.134L885.583 73.187L885.579 37.311L901.467 37.311L901.44 61.49L903.951 61.49Q904.95 52.46 907.501 46.792Q910.053 41.124 914.652 38.411Q919.251 35.698 926.047 35.698Q927.306 35.698 928.784 35.846Q930.263 35.995 932.155 36.462L931.38 56.776Q929.235 55.827 926.862 55.446Q924.489 55.065 922.601 55.065Q917.461 55.065 913.743 57.435Q910.024 59.806 907.802 64.339Q905.579 68.872 904.757 75.422L904.757 107.134ZM954.032 108.954Q948.273 108.954 943.734 106.709Q939.195 104.465 936.606 100.059Q934.017 95.653 934.017 89.179Q934.017 83.399 936.225 79.512Q938.433 75.624 942.711 73.215Q946.99 70.807 953.128 69.242Q959.266 67.677 967.112 66.525Q971.513 65.8 974.303 65.163Q977.092 64.527 978.442 63.18Q979.792 61.833 979.792 59.222Q979.792 55.426 977.089 52.784Q974.386 50.142 968.61 50.142Q964.901 50.142 961.624 51.457Q958.348 52.772 956.039 55.473Q953.729 58.174 952.807 62.356L935.859 57.494Q937.355 51.862 940.294 47.749Q943.232 43.635 947.515 40.87Q951.798 38.105 957.276 36.797Q962.755 35.49 969.11 35.49Q979.248 35.49 985.728 38.796Q992.208 42.103 995.379 48.967Q998.55 55.831 998.55 66.523L998.55 78.488Q998.552 83.109 998.734 87.937Q998.916 92.766 999.227 97.589Q999.539 102.411 1000 107.134L983.067 107.134Q982.616 103.622 982.194 99.295Q981.771 94.968 981.559 90.401L979.273 90.401Q977.507 95.529 974.033 99.782Q970.558 104.035 965.528 106.494Q960.498 108.954 954.032 108.954ZM962.145 95.107Q964.668 95.107 967.293 94.202Q969.918 93.298 972.375 91.573Q974.832 89.848 976.858 87.25Q978.884 84.652 980.112 81.273L979.912 70.712L982.959 71.258Q980.641 72.994 977.511 73.979Q974.382 74.963 970.985 75.522Q967.588 76.081 964.266 76.722Q960.944 77.364 958.291 78.411Q955.638 79.458 954.081 81.29Q952.524 83.123 952.524 86.324Q952.524 90.409 955.214 92.758Q957.904 95.107 962.145 95.107Z"/><path style="fill:var(--a,currentColor)" d="M609.801 0L623.981 0L670.143 107.134L563.639 107.134ZM622.247 68.611L622.247 68.611C629.686 65.653 633.318 57.224 630.359 49.786C627.401 42.347 618.972 38.716 611.534 41.674C604.096 44.633 600.464 53.061 603.422 60.499C604.896 64.204 607.83 67.138 611.534 68.611L599.875 107.134L633.906 107.134Z"/></symbol>
+  <symbol id="b2" viewBox="0 0 1000 497.235"><path fill="currentColor" d="M0 216.67L0 23.685L42.764 23.685L42.764 216.67ZM73.656 216.67L73.656 124.285L73.647 63.072L108.137 63.072L107.858 110.533L113.336 110.533Q117.033 93.217 123.934 81.777Q130.835 70.337 141.608 64.701Q152.381 59.065 167.07 59.065Q193.596 59.065 207.362 77.649Q221.128 96.232 221.128 135.921L221.128 216.67L178.88 216.67L178.88 140.481Q178.88 116.454 171.881 105.386Q164.881 94.318 151.079 94.318Q139.447 94.318 131.637 101.532Q123.826 108.746 119.822 120.927Q115.817 133.107 115.639 148.312L115.639 216.67ZM278.69 216.67L227.538 63.337L274.011 63.337L306.253 183.24L310.69 183.24L343.196 63.337L387.765 63.337L336.389 216.67ZM400.697 216.67L400.697 63.159L442.803 63.159L442.803 216.67ZM422.042 40.936Q409.761 40.936 403.182 35.673Q396.603 30.41 396.603 20.468Q396.603 10.526 403.182 5.263Q409.761 0 422.042 0Q434.616 0 441.195 5.263Q447.774 10.526 447.774 20.468Q447.774 30.41 441.195 35.673Q434.616 40.936 422.042 40.936ZM543.19 220.673Q524.047 220.673 509.264 215.393Q494.482 210.114 484.273 200.047Q474.064 189.979 468.732 175.521Q463.4 161.064 463.4 142.697Q463.4 124.577 468.547 109.251Q473.694 93.925 483.533 82.672Q493.372 71.419 507.704 65.242Q522.036 59.065 540.188 59.065Q557.865 59.065 571.56 64.891Q585.255 70.716 594.367 82.11Q603.479 93.505 607.712 109.946Q611.945 126.386 610.493 147.64L490.726 148.604L490.726 125.569L585.743 124.632L571.585 136.483Q573.444 121.068 569.513 111.159Q565.581 101.249 557.885 96.507Q550.189 91.764 540.586 91.764Q529.465 91.764 521.122 97.69Q512.78 103.616 508.243 114.763Q503.706 125.911 503.706 141.847Q503.706 166.542 514.434 178.224Q525.161 189.906 543.098 189.906Q551.322 189.906 556.953 187.711Q562.584 185.516 566.269 181.984Q569.954 178.452 572.083 173.984Q574.212 169.516 575.372 164.97L612.133 172.591Q609.949 183.318 604.868 192.127Q599.788 200.935 591.374 207.325Q582.961 213.714 571.078 217.193Q559.194 220.673 543.19 220.673ZM632.001 216.67L632.001 141.993L631.992 63.072L666.944 63.072L666.884 116.262L672.408 116.262Q674.605 96.397 680.218 83.929Q685.831 71.46 695.948 65.491Q706.066 59.522 721.015 59.522Q723.784 59.522 727.037 59.849Q730.29 60.176 734.452 61.204L732.748 105.891Q728.028 103.803 722.808 102.965Q717.589 102.126 713.436 102.126Q702.128 102.126 693.947 107.341Q685.767 112.557 680.878 122.528Q675.99 132.499 674.181 146.909L674.181 216.67ZM811.547 220.248Q785.706 220.248 773.564 206.571Q761.423 192.894 761.423 163.334L761.423 96.264L739.524 96.264L740.187 63.634L754.583 63.634Q764.095 63.447 768.669 60.377Q773.242 57.306 774.357 49.521L777.825 28.861L801.774 28.861L801.774 63.072L840.481 63.072L840.481 97.457L801.774 97.457L801.774 161.488Q801.774 171.946 806.784 176.755Q811.793 181.564 821.84 181.564Q827.277 181.564 832.438 180.319Q837.598 179.074 841.495 176.469L841.495 215.61Q832.449 218.543 824.906 219.396Q817.363 220.248 811.547 220.248ZM931.057 220.673Q911.914 220.673 897.131 215.393Q882.349 210.114 872.14 200.047Q861.931 189.979 856.599 175.521Q851.268 161.064 851.268 142.697Q851.268 124.577 856.414 109.251Q861.561 93.925 871.4 82.672Q881.239 71.419 895.571 65.242Q909.903 59.065 928.055 59.065Q945.732 59.065 959.427 64.891Q973.122 70.716 982.234 82.11Q991.347 93.505 995.58 109.946Q999.813 126.386 998.36 147.64L878.594 148.604L878.594 125.569L973.611 124.632L959.452 136.483Q961.311 121.068 957.38 111.159Q953.449 101.249 945.752 96.507Q938.056 91.764 928.453 91.764Q917.332 91.764 908.99 97.69Q900.647 103.616 896.11 114.763Q891.573 125.911 891.573 141.847Q891.573 166.542 902.301 178.224Q913.029 189.906 930.966 189.906Q939.189 189.906 944.82 187.711Q950.451 185.516 954.136 181.984Q957.821 178.452 959.95 173.984Q962.079 169.516 963.24 164.97L1000 172.591Q997.816 183.318 992.736 192.127Q987.655 200.935 979.242 207.325Q970.828 213.714 958.945 217.193Q947.061 220.673 931.057 220.673ZM50.376 497.235Q41.602 497.235 32.216 495.694Q22.83 494.152 14.469 491.047Q6.109 487.942 0 483.067L8.746 451.161Q16.56 458.596 27.624 462.157Q38.688 465.719 48.798 465.719Q60.634 465.719 68.372 461.112Q76.11 456.506 80.232 447.027Q84.355 437.548 84.954 423.324L85.999 403.797L80.96 403.797Q79.077 418.337 74.062 427.627Q69.047 436.916 61.292 441.323Q53.536 445.729 43.019 445.729Q30.033 445.729 21.313 439.224Q12.593 432.719 8.225 419.614Q3.858 406.508 3.858 387.02L3.858 337.945L39.814 337.945L39.814 378.113Q39.814 398.639 44.004 407.525Q48.195 416.412 57.232 416.412Q61.974 416.412 65.796 413.736Q69.619 411.06 72.301 406.093Q74.984 401.125 76.433 393.966Q77.881 386.807 77.895 377.857L77.895 337.945L113.655 337.945L113.655 424.667Q113.655 438.793 111.098 450.351Q108.542 461.91 103.52 470.64Q98.498 479.371 90.906 485.345Q83.313 491.319 73.234 494.277Q63.156 497.235 50.376 497.235ZM373.787 456.39L373.787 372.783L373.783 273.984L412.287 273.984L412.287 315.174Q412.287 320.355 411.892 326.173Q411.498 331.991 410.617 338.037Q409.737 344.082 408.832 350.169Q407.927 356.257 406.748 362.019L412.275 362.019Q415.742 348.561 421.202 338.878Q426.661 329.194 435.464 323.904Q444.267 318.613 457.625 318.613Q481.169 318.613 492.794 335.064Q504.418 351.514 504.418 385.555L504.418 456.39L465.779 456.39L465.779 391.353Q465.779 370.655 459.807 360.594Q453.836 350.534 441.641 350.534Q431.798 350.534 425.372 356.569Q418.946 362.605 415.684 372.888Q412.422 383.172 412.191 396.355L412.191 456.39ZM588.14 459.913Q567.852 459.913 552.41 451.973Q536.968 444.032 528.207 428.271Q519.445 412.51 519.445 389.006Q519.445 365.307 528.296 349.695Q537.147 334.084 552.689 326.348Q568.231 318.613 588.12 318.613Q608.357 318.613 623.891 326.52Q639.425 334.426 648.222 350.088Q657.019 365.749 657.019 389.341Q657.019 413.391 647.997 429.116Q638.974 444.841 623.329 452.377Q607.683 459.913 588.14 459.913ZM589.332 431.635Q598.864 431.635 605.316 427.154Q611.768 422.672 615.062 413.648Q618.355 404.624 618.355 391.597Q618.355 377.788 614.821 368.194Q611.286 358.6 604.441 353.445Q597.597 348.29 587.16 348.29Q577.879 348.29 571.311 352.742Q564.744 357.193 561.436 366.188Q558.129 375.182 558.129 388.5Q558.129 409.741 566.326 420.688Q574.523 431.635 589.332 431.635ZM674.018 456.39L674.018 391.999L674.014 322.14L705.756 322.14L706.003 368.447L710.908 368.447Q712.761 350.865 717.671 340.039Q722.581 329.214 731.501 324.135Q740.422 319.056 753.641 319.056Q756.004 319.056 758.773 319.323Q761.543 319.59 765.106 320.419L763.579 361.338Q759.423 359.473 754.778 358.739Q750.134 358.006 746.483 358.006Q736.656 358.006 729.531 362.296Q722.405 366.586 718.211 374.959Q714.017 383.331 712.61 395.697L712.61 456.39ZM777.414 456.39L777.414 391.999L777.41 322.14L809.151 322.14L809.398 368.447L814.304 368.447Q816.157 350.865 821.067 340.039Q825.976 329.214 834.897 324.135Q843.818 319.056 857.036 319.056Q859.399 319.056 862.169 319.323Q864.939 319.59 868.501 320.419L866.975 361.338Q862.819 359.473 858.174 358.739Q853.529 358.006 849.879 358.006Q840.052 358.006 832.926 362.296Q825.801 366.586 821.607 374.959Q817.412 383.331 816.006 395.697L816.006 456.39ZM910.104 459.913Q899.022 459.913 890.308 455.577Q881.595 451.241 876.637 442.771Q871.68 434.301 871.68 421.903Q871.68 410.621 876.022 403.125Q880.363 395.629 888.692 391.063Q897.021 386.496 908.841 383.539Q920.661 380.582 935.593 378.358Q943.842 376.963 949.104 375.758Q954.367 374.552 956.937 372Q959.507 369.447 959.507 364.554Q959.507 357.592 954.526 352.744Q949.545 347.896 938.861 347.896Q931.791 347.896 925.684 350.411Q919.577 352.925 915.305 357.986Q911.033 363.047 909.243 370.727L875.223 361.063Q878.219 350.088 883.976 342.133Q889.732 334.179 898.063 328.875Q906.394 323.571 917 321.092Q927.607 318.613 939.865 318.613Q959.687 318.613 972.304 325.061Q984.92 331.509 991.071 344.887Q997.222 358.265 997.222 379.095L997.222 401.264Q997.226 410.227 997.573 419.48Q997.92 428.734 998.51 437.975Q999.099 447.217 1000 456.39L966.039 456.39Q965.15 449.875 964.294 441.58Q963.437 433.285 963.01 424.49L958.471 424.49Q955.108 434.337 948.415 442.46Q941.722 450.584 932.066 455.248Q922.41 459.913 910.104 459.913ZM926.83 432.304Q931.564 432.304 936.484 430.599Q941.403 428.893 945.97 425.701Q950.537 422.509 954.269 417.737Q958.001 412.965 960.153 406.847L959.739 387.073L965.445 388.133Q960.946 391.365 955.04 393.222Q949.134 395.079 942.832 396.138Q936.529 397.196 930.398 398.393Q924.267 399.591 919.403 401.515Q914.54 403.44 911.704 406.78Q908.869 410.119 908.869 415.953Q908.869 423.493 913.898 427.899Q918.927 432.304 926.83 432.304Z"/><path style="fill:var(--a,currentColor)" d="M245.588 250.823L272.795 250.823L361.371 456.39L157.013 456.39ZM269.47 382.473L269.47 382.473C283.743 376.796 290.711 360.624 285.035 346.351C279.358 332.078 263.186 325.11 248.913 330.787C234.641 336.463 227.672 352.635 233.349 366.908C236.176 374.016 241.805 379.646 248.913 382.473L226.543 456.39L291.841 456.39Z"/></symbol>
+  <symbol id="aC" viewBox="0 0 1000 1000"><path fill="currentColor" d="M453.941 102.353L546.059 102.353L845.953 798.353L154.047 798.353ZM534.8 548.087L534.8 548.087C583.124 528.867 606.718 474.112 587.498 425.788C568.279 377.464 513.524 353.87 465.2 373.09C416.876 392.309 393.282 447.064 412.502 495.388C422.073 519.454 441.134 538.515 465.2 548.087L389.459 798.353L610.541 798.353Z"/></symbol>
+</defs></svg>
+
+<div class="marco">
+<nav>
+  <div class="marca"><span class="b4 " style="width:28px;height:28px"><svg><use href="#aC"/></svg></span>Manual de marca</div>
+  <div class="sub">Invierte y Ahorra · versión 2.0 · en revisión, falta el visto bueno de Alfredo</div>
+  <a href="#fundamento">1. Fundamento <span class="chip curso">En revisión</span></a>
+  <a href="#referencias">2. Referencias <span class="chip curso">En revisión</span></a>
+  <a href="#logo">3. Logo <span class="chip curso">En revisión</span></a>
+  <a href="#color">4. Color <span class="chip curso">En revisión</span></a>
+  <a href="#letra">5. Tipografía <span class="chip curso">En revisión</span></a>
+  <a href="#numeros">6. Números <span class="chip curso">En revisión</span></a>
+  <a href="#voz">7. Voz <span class="chip curso">En revisión</span></a>
+  <a href="#piezas">8. Piezas <span class="chip curso">En revisión</span></a>
+  <a href="#celular">9. Celular <span class="chip curso">En revisión</span></a>
+</nav>
+
+<main>
+  <h1>Manual de marca</h1>
+  <p class="bajada">Todo lo de la marca Invierte y Ahorra en una sola página. Son las reglas que usa el sitio hoy. Falta el visto bueno de Alfredo. Cuando construyamos una página o una pieza nueva y Leo la apruebe, entra aquí.</p>
+  <section id="fundamento">
+    <div class="cab"><span class="num">1</span><h2>Fundamento</h2><span class="chip curso">En revisión</span></div>
+    <p>Lo que la marca es, antes de cualquier dibujo.</p>
+    <table>
+      <tr><td>Qué es</td><td>Una guía.</td></tr>
+      <tr><td>Qué debe sentir la persona</td><td>Confianza y claridad.</td></tr>
+      <tr><td>Cómo le hablamos</td><td>De tú.</td></tr>
+      <tr><td>Público principal</td><td>El hispano que vive en Estados Unidos.</td></tr>
+      <tr><td>Público segundo</td><td>El hispano de afuera que quiere invertir en Estados Unidos.</td></tr>
+      <tr><td>Nombre</td><td>Invierte y Ahorra · invierteyahorra.com</td></tr>
+      <tr><td>Encargado de la marca</td><td>Leo.</td></tr>
+    </table>
+  </section>
+
+  <section id="referencias">
+    <div class="cab"><span class="num">2</span><h2>Referencias</h2><span class="chip curso">En revisión</span></div>
+    <p>De quién aprendemos y qué tomamos de cada uno. Se aprende la idea, no se copia el diseño.</p>
+    <table>
+      <tr><th>Marca</th><th>Qué tomamos</th></tr>
+      <tr><td>Bankrate</td><td>La que más le gusta a Leo. El ambiente del sitio: fondo color papel, títulos en serif, información ordenada, un símbolo chico junto al nombre.</td></tr>
+      <tr><td>Rocket Mortgage</td><td>Los formatos de número. Ver sección 6.</td></tr>
+      <tr><td>NerdWallet</td><td>La idea de "guidance": un símbolo que sale del nombre y un solo color dueño de todo.</td></tr>
+      <tr><td>Economía Responsable</td><td>La confianza la pone una persona (Alfred en la portada) y la frase "nos paguen o no".</td></tr>
+    </table>
+    
+  </section>
+
+  <section id="logo">
+    <div class="cab"><span class="num">3</span><h2>Logo</h2><span class="chip curso">En revisión</span></div>
+    <p><strong>La idea:</strong> la A de "Ahorra" es una cerradura. El símbolo no va al lado del nombre: vive dentro de él. Dice ahorro, seguridad y una puerta que se abre.</p>
+    <p>El logo principal lleva <strong>la A en su propio color</strong>, para que la cerradura se vea. El fondo decide cuál. Hay además una versión de un solo color.</p>
+    <div class="ancha"><table>
+      <tr><th>Fondo</th><th>Nombre</th><th>La A</th></tr>
+      <tr><td>Oscuro</td><td>Blanco <code>#FFFFFF</code></td><td>Turquesa suave <code>#A7E5EC</code></td></tr>
+      <tr><td>Claro</td><td>Noche petróleo <code>#0A3744</code></td><td>Petróleo <code>#006580</code></td></tr>
+    </table></div>
+
+    <h3>B1 · Horizontal, la principal</h3>
+    <div class="rejilla gp">
+      <div class="caja alta"><span class="rot">Sobre papel</span><svg width="330" height="42.3" style="flex:none;max-width:100%"><use href="#b1"/></svg></div>
+      <div class="caja alta neg"><span class="rot">Sobre noche petróleo</span><svg width="330" height="42.3" style="flex:none;max-width:100%"><use href="#b1"/></svg></div>
+    </div>
+    <h3>B2 · Dos líneas</h3>
+    <div class="rejilla gp">
+      <div class="caja alta"><span class="rot">Sobre papel</span><svg width="220" height="109.4" style="flex:none;max-width:100%"><use href="#b2"/></svg></div>
+      <div class="caja alta neg"><span class="rot">Sobre noche petróleo</span><svg width="220" height="109.4" style="flex:none;max-width:100%"><use href="#b2"/></svg></div>
+    </div>
+    <h3>B4 · Símbolo en círculo</h3>
+    <div class="rejilla gp">
+      <div class="caja alta"><span class="rot">Sobre papel</span><span class="b4 " style="width:150px;height:150px"><svg><use href="#aC"/></svg></span></div>
+      <div class="caja alta neg"><span class="rot">Sobre noche petróleo</span><span class="b4 inv" style="width:150px;height:150px"><svg><use href="#aC"/></svg></span></div>
+    </div>
+
+    <h3>En un solo color</h3>
+    <p>Todo blanco o todo noche petróleo. Para fotos de fondo, tamaños muy chicos e impresiones a una tinta. En negro solo cuando no se puede usar color.</p>
+    <div class="rejilla gp">
+      <div class="caja uno"><span class="rot">Noche petróleo</span><svg width="250" height="32.1" style="flex:none;max-width:100%"><use href="#b1"/></svg></div>
+      <div class="caja neg uno"><span class="rot">Blanco</span><svg width="250" height="32.1" style="flex:none;max-width:100%"><use href="#b1"/></svg></div>
+    </div>
+
+    <h3>Cuál uso</h3>
+    <table>
+      <tr><th>Dónde</th><th>Versión</th></tr>
+      <tr><td>Sitio, correos, documentos</td><td>B1, horizontal.</td></tr>
+      <tr><td>Imagen al compartir el enlace</td><td>B1 pequeño, en el centro, sobre noche petróleo. 1200 x 630.</td></tr>
+      <tr><td>Publicaciones, portadas, videos</td><td>B2, dos líneas. También en espacios angostos.</td></tr>
+      <tr><td>Foto de perfil, ícono, pestaña del navegador</td><td>B4, símbolo en círculo.</td></tr>
+    </table>
+
+    <h3>Cómo está hecho</h3>
+    <table>
+      <tr><td>Letra del nombre</td><td>Bricolage Grotesque 700, con su dibujo para tamaños chicos. Es de Google Fonts y es gratis. Solo se usa en el logo.</td></tr>
+      <tr><td>La A</td><td>Un triángulo angosto con la punta cortada. La cerradura siempre llega hasta la base. Sube un trazo por encima de la I (un trazo es el grueso de la I).</td></tr>
+      <tr><td>La "y"</td><td>Al 88% del tamaño de las otras letras: conecta, no compite.</td></tr>
+      <tr><td>Las dos líneas</td><td>"Invierte" y "y Ahorra" miden exactamente el mismo ancho.</td></tr>
+      <tr><td>El círculo</td><td>La A llena el círculo, con más aire abajo que arriba.</td></tr>
+    </table>
+
+    <h3>Espacio libre</h3>
+    <p>Nada se acerca al logo más que el ancho de una A.</p>
+    <div class="caja alta"><span class="aire" style="padding:38px"><svg width="360" height="46.2" style="flex:none;max-width:100%"><use href="#b1"/></svg></span></div>
+
+    <h3>Tamaño mínimo</h3>
+    <div class="caja mins">
+      <div class="mini"><svg width="140" height="18.0" style="flex:none;max-width:100%"><use href="#b1"/></svg>B1, 140 px de ancho</div>
+      <div class="mini"><svg width="80" height="39.8" style="flex:none;max-width:100%"><use href="#b2"/></svg>B2, 80 px de ancho</div>
+      <div class="mini"><span class="b4 " style="width:32px;height:32px"><svg><use href="#aC"/></svg></span>B4, 32 px</div>
+      <div class="mini"><span class="b4 " style="width:16px;height:16px"><svg><use href="#aC"/></svg></span>B4, 16 px, solo en la pestaña</div>
+    </div>
+    <p class="nota">A 16 píxeles se reconoce la A, pero la cerradura casi no se distingue.</p>
+
+    <h3>Lo que no se hace</h3>
+    <div class="rejilla g3">
+      <div class="caja mal"><span class="rot">Estirarlo</span><span style="transform:scale(1.15,.65);line-height:0"><svg width="170" height="21.8" style="flex:none;max-width:100%"><use href="#b1"/></svg></span></div>
+      <div class="caja mal"><span class="rot">Inclinarlo</span><span style="transform:rotate(-9deg);line-height:0"><svg width="170" height="21.8" style="flex:none;max-width:100%"><use href="#b1"/></svg></span></div>
+      <div class="caja mal"><span class="rot">Repetir el símbolo al lado</span><span class="b4 " style="width:34px;height:34px"><svg><use href="#aC"/></svg></span><svg width="150" height="19.2" style="flex:none;max-width:100%"><use href="#b1"/></svg></div>
+      <div class="caja mal"><span class="rot">La A en un color que no es el suyo</span><svg width="170" height="21.8" viewBox="0 0 1000 128.302" style="flex:none"><path fill="currentColor" d="M0 107.134L0 19.406L19.44 19.406L19.44 107.134ZM33.483 107.134L33.483 65.137L33.479 37.311L49.157 37.311L49.03 58.886L51.521 58.886Q53.201 51.015 56.338 45.814Q59.475 40.614 64.372 38.052Q69.27 35.49 75.947 35.49Q88.005 35.49 94.263 43.938Q100.521 52.385 100.521 70.427L100.521 107.134L81.316 107.134L81.316 72.5Q81.316 61.578 78.134 56.546Q74.952 51.515 68.678 51.515Q63.39 51.515 59.84 54.795Q56.289 58.074 54.469 63.611Q52.648 69.148 52.567 76.06L52.567 107.134ZM126.687 107.134L103.434 37.432L124.56 37.432L139.217 91.938L141.234 91.938L156.011 37.432L176.271 37.432L152.916 107.134ZM182.149 107.134L182.149 37.351L201.29 37.351L201.29 107.134ZM191.853 27.249Q186.27 27.249 183.279 24.856Q180.289 22.464 180.289 17.944Q180.289 13.425 183.279 11.032Q186.27 8.64 191.853 8.64Q197.568 8.64 200.559 11.032Q203.55 13.425 203.55 17.944Q203.55 22.464 200.559 24.856Q197.568 27.249 191.853 27.249ZM246.924 108.954Q238.222 108.954 231.502 106.554Q224.782 104.154 220.142 99.577Q215.501 95.001 213.077 88.429Q210.653 81.856 210.653 73.507Q210.653 65.27 212.993 58.303Q215.333 51.337 219.805 46.221Q224.278 41.106 230.793 38.298Q237.308 35.49 245.56 35.49Q253.595 35.49 259.82 38.138Q266.046 40.786 270.188 45.966Q274.331 51.145 276.255 58.619Q278.179 66.093 277.519 75.754L223.075 76.193L223.075 65.721L266.268 65.295L259.832 70.683Q260.677 63.675 258.89 59.171Q257.103 54.666 253.604 52.51Q250.106 50.354 245.74 50.354Q240.685 50.354 236.893 53.048Q233.1 55.742 231.038 60.809Q228.976 65.877 228.976 73.121Q228.976 84.347 233.852 89.657Q238.729 94.968 246.883 94.968Q250.621 94.968 253.181 93.97Q255.74 92.972 257.415 91.366Q259.09 89.761 260.058 87.73Q261.026 85.699 261.554 83.632L278.264 87.096Q277.272 91.973 274.962 95.977Q272.653 99.981 268.828 102.886Q265.003 105.79 259.601 107.372Q254.199 108.954 246.924 108.954ZM287.296 107.134L287.296 73.187L287.292 37.311L303.18 37.311L303.153 61.49L305.664 61.49Q306.663 52.46 309.215 46.792Q311.766 41.124 316.365 38.411Q320.965 35.698 327.76 35.698Q329.019 35.698 330.498 35.846Q331.976 35.995 333.868 36.462L333.094 56.776Q330.948 55.827 328.575 55.446Q326.203 55.065 324.315 55.065Q319.174 55.065 315.456 57.435Q311.737 59.806 309.515 64.339Q307.292 68.872 306.47 75.422L306.47 107.134ZM368.914 108.76Q357.167 108.76 351.648 102.543Q346.129 96.326 346.129 82.889L346.129 52.4L336.174 52.4L336.475 37.567L343.02 37.567Q347.344 37.482 349.423 36.086Q351.502 34.69 352.008 31.151L353.585 21.76L364.472 21.76L364.472 37.311L382.067 37.311L382.067 52.942L364.472 52.942L364.472 82.05Q364.472 86.804 366.749 88.989Q369.026 91.175 373.593 91.175Q376.065 91.175 378.411 90.609Q380.757 90.043 382.528 88.86L382.528 106.652Q378.416 107.986 374.987 108.373Q371.558 108.76 368.914 108.76ZM423.241 108.954Q414.539 108.954 407.819 106.554Q401.1 104.154 396.459 99.577Q391.818 95.001 389.394 88.429Q386.971 81.856 386.971 73.507Q386.971 65.27 389.31 58.303Q391.65 51.337 396.122 46.221Q400.595 41.106 407.11 38.298Q413.625 35.49 421.877 35.49Q429.912 35.49 436.138 38.138Q442.363 40.786 446.506 45.966Q450.648 51.145 452.572 58.619Q454.496 66.093 453.836 75.754L399.392 76.193L399.392 65.721L442.585 65.295L436.149 70.683Q436.995 63.675 435.207 59.171Q433.42 54.666 429.922 52.51Q426.423 50.354 422.058 50.354Q417.002 50.354 413.21 53.048Q409.418 55.742 407.355 60.809Q405.293 65.877 405.293 73.121Q405.293 84.347 410.169 89.657Q415.046 94.968 423.2 94.968Q426.938 94.968 429.498 93.97Q432.058 92.972 433.733 91.366Q435.408 89.761 436.376 87.73Q437.343 85.699 437.871 83.632L454.582 87.096Q453.589 91.973 451.279 95.977Q448.97 99.981 445.145 102.886Q441.321 105.79 435.919 107.372Q430.517 108.954 423.241 108.954ZM508.53 128.302Q503.943 128.302 499.077 127.471Q494.212 126.639 489.911 124.96Q485.609 123.282 482.495 120.644L487.132 104.919Q491.069 108.805 496.745 110.686Q502.422 112.568 507.744 112.568Q513.965 112.568 518.034 110.112Q522.102 107.657 524.255 102.612Q526.408 97.566 526.701 90L527.313 79.608L524.743 79.608Q523.736 87.288 521.102 92.158Q518.467 97.029 514.426 99.323Q510.385 101.616 504.922 101.616Q498.173 101.616 493.632 98.232Q489.091 94.847 486.814 88.047Q484.536 81.247 484.536 71.175L484.536 45.531L502.442 45.531L502.442 66.779Q502.442 77.533 504.733 82.235Q507.024 86.937 511.908 86.937Q514.483 86.937 516.561 85.508Q518.639 84.08 520.107 81.404Q521.576 78.729 522.378 74.849Q523.181 70.97 523.215 66.07L523.215 45.531L541.042 45.531L541.042 90.687Q541.042 97.998 539.737 103.985Q538.432 109.973 535.855 114.5Q533.278 119.027 529.381 122.127Q525.483 125.228 520.299 126.765Q515.115 128.302 508.53 128.302ZM676.616 107.134L676.616 63.885L676.612 12.328L695.783 12.328L695.783 33.764Q695.783 36.483 695.581 39.522Q695.378 42.562 694.933 45.72Q694.487 48.877 694.019 52.061Q693.551 55.245 692.953 58.282L695.754 58.282Q697.567 51.143 700.44 46.06Q703.312 40.977 707.912 38.233Q712.513 35.49 719.412 35.49Q731.61 35.49 737.632 44.015Q743.654 52.541 743.654 70.099L743.654 107.134L724.449 107.134L724.449 72.911Q724.449 61.978 721.271 56.707Q718.093 51.436 711.638 51.436Q706.386 51.436 702.932 54.644Q699.478 57.852 697.69 63.323Q695.902 68.795 695.7 75.821L695.7 107.134ZM787.449 108.954Q776.963 108.954 768.978 104.8Q760.993 100.646 756.468 92.444Q751.942 84.243 751.942 72.07Q751.942 59.76 756.533 51.65Q761.124 43.54 769.15 39.515Q777.177 35.49 787.407 35.49Q797.831 35.49 805.859 39.616Q813.888 43.741 818.448 51.893Q823.009 60.045 823.009 72.288Q823.009 84.743 818.351 92.912Q813.692 101.08 805.615 105.017Q797.538 108.954 787.449 108.954ZM788.049 94.775Q793.183 94.775 796.686 92.354Q800.188 89.933 801.994 85.107Q803.8 80.28 803.8 73.37Q803.8 66.066 801.873 60.958Q799.945 55.85 796.234 53.096Q792.523 50.342 786.936 50.342Q781.933 50.342 778.369 52.737Q774.805 55.133 772.987 59.933Q771.17 64.732 771.17 71.808Q771.17 83.042 775.622 88.908Q780.074 94.775 788.049 94.775ZM832.328 107.134L832.328 73.187L832.324 37.311L848.212 37.311L848.185 61.49L850.696 61.49Q851.695 52.46 854.246 46.792Q856.798 41.124 861.397 38.411Q865.996 35.698 872.792 35.698Q874.051 35.698 875.529 35.846Q877.008 35.995 878.9 36.462L878.126 56.776Q875.98 55.827 873.607 55.446Q871.234 55.065 869.346 55.065Q864.206 55.065 860.488 57.435Q856.769 59.806 854.547 64.339Q852.324 68.872 851.502 75.422L851.502 107.134ZM885.583 107.134L885.583 73.187L885.579 37.311L901.467 37.311L901.44 61.49L903.951 61.49Q904.95 52.46 907.501 46.792Q910.053 41.124 914.652 38.411Q919.251 35.698 926.047 35.698Q927.306 35.698 928.784 35.846Q930.263 35.995 932.155 36.462L931.38 56.776Q929.235 55.827 926.862 55.446Q924.489 55.065 922.601 55.065Q917.461 55.065 913.743 57.435Q910.024 59.806 907.802 64.339Q905.579 68.872 904.757 75.422L904.757 107.134ZM954.032 108.954Q948.273 108.954 943.734 106.709Q939.195 104.465 936.606 100.059Q934.017 95.653 934.017 89.179Q934.017 83.399 936.225 79.512Q938.433 75.624 942.711 73.215Q946.99 70.807 953.128 69.242Q959.266 67.677 967.112 66.525Q971.513 65.8 974.303 65.163Q977.092 64.527 978.442 63.18Q979.792 61.833 979.792 59.222Q979.792 55.426 977.089 52.784Q974.386 50.142 968.61 50.142Q964.901 50.142 961.624 51.457Q958.348 52.772 956.039 55.473Q953.729 58.174 952.807 62.356L935.859 57.494Q937.355 51.862 940.294 47.749Q943.232 43.635 947.515 40.87Q951.798 38.105 957.276 36.797Q962.755 35.49 969.11 35.49Q979.248 35.49 985.728 38.796Q992.208 42.103 995.379 48.967Q998.55 55.831 998.55 66.523L998.55 78.488Q998.552 83.109 998.734 87.937Q998.916 92.766 999.227 97.589Q999.539 102.411 1000 107.134L983.067 107.134Q982.616 103.622 982.194 99.295Q981.771 94.968 981.559 90.401L979.273 90.401Q977.507 95.529 974.033 99.782Q970.558 104.035 965.528 106.494Q960.498 108.954 954.032 108.954ZM962.145 95.107Q964.668 95.107 967.293 94.202Q969.918 93.298 972.375 91.573Q974.832 89.848 976.858 87.25Q978.884 84.652 980.112 81.273L979.912 70.712L982.959 71.258Q980.641 72.994 977.511 73.979Q974.382 74.963 970.985 75.522Q967.588 76.081 964.266 76.722Q960.944 77.364 958.291 78.411Q955.638 79.458 954.081 81.29Q952.524 83.123 952.524 86.324Q952.524 90.409 955.214 92.758Q957.904 95.107 962.145 95.107Z"/><path fill="#c2185b" d="M609.801 0L623.981 0L670.143 107.134L563.639 107.134ZM622.247 68.611L622.247 68.611C629.686 65.653 633.318 57.224 630.359 49.786C627.401 42.347 618.972 38.716 611.534 41.674C604.096 44.633 600.464 53.061 603.422 60.499C604.896 64.204 607.83 67.138 611.534 68.611L599.875 107.134L633.906 107.134Z"/></svg></div>
+      <div class="caja mal"><span class="rot">Escribirlo con otra letra</span><span style="font-family:var(--serif);font-weight:600;font-size:22px">Invierte y Ahorra</span></div>
+      <div class="caja mal"><span class="rot">Sacar la A del círculo</span><svg width="110" height="110" style="flex:none"><use href="#aC"/></svg></div>
+    </div>
+
+    <h3>Reglas del nombre</h3>
+    <ul>
+      <li>El nombre se escribe "Invierte y Ahorra", con mayúscula en las dos palabras y la "y" en minúscula.</li>
+      <li>La forma corta nunca es "IA": se lee inteligencia artificial. Cuando no cabe el nombre, va el símbolo en su círculo.</li>
+      <li>El logo se pone siempre desde el archivo. Nunca se escribe a mano con la fuente.</li>
+    </ul>
+
+    <h3>Archivos</h3>
+    <table>
+      <tr><th>Carpeta</th><th>Qué hay</th></tr>
+      <tr><td>marca/logo/</td><td>Los de uso diario: B1 y B2 para fondo oscuro, para fondo claro y en un solo color; B4 en noche petróleo y en blanco. En svg y png.</td></tr>
+      <tr><td>marca/logo/un-color-negro/</td><td>B1, B2 y B4 en negro. Solo cuando no se puede usar color.</td></tr>
+    </table>
+
+    
+  </section>
+
+  <section id="color">
+    <div class="cab"><span class="num">4</span><h2>Color</h2><span class="chip curso">En revisión</span></div>
+    <p><strong>La gama es petróleo.</strong> Fondos claros, un solo tono oscuro y la familia de la turquesa. Sobre esa calma va un solo color cálido, <strong>el durazno</strong>, que señala lo que se mira primero. Transmite calma en una decisión que asusta, sin parecer un banco azul.</p>
+    <h3>Los tonos</h3>
+    <div class="gama"><div><i style="background:#FBF8F1"></i><b>Papel</b><code>#FBF8F1</code><span>El fondo de casi todo.</span></div><div><i style="background:#FFFFFF"></i><b>Blanco</b><code>#FFFFFF</code><span>Tarjetas y tablas.</span></div><div><i style="background:#F2ECDD"></i><b>Arena</b><code>#F2ECDD</code><span>Separa secciones.</span></div><div><i style="background:#D9F1F3"></i><b>Tinte</b><code>#D9F1F3</code><span>Etiquetas, y texto secundario sobre oscuro.</span></div><div><i style="background:#6CD3DC"></i><b>Turquesa</b><code>#6CD3DC</code><span>Gráficas y subrayados.</span></div><div><i style="background:#006580"></i><b>Petróleo</b><code>#006580</code><span>Botones sobre claro y enlaces.</span></div><div><i style="background:#0A3744"></i><b>Noche petróleo</b><code>#0A3744</code><span>Logo, menú, títulos y texto.</span></div><div><i style="background:#A7E5EC"></i><b>Turquesa suave</b><code>#A7E5EC</code><span>La A del logo, íconos y opción elegida, sobre oscuro.</span></div><div><i style="background:#52666C"></i><b>Gris</b><code>#52666C</code><span>Texto secundario.</span></div><div><i style="background:#F7B593"></i><b>Durazno</b><code>#F7B593</code><span>Lo que se mira primero: botón sobre oscuro y señal.</span></div></div>
+
+    <h3>La regla de los botones</h3>
+    <p><strong>El fondo decide.</strong> Sobre claro, petróleo con letras blancas. Sobre noche petróleo, durazno con letras noche petróleo. Nunca los dos sobre el mismo fondo. El botón durazno va una vez por pantalla. La señal durazno no es un botón: es una etiqueta y sí va sobre claro. Sus otros usos están en <a href="#durazno" style="color:#006580">El durazno en la marca</a>.</p>
+    <div class="fondos"><div style="background:#FBF8F1;color:#0A3744">Sobre papel<br><span class="bt" style="background:#006580;color:#FFFFFF;">Comparar</span></div><div style="background:#FFFFFF;color:#0A3744">Sobre blanco<br><span class="bt" style="background:#006580;color:#FFFFFF;">Comparar</span></div><div style="background:#F2ECDD;color:#0A3744">Sobre arena<br><span class="bt" style="background:#006580;color:#FFFFFF;">Comparar</span></div><div style="background:#0A3744;color:#FFFFFF">Sobre noche petróleo<br><span class="bt" style="background:#F7B593;color:#0A3744;">Comparar</span></div></div>
+    <h3>Los estados del botón</h3>
+    <div class="ancha"><table><tr><th>Estado</th><th>Sobre claro</th><th>Sobre oscuro</th></tr><tr><td>Normal</td><td><span class="bt" style="background:#006580;color:#FFFFFF;">Comparar</span> <code>#006580</code></td><td><span class="bt" style="background:#F7B593;color:#0A3744;">Comparar</span> <code>#F7B593</code></td></tr><tr><td>Con el mouse</td><td><span class="bt" style="background:#004F65;color:#FFFFFF;">Comparar</span> <code>#004F65</code></td><td><span class="bt" style="background:#FAC9AE;color:#0A3744;">Comparar</span> <code>#FAC9AE</code></td></tr><tr><td>Al presionar</td><td><span class="bt" style="background:#003D4F;color:#FFFFFF;">Comparar</span> <code>#003D4F</code></td><td><span class="bt" style="background:#E59E79;color:#0A3744;">Comparar</span> <code>#E59E79</code></td></tr></table></div>
+
+    <h3>La luz</h3>
+    <p><strong>Un brillo que se siente más de lo que se ve.</strong> Le quita lo plano a los colores llenos y hace la página más fina. Si alguien nota el degradado, está muy fuerte.</p>
+    <div class="luz"><div style="background:radial-gradient(ellipse 80% 80% at 70% 50%,#00658075,#00658000 100%) #0A3744;color:#fff">Fondo oscuro</div><div style="background:linear-gradient(180deg,#6CD3DC12,#6CD3DC00) #006580;color:#fff">Botón petróleo</div><div style="background:linear-gradient(180deg,#ffffff17,#ffffff00) #F7B593;color:#0A3744">Botón durazno</div><div style="background:linear-gradient(165deg,#ffffff73,#ffffff00 80%) #FBF8F1;color:#0A3744">Caja de contorno</div></div>
+    <ul>
+      <li>En botones y cajas, la luz viene de arriba y es mínima. La única que se permite notar es la del banner principal. En los fondos oscuros, nace detrás de lo importante y se pierde antes del borde.</li>
+      <li>Siempre dentro del mismo color. Nunca de un color a otro.</li>
+      <li>No va en el logo, los textos, los íconos, las señales ni las gráficas.</li>
+      <li>Sin sombras, relieves ni efecto de vidrio.</li>
+    </ul>
+    <h3>Fondos de sección</h3>
+<p>Los bloques de una página cambian de fondo con suavidad, para descansar el ojo. Van a medio camino entre su tono y el papel.</p>
+<table><tr><td><strong>Claro</strong></td><td><code>#FEFCF9</code> Tablas y guías.</td></tr><tr><td><strong>Arena suave</strong></td><td><code>#F7F2E7</code> La mitad de la página.</td></tr><tr><td><strong>Tinte suave</strong></td><td><code>#EAF4F2</code> Comunidad y cierre.</td></tr></table>
+<h3>El logo en color</h3>
+    <div class="rejilla g3">
+      <div class="caja" style="background:#FBF8F1"><span class="rot">Sobre papel</span><svg width="210" height="26.9" style="color:#0A3744;max-width:100%"><use href="#b1"/></svg></div>
+      <div class="caja neg"><span class="rot">Sobre noche petróleo</span><svg width="210" height="26.9" style="max-width:100%"><use href="#b1"/></svg></div>
+      <div class="caja uno" style="background:#6CD3DC"><span class="rot" style="color:#0A3744">Un solo color sobre turquesa</span><svg width="210" height="26.9" style="color:#0A3744;max-width:100%"><use href="#b1"/></svg></div>
+    </div>
+
+    <h3 id="durazno">El durazno en la marca</h3>
+    <p><strong>El durazno señala una sola cosa.</strong> En el sitio es el botón principal. Fuera del sitio es el dato o la etiqueta que quieres que se vea primero. Siempre como bloque lleno, con letras noche petróleo.</p>
+    <p><strong>Tiene dos formas.</strong> El botón, solo sobre oscuro. Y la señal, una etiqueta pequeña que va sobre claro o sobre oscuro: <span class="dz" style="margin:0;display:inline-block">Hoy</span> <span class="dz" style="margin:0;display:inline-block">El más bajo</span> <span class="dz" style="margin:0;display:inline-block">Empieza aquí</span></p>
+    <div class="apl">
+      <figure><div class="ap cu"><svg width="92" height="45.7" style="color:#fff"><use href="#b2"/></svg><b>¿Rate o APR? Mira este primero</b><span class="dz">Guía nueva</span></div><figcaption>Publicación</figcaption></figure>
+      <figure><div class="ap vi"><svg width="110" height="14.1" style="color:#fff"><use href="#b1"/></svg><b>Cuánto down payment necesitas</b><span class="dz">Paso a paso</span></div><figcaption>Miniatura de YouTube</figcaption></figure>
+      <figure><div class="ap co"><div><svg width="110" height="14.1" style="color:#fff"><use href="#b1"/></svg><b>Las tasas de esta semana</b><span class="dz">Ver tasas</span></div><p>Hola. Esto fue lo que cambió desde el lunes.</p></div><figcaption>Correo</figcaption></figure>
+    </div>
+    <div class="ancha"><table>
+      <tr><th>Dónde</th><th>Cómo se usa</th></tr>
+      <tr><td>Sitio web</td><td>El botón principal sobre oscuro, uno por pantalla. La señal, en lo nuevo de hoy, el mejor dato de una tabla y la guía para empezar.</td></tr>
+      <tr><td>Publicaciones e historias</td><td>Una etiqueta corta: "Guía nueva", "Hoy", "Paso 1".</td></tr>
+      <tr><td>Videos</td><td>Una etiqueta en la miniatura, o el dato clave en pantalla.</td></tr>
+      <tr><td>Correos</td><td>El botón de la cabecera oscura.</td></tr>
+      <tr><td>PDF y presentaciones</td><td>La etiqueta de la portada, o el dato principal de una página oscura.</td></tr>
+      <tr><td>Impresos</td><td>Igual que en PDF. Falta su equivalente en tinta: se define con una prueba de imprenta.</td></tr>
+    </table></div>
+    <ul>
+      <li>No va de fondo de página completa ni detrás del logo.</li>
+      <li>No va en la A del logo.</li>
+      <li>No va en letras ni gráficas, ni en avisos de error.</li>
+      <li>Una señal por sección. En una tabla, la lleva el dato con que se ordena; si hay empate, la llevan todos los que empatan.</li>
+      <li>La señal nunca se vende ni depende de quién nos paga.</li>
+      <li>No se cambia por otro naranja, coral o rosado.</li>
+    </ul>
+
+    <h3>Cuánto de cada uno</h3>
+    <p>Lo claro manda: 80% de la página. El durazno es el 1%: por eso se nota. Es una guía de diseño, no una medida exacta.</p>
+    <div class="barra" role="img" aria-label="Papel 50%, blanco 18%, arena 12%, noche petróleo 14%, turquesa 2%, petróleo 2%, tinte 1%, durazno 1%"><i style="flex:50;background:#FBF8F1"></i><i style="flex:18;background:#FFFFFF"></i><i style="flex:12;background:#F2ECDD"></i><i style="flex:14;background:#0A3744"></i><i style="flex:2;background:#6CD3DC"></i><i style="flex:2;background:#006580"></i><i style="flex:1;background:#D9F1F3"></i><i style="flex:1;background:#F7B593"></i></div>
+
+    <h3>Mensajes</h3>
+    <table>
+      <tr><td style="color:#1B7346">✓ Bien</td><td><code>#1B7346</code> Datos al día, paso completo.</td></tr>
+      <tr><td style="color:#8A5200">! Aviso</td><td><code>#8A5200</code> Algo puede cambiar, por ejemplo una tasa.</td></tr>
+      <tr><td style="color:#B02A2A">✕ Error</td><td><code>#B02A2A</code> Solo errores de formulario.</td></tr>
+    </table>
+    <p class="nota">Siempre con ícono y palabra, nunca solo con color.</p>
+
+    <h3>Se lee bien</h3>
+    <p>Lo mínimo para texto normal es 4.5 a 1 (nivel AA). Todas pasan. Medido el 2026-12-22.</p>
+    <div class="ancha"><table><tr><th>Uso</th><th>Muestra</th><th>Contraste</th></tr><tr><td>Logo, títulos y texto</td><td><span class="mu" style="color:#0A3744;background:#FBF8F1">6.375% APR</span></td><td>12.1 a 1</td></tr><tr><td>Texto sobre arena</td><td><span class="mu" style="color:#0A3744;background:#F2ECDD">6.375% APR</span></td><td>10.8 a 1</td></tr><tr><td>Texto secundario</td><td><span class="mu" style="color:#52666C;background:#FBF8F1">6.375% APR</span></td><td>5.7 a 1</td></tr><tr><td>Texto secundario sobre arena</td><td><span class="mu" style="color:#52666C;background:#F2ECDD">6.375% APR</span></td><td>5.1 a 1</td></tr><tr><td>Logo y texto en el menú</td><td><span class="mu" style="color:#FFFFFF;background:#0A3744">6.375% APR</span></td><td>12.8 a 1</td></tr><tr><td>Letras del botón petróleo</td><td><span class="mu" style="color:#FFFFFF;background:#006580">6.375% APR</span></td><td>6.6 a 1</td></tr><tr><td>Letras del botón y la señal durazno</td><td><span class="mu" style="color:#0A3744;background:#F7B593">6.375% APR</span></td><td>7.3 a 1</td></tr><tr><td>Texto secundario sobre oscuro</td><td><span class="mu" style="color:#D9F1F3;background:#0A3744">6.375% APR</span></td><td>10.9 a 1</td></tr><tr><td>Enlaces</td><td><span class="mu" style="color:#006580;background:#FBF8F1">6.375% APR</span></td><td>6.2 a 1</td></tr><tr><td>Etiquetas</td><td><span class="mu" style="color:#0A3744;background:#D9F1F3">6.375% APR</span></td><td>10.9 a 1</td></tr><tr><td>Mensaje bien</td><td><span class="mu" style="color:#1B7346;background:#FFFFFF">6.375% APR</span></td><td>5.9 a 1</td></tr><tr><td>Mensaje aviso</td><td><span class="mu" style="color:#8A5200;background:#FFFFFF">6.375% APR</span></td><td>6.4 a 1</td></tr><tr><td>Mensaje error</td><td><span class="mu" style="color:#B02A2A;background:#FFFFFF">6.375% APR</span></td><td>6.5 a 1</td></tr><tr><td>La A del logo sobre oscuro</td><td><span class="mu" style="color:#A7E5EC;background:#0A3744">6.375% APR</span></td><td>9.2 a 1</td></tr></table></div>
+
+    <h3>Lo que no se hace</h3>
+    <ul>
+      <li>Rojo junto a una tasa o un pago: hace ver pérdidas (Bazley y otros, 2021).</li>
+      <li>Botón durazno sobre claro (la señal sí puede), o petróleo sobre noche petróleo: no se distinguen bien.</li>
+      <li>Texto turquesa sobre claro: no se lee.</li>
+      <li>La A del logo en turquesa o en durazno.</li>
+      <li>Botones en turquesa lleno sobre oscuro: muy intensos.</li>
+      <li>Durazno cerca de un error: se acerca al rojo.</li>
+      
+    </ul>
+    
+  </section>
+
+  <section id="letra">
+    <div class="cab"><span class="num">5</span><h2>Tipografía</h2><span class="chip curso">En revisión</span></div>
+    <p><strong>La regla (decidida por Leo):</strong> los títulos pueden ir en serif. Todos los números y todas las comparaciones van en sans.</p>
+    <div class="rejilla g2" style="margin-top:16px">
+      <div>
+        <h3 style="margin-top:0">Títulos · serif</h3>
+        <p class="muestra-serif">Paga menos por tu mortgage.</p>
+        <p class="nota">Literata. Libre, con buenas tildes y eñe.</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Texto y números · sans</h3>
+        <p>Compara lenders con los mismos datos, lado a lado, y entiende qué estás firmando antes del closing.</p>
+        <p class="cifra">6.875% · $2,299 · 30 años</p>
+        <p class="nota">Archivo. Libre, y es la misma de Economía Responsable.</p>
+      </div>
+    </div>
+    <p class="nota">Aprobadas por Leo el 2026-12-20 como dirección. En uso en el sitio, en computador y celular.</p>
+    <h3>Tamaños</h3>
+    <div class="esc"><div><small>Título principal · Literata 600 · 54 px, celular 39 px</small><div style="font:600 54px/1.06 var(--serif);letter-spacing:-.015em">¿Qué quieres hacer con tu dinero?</div></div><div><small>Resultado principal · Archivo 600 · 46 px, celular 44 px</small><div style="font:600 46px/1.15 var(--sans);font-variant-numeric:tabular-nums lining-nums">$2,184</div></div><div><small>Título de sección · Literata 600 · 32 px, celular 27 px</small><div style="font:600 32px/1.15 var(--serif)">Compara antes de elegir</div></div><div><small>Título de tarjeta · Literata 600 · 25 px, celular 22 px</small><div style="font:600 25px/1.2 var(--serif)">Ahorro y bancos</div></div><div><small>Número de tabla · Archivo 600 · 20 px. En celular, el dato principal sube a 25 px</small><div style="font:600 20px/1.2 var(--sans);font-variant-numeric:tabular-nums lining-nums">6.512% &nbsp; $2,184</div></div><div><small>Texto · Archivo 400 · 17 px, celular 16.5 px</small><div style="font:400 17px/1.55 var(--sans)">El APR junta la tasa y varios costos del préstamo. Por eso sirve para comparar.</div></div><div><small>Etiqueta y nota · Archivo 500 · 13 a 14 px, nunca menos</small><div style="font:500 13px/1.4 var(--sans);color:var(--gris)">Actualizado el 22 de diciembre de 2026</div></div></div>
+    <p class="nota" style="margin-top:14px">En celular el título principal mide el 10% del ancho de la pantalla, para que quepa en dos líneas. La franja de "Sitio de prueba" va en 12 px: es temporal. Títulos solo con mayúscula inicial. Líneas de texto de hasta 70 letras. Nada en cursiva dentro de una tabla.</p>
+  </section>
+
+  <section id="numeros">
+    <div class="cab"><span class="num">6</span><h2>Números</h2><span class="chip curso">En revisión</span></div>
+    <p><strong>Referencia: Rocket Mortgage</strong> (su página de tasas, vista el 2026-12-20). Lo que hacen bien y adoptamos:</p>
+    <table>
+      <tr><th>Regla</th><th>Ejemplo</th></tr>
+      <tr><td>Etiqueta chica arriba, número grande abajo</td><td>"Rate" en gris, "6.875%" en noche petróleo y más grande.</td></tr>
+      <tr><td>El número pesa más que el texto</td><td>Seminegrita, nunca delgado.</td></tr>
+      <tr><td>El signo va pegado al número</td><td>6.875% y $2,299. Sin espacio.</td></tr>
+      <tr><td>Los pagos van sin centavos</td><td>$2,299, no $2,299.00.</td></tr>
+      <tr><td>El dato secundario va entre paréntesis y más chico</td><td>1.875 <small>($6,563)</small></td></tr>
+      <tr><td>Siempre se dice de cuándo es el dato</td><td>"Tasas del 20 de diciembre de 2026".</td></tr>
+      <tr><td>Siempre se dice sobre qué ejemplo</td><td>"Sobre un mortgage de $350,000".</td></tr>
+    </table>
+    <h3>Tres decimales siempre</h3>
+    <p>Rocket quita los ceros del final y escribe 6.5%. Nosotros escribimos <strong>6.500%</strong>, porque aquí se viene a comparar: con tres decimales, las columnas quedan alineadas y se ve la diferencia de un vistazo.</p>
+
+    <h3>Así se vería una tarjeta</h3>
+    <div class="rejilla g3">
+      <div class="tasa"><h4>30 años fijo</h4>
+        <div class="par"><div><div class="eti">Rate</div><div class="cifra">6.375%</div></div><div><div class="eti">APR</div><div class="cifra">6.512%</div></div>
+        <div><div class="eti">Pago al mes</div><div class="cifra">$2,184</div></div><div><div class="eti">Puntos</div><div class="cifra">1.875 <small>($6,563)</small></div></div></div>
+        <span class="btn">Ver este mortgage</span></div>
+      <div class="tasa"><h4>15 años fijo</h4>
+        <div class="par"><div><div class="eti">Rate</div><div class="cifra">5.750%</div></div><div><div class="eti">APR</div><div class="cifra">5.981%</div></div>
+        <div><div class="eti">Pago al mes</div><div class="cifra">$2,906</div></div><div><div class="eti">Puntos</div><div class="cifra">1.750 <small>($6,125)</small></div></div></div>
+        <span class="btn">Ver este mortgage</span></div>
+      <div class="tasa"><h4>FHA 30 años</h4>
+        <div class="par"><div><div class="eti">Rate</div><div class="cifra">6.125%</div></div><div><div class="eti">APR</div><div class="cifra">6.940%</div></div>
+        <div><div class="eti">Pago al mes</div><div class="cifra">$2,127</div></div><div><div class="eti">Puntos</div><div class="cifra">1.875 <small>($6,563)</small></div></div></div>
+        <span class="btn">Ver este mortgage</span></div>
+    </div>
+
+    <h3>Así se vería una tabla</h3>
+    <table class="datos osc">
+      <thead><tr><th>Lender</th><th class="n">APR</th><th class="n">Rate</th><th class="n">Pago al mes</th><th class="n">Closing costs</th></tr></thead>
+      <tbody><tr><td><b>Lender A</b><br><small>30 años fijo</small></td><td class="n">6.512%<br><span class="dz sn">El más bajo</span></td><td class="n">6.375%</td><td class="n">$2,184</td><td class="n">$7,450</td></tr><tr><td><b>Lender B</b> <span class="np">Nos paga</span><br><small>30 años fijo</small></td><td class="n">6.588%</td><td class="n">6.500%</td><td class="n">$2,212</td><td class="n">$5,900</td></tr><tr><td><b>Lender D</b><br><small>30 años fijo</small></td><td class="n">6.901%</td><td class="n">6.875%</td><td class="n">$2,299</td><td class="n">$3,100</td></tr></tbody>
+    </table>
+    <ul style="margin-top:16px"><li>El dato con que se ordena va primero. En mortgages es el APR.</li><li>El mejor dato lleva la señal durazno. "Nos paga" va en tinte, al lado del nombre: informa, no premia.</li><li>El cabezote va en noche petróleo con letras blancas.</li></ul>
+    <p class="nota">Cifras inventadas para probar el formato, sobre un mortgage de $350,000. No son tasas reales.</p>
+  </section>
+
+  <section id="voz">
+    <div class="cab"><span class="num">7</span><h2>Voz</h2><span class="chip curso">En revisión</span></div>
+    <p><strong>Decidido:</strong> hablamos de tú, como una guía, en español de Estados Unidos, con las palabras en inglés que la gente ve en sus papeles.</p>
+    <p>Hablamos como alguien que ya pasó por el proceso y te lo explica en la mesa de la cocina. </p>
+
+    <h3>Cuatro reglas</h3>
+    <table>
+      <tr><td>Claro primero</td><td>La respuesta va en la primera frase. Después, el porqué.</td></tr>
+      <tr><td>Explica la palabra en inglés</td><td>La primera vez que sale: "closing costs, los gastos de cerrar tu mortgage".</td></tr>
+      <tr><td>Di el número y su fecha</td><td>Nunca "tasas bajas". Mejor la tasa, el día y el ejemplo.</td></tr>
+      <tr><td>Sin presión</td><td>La persona decide. No hay "últimos cupos" ni cuentas regresivas.</td></tr>
+    </table>
+
+    <h3>Así sí, así no</h3>
+    <div class="duo"><div class="si">"Antes de firmar, mira estos tres números."</div><div class="no">"Descubre las increíbles ofertas hipotecarias que tenemos para ti."</div>
+    <div class="si">"Cada lender pide un credit score distinto. Aquí ves el mínimo de cada uno."</div><div class="no">"¡Aprobación garantizada para todos!"</div>
+    <div class="si">"No pudimos leer tu ZIP code. Escribe los cinco números."</div><div class="no">"Error: entrada inválida."</div>
+    <div class="si">"Compara estos lenders"</div><div class="no">"Haz clic aquí"</div></div>
+
+    <h3>Cómo decimos quién nos paga</h3>
+    <div class="si">"Este lender nos paga si lo eliges. Eso no cambia el orden de la tabla."</div>
+    <p class="nota">Va arriba de la tabla, no al final de la página. Solo se publica si es verdad: el orden de la tabla tiene que funcionar así.</p>
+
+    <h3>Palabras</h3>
+    <div class="ancha"><table>
+      <tr><th>Usamos</th><th>Evitamos</th></tr>
+      <tr><td>mortgage, hipoteca</td><td>crédito hipotecario, hipoteca a tipo fijo</td></tr>
+      <tr><td>down payment (enganche, al explicarlo)</td><td>entrada, pago inicial</td></tr>
+      <tr><td>closing, closing costs</td><td>gastos de formalización</td></tr>
+      <tr><td>credit score</td><td>puntaje crediticio, scoring</td></tr>
+      <tr><td>lender, broker</td><td>entidad, gestor</td></tr>
+      <tr><td>rate y APR</td><td>TIN, TAE</td></tr>
+      <tr><td>dinero</td><td>plata, lana, pasta</td></tr>
+      <tr><td>comparar, revisar, entender</td><td>descubre, aprovecha, increíble</td></tr>
+    </table></div>
+    <p class="nota">"Dinero" se entiende igual en todos los países. "Plata" suena a Sudamérica y "lana" a México. En redes, quien firma puede usar su propia palabra. La lista completa vive en <code>marca/glosario.md</code>.</p>
+
+    <h3>Lo que nunca decimos</h3>
+    <ul>
+      <li>"Garantizado", "sin riesgo" o "el mejor", sin una prueba al lado.</li>
+      <li>Qué debe hacer alguien con su dinero. Explicamos y comparamos; la persona decide.</li>
+      <li>Nada que haga sentir mal a alguien por su credit score, su acento o sus papeles.</li>
+    </ul>
+  </section>
+
+  <section id="piezas">
+    <div class="cab"><span class="num">8</span><h2>Piezas</h2><span class="chip curso">En revisión</span></div>
+    <p>Con estas piezas se arma cualquier página. El home las usa todas: <a href="https://www.invierteyahorra.com" style="color:#006580">invierteyahorra.com</a>.</p>
+    <div class="ancha"><table>
+      <tr><th>Pieza</th><th>Cómo es</th></tr>
+      <tr><td>Menú</td><td>Noche petróleo, logo a la izquierda y un botón durazno a la derecha.</td></tr>
+      <tr><td>Banner principal</td><td>Noche petróleo con luz. Una pregunta, tres caminos y una calculadora blanca.</td></tr>
+      <tr><td>Botón</td><td>48 px de alto, esquinas de 10. Petróleo sobre claro, durazno sobre oscuro. El segundo botón va solo con contorno.</td></tr>
+      <tr><td>Señal</td><td><span class="dz" style="margin:0;display:inline-block">Hoy</span> &nbsp;Etiqueta durazno. Una por sección.</td></tr>
+      <tr><td>Nos paga</td><td><span class="np">Nos paga</span> &nbsp;Etiqueta en tinte, al lado del nombre de la compañía.</td></tr>
+      <tr><td>Tabla para comparar</td><td>Cabezote noche petróleo, filas blancas y el dato que ordena primero.</td></tr>
+      <tr><td>Calculadora</td><td>Caja blanca. Las preguntas arriba, el resultado grande y la gráfica en petróleo y turquesa.</td></tr>
+      <tr><td>Cajas y filas</td><td>Para agrupar temas. Reglas abajo.</td></tr>
+      <tr><td>Fondos de sección</td><td>Alternan con suavidad. Ver <a href="#color" style="color:#006580">Color</a>.</td></tr>
+      <tr><td>Pie de página</td><td>Noche petróleo, enlaces en blanco y aviso legal.</td></tr>
+    </table></div>
+    <h3>Íconos</h3>
+    <p><strong>Sencillos y de línea.</strong> Ayudan a encontrar el tema antes de leer. Siempre van con su palabra.</p>
+    <div class="icos"><div><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13 14 5l10 8M7 11v12h14V11M12 23v-6h4v6"/></svg><span>Casa</span></div><div><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 23h20M7 19v-4M14 19v-8M21 19V6"/></svg><span>Inversiones</span></div><div><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8c0-4 18-4 18 0s-18 4-18 0v6c0 4 18 4 18 0V8M5 14v6c0 4 18 4 18 0v-6"/></svg><span>Ahorro y bancos</span></div><div><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a10 10 0 1 0 20 0a10 10 0 1 0-20 0M9 14.5l3.5 3.5 6.5-7"/></svg><span>Es gratis</span></div><div><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h10l10 10-9 9L4 14zM9.5 10h.01"/></svg><span>Nos paga</span></div><div><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h20M4 14h13M4 21h7"/></svg><span>El orden</span></div><div><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 24V4M14 6h8l3 3.500-3 3.500h-8M14 13H6l-3 3.500L6 20h8"/></svg><span>Tú decides</span></div></div>
+    <ul>
+      <li>Línea de 2 en un cuadro de 28, con puntas redondas. Sin relleno.</li>
+      <li>Un solo color: petróleo sobre claro, turquesa suave sobre oscuro. Nunca durazno.</li>
+      <li>Una sola idea por ícono, con las menos líneas posibles.</li>
+      <li>El mismo ícono para el mismo tema, en todas partes.</li>
+      <li>Los archivos están en <code>marca/iconos/</code>.</li>
+    </ul>
+    <h3>Cajas y filas</h3>
+    <p>Cuando hay varios temas, se agrupan en cajas de solo contorno. Cada tema es una fila con flecha.</p>
+    <div class="ejc"><div class="t"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13 14 5l10 8M7 11v12h14V11M12 23v-6h4v6"/></svg><b>Casa</b></div><p>Encuentra tu mortgage.</p><div class="f">Mortgages a 30 años<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#006580" stroke-width="2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></div><div class="f">FHA o convencional<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#006580" stroke-width="2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></div></div>
+    <ul>
+      <li>Contorno suave, esquinas de 18 y sin sombra. Por dentro, solo la luz blanca muy suave.</li>
+      <li>Un ícono, un título, una frase corta y hasta cuatro filas.</li>
+      <li>El detalle va en la página de cada tema, no en la caja.</li>
+      <li>No más de dos secciones con cajas de contorno por página. Las demás usan solo filas.</li>
+    </ul>
+    <p class="nota">Los estilos viven en <code>estilos/piezas.css</code> y <code>estilos/home.css</code>.</p>
+  </section>
+
+  <section id="celular">
+    <div class="cab"><span class="num">9</span><h2>Celular</h2><span class="chip curso">En revisión</span></div>
+    <p><strong>El celular no es una versión recortada.</strong> Tiene la misma información, ordenada para una mano y una pantalla angosta.</p>
+    <div class="largo"><img class="cel" src="img/celular.jpg" width="2007" height="1212" alt="El home en tres teléfonos: inicio con calculadora, tarjetas para comparar y guías"></div>
+    <table>
+      <tr><td>Primera pantalla</td><td>La pregunta, los tres caminos en una fila y el comienzo de la calculadora.</td></tr>
+      <tr><td>Menú</td><td>Noche petróleo, 56 px. Se queda arriba al bajar.</td></tr>
+      <tr><td>Tablas</td><td>Cada fila se vuelve una tarjeta. El dato que ordena va grande, arriba a la derecha, con su señal durazno.</td></tr>
+      <tr><td>Cajas</td><td>Se deslizan de lado y la siguiente se asoma, para que se note.</td></tr>
+      <tr><td>Lo que se toca</td><td>Mínimo 44 px de alto. Responde al dedo con un cambio de tono.</td></tr>
+      <tr><td>Campos</td><td>Letra de 16 px o más, para que el iPhone no haga zoom.</td></tr>
+      <tr><td>Bordes</td><td>16 px a cada lado. Nada se sale de la pantalla.</td></tr>
+    </table>
+    <p class="nota">Probado en anchos de 320 a 440 px. Leo lo vio en su teléfono el 2026-12-22.</p>
+  </section>
+
+  
+
+  
+</main>
+</div>
+</body>
+</html>

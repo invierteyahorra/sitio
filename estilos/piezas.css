@@ -1,0 +1,62 @@
+/* Invierte y Ahorra · piezas del sitio. Reglas: marca/manual.md */
+:root { --papel:#FBF8F1; --blanco:#FFF; --arena:#F2ECDD; --tinte:#D9F1F3; --turquesa:#6CD3DC; --suave:#A7E5EC; --durazno:#F7B593; --petroleo:#006580; --noche:#0A3744; --gris:#52666C; --linea:#0A374426; --error:#B02A2A; --serif:Literata,Georgia,serif; --sans:Archivo,Arial,sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--papel); color:var(--noche); font:17px/1.55 var(--sans); }
+h1,h2,h3 { font-family:var(--serif); font-weight:600; line-height:1.15; margin:0; text-wrap:balance; }
+h1 { font-size:44px; } h2 { font-size:28px; } h3 { font-size:20px; } p { margin:0; }
+a { color:var(--petroleo); text-underline-offset:3px; }
+.ancho { max-width:1120px; margin:0 auto; padding:0 24px; }
+.nota { font-size:14px; color:var(--gris); }
+.num { font-variant-numeric:tabular-nums lining-nums; }
+:focus-visible { outline:3px solid var(--petroleo); outline-offset:3px; }
+.oscuro { background:var(--noche); color:#fff; } .oscuro :focus-visible { outline-color:var(--turquesa); } .oscuro .nota { color:var(--tinte); } .oscuro a:not(.boton) { color:#fff; }
+/* logo: la A toma su color segun el fondo */
+.logo { display:block; color:var(--noche); --a:var(--petroleo); } .oscuro .logo { color:#fff; --a:var(--suave); }
+/* botones */
+.boton { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 22px; border:0; border-radius:10px; background:var(--petroleo); color:#fff; font:600 17px var(--sans); text-decoration:none; cursor:pointer; }
+.boton:hover { background:#004F65; } .boton:active { background:#003D4F; }
+/* durazno: solo la accion principal, solo sobre oscuro, una vez por pantalla */
+.oscuro .boton { background:var(--durazno); color:var(--noche); } .oscuro .boton:hover { background:#FAC9AE; } .oscuro .boton:active { background:#E59E79; }
+.boton.dos { background:none; color:var(--noche); box-shadow:inset 0 0 0 1.5px var(--noche); } .boton.dos:hover { background:var(--arena); }
+.oscuro .boton.dos { background:none; color:#fff; box-shadow:inset 0 0 0 1.5px #fff; } .oscuro .boton.dos:hover { background:#ffffff1f; }
+/* menu */
+.menu .ancho { display:flex; align-items:center; gap:28px; min-height:76px; } .menu .logo { margin-right:auto; }
+.menu nav { display:flex; gap:26px; } .menu nav a { text-decoration:none; padding:10px 0; } .menu nav a:hover { text-decoration:underline; }
+.menu details { display:none; } .menu summary { list-style:none; cursor:pointer; padding:12px 0; font-weight:600; } .menu summary::-webkit-details-marker { display:none; }
+/* formulario */
+.formulario { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; align-items:start; background:#fff; color:var(--noche); border:1px solid var(--linea); border-radius:16px; padding:26px; }
+.campo label { display:block; font-weight:600; font-size:15px; margin-bottom:6px; }
+.campo input,.campo select { width:100%; height:48px; padding:0 14px; border:1.5px solid #6B7F85; border-radius:10px; background:#fff; color:var(--noche); font:17px var(--sans); }
+.campo select { -webkit-appearance:none; appearance:none; padding-right:42px; cursor:pointer; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23006580' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.500 6l4.500 4.500L12.500 6'/%3E%3C/svg%3E") no-repeat right 16px center; }
+.campo .nota { display:block; margin-top:6px; } .campo.mal input { border-color:var(--error); } .campo.mal .nota { color:var(--error); }
+.formulario .boton { grid-column:1/-1; justify-self:start; }
+/* tarjeta de mortgage */
+.tarjetas { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.tarjeta { background:#fff; border:1px solid var(--linea); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:18px; }
+.tarjeta h3 { padding-bottom:14px; border-bottom:1px solid var(--linea); }
+.datos { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0; } .datos dt { font-size:14px; color:var(--gris); } .datos dd { margin:0; font-size:22px; font-weight:600; }
+/* aviso de quien nos paga */
+.aviso { background:var(--tinte); border-radius:12px; padding:14px 18px; font-size:15.5px; }
+/* senal: durazno, lo que se mira primero */
+.senal { display:inline-block; background:var(--durazno); color:var(--noche); font:600 13px/1.3 var(--sans); letter-spacing:0; border-radius:6px; padding:3px 9px; white-space:nowrap; }
+/* luz: siempre de arriba y apenas visible. !important para que sobreviva al cambio de color con el mouse */
+.boton:not(.dos) { background-image:linear-gradient(180deg,#6CD3DC12,#6CD3DC00) !important; }
+.oscuro .boton:not(.dos) { background-image:linear-gradient(180deg,#ffffff17,#ffffff00) !important; } .oscuro .calc .boton { background-image:linear-gradient(180deg,#6CD3DC12,#6CD3DC00) !important; }
+/* tabla para comparar */
+.comparar { width:100%; border-collapse:separate; border-spacing:0; background:#fff; border:1px solid var(--linea); border-radius:16px; overflow:hidden; }
+.comparar th { font-weight:500; font-size:14.5px; color:#fff; text-align:right; padding:15px 18px; background:linear-gradient(180deg,#0D3D4B,var(--noche)); } .comparar th .nota { color:inherit; font-size:inherit; } .comparar td { text-align:right; padding:18px; border-top:1px solid var(--linea); font-size:20px; font-weight:600; }
+.comparar th:first-child,.comparar td:first-child { text-align:left; } .comparar td:first-child { font-size:17px; } .comparar small { display:block; font-weight:400; font-size:14px; color:var(--gris); }
+.comparar .boton { min-height:44px; padding:0 18px; font-size:16px; }
+/* autor */
+.autor { display:flex; gap:18px; align-items:center; border-top:1px solid var(--linea); border-bottom:1px solid var(--linea); padding:20px 0; } .autor .foto { flex:none; width:68px; height:68px; border-radius:50%; background:var(--arena); display:grid; place-items:center; font-size:13px; color:var(--gris); }
+/* pie */
+.pie { padding:48px 0 36px; } .pie .cols { display:grid; grid-template-columns:2fr 1fr 1fr; gap:32px; } .pie a { display:block; padding:7px 0; text-decoration:none; } .pie a:hover { text-decoration:underline; } .pie .legal { border-top:1px solid #ffffff33; margin-top:30px; padding-top:20px; max-width:none; }
+@media (max-width:760px) {
+  h1 { font-size:32px; } h2 { font-size:24px; } .ancho { padding:0 16px; }
+  .menu nav.largo,.menu .ancho > .boton { display:none; } .menu details { display:block; } .menu .ancho { min-height:64px; position:relative; }
+  .menu details nav { position:absolute; z-index:9; left:0; right:0; top:100%; flex-direction:column; gap:0; background:var(--noche); padding:8px 16px 20px; border-top:1px solid #ffffff33; } .menu details nav a { padding:13px 0; }
+  .formulario,.tarjetas { grid-template-columns:1fr; } .formulario .boton,.tarjeta .boton { justify-self:stretch; }
+  .comparar,.comparar tbody { display:block; } .comparar { background:none; border:0; border-radius:0; } .comparar thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .comparar tr { display:grid; grid-template-columns:1fr 1fr; gap:14px; background:#fff; border:1px solid var(--linea); border-radius:16px; padding:20px; margin-bottom:14px; } .comparar td { padding:0; border:0; text-align:left; } .comparar td::before { content:attr(data-t); display:block; font-weight:400; font-size:14px; color:var(--gris); } .comparar td:first-child,.comparar td:last-child { grid-column:1/-1; } .comparar .boton { width:100%; min-height:48px; }
+  .pie .cols { grid-template-columns:1fr 1fr; } .pie .cols > :first-child { grid-column:1/-1; }
+}
