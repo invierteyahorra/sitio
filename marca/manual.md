@@ -1,6 +1,6 @@
 # Manual de marca · Invierte y Ahorra
 
-Versión 2.0, 2026-12-22. **En revisión: falta el visto bueno de Alfredo.** La versión para ver, con muestras, es `manual.html`.
+Versión 2.2, 2026-12-22. **En revisión: falta el visto bueno de Alfredo.** La versión para ver, con muestras, es `manual.html`.
 
 ## 1. Fundamento
 - **Qué es:** una guía. **Qué debe sentir la persona:** confianza y claridad. **Trato:** de tú.
@@ -8,26 +8,28 @@ Versión 2.0, 2026-12-22. **En revisión: falta el visto bueno de Alfredo.** La 
 - **Nombre:** "Invierte y Ahorra", mayúscula en las dos palabras y la "y" en minúscula. La forma corta nunca es "IA": se lee inteligencia artificial. Si no cabe el nombre, va el símbolo en su círculo.
 
 ## 2. Logo
-**La idea:** la A de "Ahorra" es una cerradura. El símbolo vive dentro del nombre. Dice ahorro, seguridad y una puerta que se abre.
+**La idea:** el símbolo es una A con una cerradura. Dice ahorro, seguridad y una puerta que se abre. Va siempre antes del nombre, y en el nombre la A de "Ahorra" es la letra normal.
 
 | Versión | Cuándo |
 |---|---|
-| B1, horizontal | La principal: sitio, correos, documentos |
-| B2, dos líneas | Publicaciones, portadas, videos y espacios angostos |
-| B4, símbolo en círculo | Foto de perfil, ícono y pestaña del navegador |
+| A1, horizontal | La principal: sitio, correos, documentos |
+| E1, dos líneas | Publicaciones y espacios angostos |
+| J1, símbolo arriba | Portadas, videos y piezas centradas |
+| D1 y H1, un solo color | Fondos de color, fotos y una sola tinta. D1 horizontal, H1 en dos líneas |
+| S, el símbolo solo | Foto de perfil, ícono y pestaña del navegador |
 
-| Fondo | Nombre | La A |
+| Fondo | Nombre | El símbolo |
 |---|---|---|
 | Oscuro | Blanco `#FFFFFF` | Turquesa suave `#A7E5EC` |
 | Claro | Noche petróleo `#0A3744` | Petróleo `#006580` |
 
-- **Un solo color:** todo blanco o todo noche petróleo, para fotos de fondo, tamaños muy chicos e impresión a una tinta. En negro solo si no se puede usar color.
-- **Cómo está hecho:** Bricolage Grotesque 700, con su dibujo para tamaños chicos (opsz 20). Solo se usa en el logo. La A es un triángulo angosto con la punta cortada; la cerradura llega hasta la base y la A sube un trazo sobre la I. La "y" va al 88%. En B2, "Invierte" y "y Ahorra" miden el mismo ancho. En B4, la A llena el círculo con más aire abajo.
-- **Espacio libre:** el ancho de una A por cada lado.
-- **Tamaño mínimo:** B1 140 px de ancho, B2 80 px, B4 32 px (16 px solo en la pestaña).
-- **No se hace:** estirarlo, inclinarlo, repetir el símbolo al lado, cambiar el color de la A, escribirlo con otra letra ni sacar la A del círculo.
-- **Archivos:** `logo/svg/` para web y diseño, `logo/png/` para redes y documentos, `logo/un-color-negro/`.
-- **Imagen al compartir:** B1 pequeño, centrado, sobre noche petróleo, 1200 x 630.
+- **Un solo color:** todo blanco o todo noche petróleo.
+- **Cómo está hecho:** Bricolage Grotesque 700, con su dibujo para tamaños chicos (opsz 20). Solo se usa en el logo. La "y" va al 88%. La A del símbolo va calada en el círculo y deja ver el fondo, con más aire abajo. En E1 y J1, "Invierte" y "y Ahorra" miden el mismo ancho. En J1 el símbolo mide tres cuartos del ancho del nombre.
+- **Espacio libre:** el ancho de una A del nombre por cada lado.
+- **Tamaño mínimo:** A1 160 px de ancho, E1 110 px, J1 64 px, S 32 px (16 px solo en la pestaña).
+- **No se hace:** estirarlo, inclinarlo, quitarle el símbolo, ponerle otro color, escribirlo con otra letra ni sacar la A del círculo.
+- **Archivos:** `logo/svg/` para web y diseño, `logo/png/` para redes y documentos.
+- **Imagen al compartir:** A1 pequeña, centrada, sobre noche petróleo, 1200 x 630.
 
 ## 3. Color
 Fondos claros, un solo tono oscuro, la familia de la turquesa y un solo color cálido.
@@ -39,7 +41,7 @@ Fondos claros, un solo tono oscuro, la familia de la turquesa y un solo color c�
 | Arena | `#F2ECDD` | `--arena` | Separa secciones |
 | Tinte | `#D9F1F3` | `--tinte` | Etiquetas y texto secundario sobre oscuro |
 | Turquesa | `#6CD3DC` | `--turquesa` | Gráficas y subrayados |
-| Turquesa suave | `#A7E5EC` | `--suave` | La A del logo, íconos y opción elegida, sobre oscuro |
+| Turquesa suave | `#A7E5EC` | `--suave` | El símbolo del logo, íconos y opción elegida, sobre oscuro |
 | Petróleo | `#006580` | `--petroleo` | Botones sobre claro y enlaces |
 | Noche petróleo | `#0A3744` | `--noche` | Logo, menú, títulos y texto |
 | Gris | `#52666C` | `--gris` | Texto secundario |
@@ -58,7 +60,7 @@ Fondos claros, un solo tono oscuro, la familia de la turquesa y un solo color c�
 **El durazno** señala una sola cosa, siempre como bloque lleno con letras noche petróleo. Tiene dos formas:
 - *Botón:* solo sobre oscuro, uno por pantalla.
 - *Señal:* etiqueta pequeña ("Hoy", "El más bajo", "Empieza aquí"), sobre claro u oscuro, una por sección. En una tabla la lleva el dato con que se ordena; si hay empate, todos los que empatan. Nunca se vende ni depende de quién nos paga.
-- No va de fondo de página, detrás del logo, en la A, en letras, en gráficas ni en errores.
+- No va de fondo de página, detrás del logo, en el símbolo, en letras, en gráficas ni en errores.
 
 **La luz:** un brillo mínimo, dentro del mismo color, en botones, cajas y fondos oscuros. Si alguien nota el degradado, está muy fuerte. No va en logo, textos, íconos, señales ni gráficas. Sin sombras, relieves ni efecto de vidrio.
 
