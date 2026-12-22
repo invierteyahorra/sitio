@@ -2,6 +2,8 @@
 
 Claude: lee este archivo completo antes de cambiar algo. Aplica para Leo y para Alfredo.
 
+**La idea:** Leo y Alfredo pueden pedir y crear lo que quieran: contenido, distribución, páginas, secciones y piezas nuevas. Todo se construye sobre el manual de marca. Cuando pidan algo, hazlo con el manual; si lo que piden se sale de él, dilo, propón cómo lograrlo con la marca y deja que la persona decida.
+
 **Estado de la marca:** versión 2.2, en revisión. Falta el visto bueno de Alfredo. Mientras tanto, es la que se usa.
 
 ## Qué es
@@ -14,7 +16,7 @@ Un sitio en español para comparar mortgages, inversiones y ahorro en Estados Un
 4. Si necesitas ver las piezas, abre `marca/manual.html` y `marca/piezas.html`.
 
 ## Reglas que no se saltan
-- **Colores y letras:** salen de las variables de `estilos/piezas.css`. No inventes colores, letras ni estilos nuevos. Si falta una pieza, propónla y pregunta.
+- **Colores y letras:** salen de las variables de `estilos/piezas.css`. No inventes colores ni letras nuevas. Si falta una pieza o una distribución, créala con lo que ya está en el manual.
 - **Botones:** petróleo sobre claro, durazno sobre noche petróleo. Un solo botón durazno por pantalla.
 - **Logo:** siempre desde los archivos de `marca/logo/`. Nunca escrito con una fuente. La forma corta nunca es "IA".
 - **Números:** en Archivo (sans), con tres decimales en las tasas de mortgage, el signo pegado y los pagos sin centavos. En mortgages se ordena por APR.
@@ -32,7 +34,7 @@ Un sitio en español para comparar mortgages, inversiones y ahorro en Estados Un
 3. **Qué se escribe para cada página:** `<title>`, descripción, `og:title`, `og:description` y `og:url`. Un solo `<h1>`.
 4. **El orden de una guía:** la respuesta en la primera frase, el dato con su fecha y su ejemplo, la explicación, la tabla o la calculadora si ayuda, el autor (`.autor`), las fuentes y la nota de que es información, no asesoría personal.
 5. **El orden de un comparativo:** el título, con qué dato se ordena y la fecha, el aviso de quién nos paga arriba de la tabla (`.aviso`), la tabla (`.comparar`), cómo leerla y las fuentes.
-6. **Las piezas:** se usan las de `marca/piezas.html` y las del home, con su misma clase. El texto corrido va en líneas de hasta 70 letras. Todavía no hay una plantilla aprobada de guía ni de comparativo: la primera página de cada tipo la revisa Leo y queda como modelo.
+6. **Las piezas:** se usan las de `marca/piezas.html` y las del home, con su misma clase. El texto corrido va en líneas de hasta 70 letras. Todavía no hay una plantilla aprobada de guía ni de comparativo: quien haga la primera página de cada tipo propone su distribución sobre el manual, la ven los dos y queda como modelo.
 7. **Los datos de ejemplo del home** (Lender A, Banco B, las tasas) son inventados. No se copian a otra página ni se citan como reales.
 8. **La franja de prueba:** en una página con datos reales dice "Sitio de prueba. Página en revisión.", porque "Todos los datos son inventados" ya no sería cierto.
 
@@ -45,8 +47,9 @@ Un sitio en español para comparar mortgages, inversiones y ahorro en Estados Un
 
 - `main` tiene candado: GitHub rechaza los cambios directos. Todo entra por pull request.
 - Una sola tarea por rama. Antes de empezar, trae lo último de `main`.
-- Los cambios de contenido los aprueba Alfredo. Los de diseño (estilos, logo, colores, piezas, menú) los aprueba Leo.
-- Un cambio de contenido no toca `estilos/`, `marca/` ni el menú. Si hace falta, va en otro pull request para Leo.
+- Cada uno puede proponer cualquier cambio de contenido, distribución o diseño que siga el manual. Alfredo lleva el contenido y el SEO; Leo lleva la marca. Si un cambio afecta lo que lleva el otro, se lo muestra antes de unirlo.
+- Una pieza nueva agrega estilos sin cambiar los que ya usan otras páginas.
+- **Cambiar la marca misma** (logo, colores, letras, reglas del manual) lo deciden los dos. Va en su propio pull request y se actualiza el manual.
 - Si se une algo por error, avisa y revierte el pull request.
 
 ## Mientras sea un sitio de prueba
