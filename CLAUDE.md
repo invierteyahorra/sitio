@@ -2,7 +2,7 @@
 
 Claude: lee este archivo completo antes de cambiar algo. Aplica para Leo y para Alfredo.
 
-**Estado de la marca:** versión 2.0, en revisión. Falta el visto bueno de Alfredo. Mientras tanto, es la que se usa.
+**Estado de la marca:** versión 2.2, en revisión. Falta el visto bueno de Alfredo. Mientras tanto, es la que se usa.
 
 ## Qué es
 Un sitio en español para comparar mortgages, inversiones y ahorro en Estados Unidos: www.invierteyahorra.com. La marca es una guía: confianza y claridad.
