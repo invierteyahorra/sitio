@@ -39,7 +39,7 @@ Un sitio en español para comparar mortgages, inversiones y ahorro en Estados Un
 8. **Si cambia una tasa,** revisa también el home y las otras páginas que repiten la tabla.
 
 ## La capa general
-El menú, el logo con su enlace al inicio, el pie, la flecha de volver arriba y el estilo de la estrella de lo provisional viven en `general/`. Al publicar, Vercel corre `general/armar.mjs` y los pone en todas las páginas, también en las nuevas.
+El menú (fijo arriba al bajar), el logo con su enlace al inicio, el pie, la flecha de volver arriba y el estilo de la estrella de lo provisional viven en `general/`. Al publicar, Vercel corre `general/armar.mjs` y los pone en todas las páginas, también en las nuevas.
 - **Para cambiar el menú, el pie o la flecha,** edita `general/arriba.html`, `general/abajo.html` o `general/general.css`. Cambia en todo el sitio a la vez.
 - **Lo que una página traiga en esos lugares se reemplaza.** No los edites dentro de una página: no va a salir.
 - **Para ver el sitio completo en tu computador:** `node general/armar.mjs` y abre la carpeta `publico/` con un servidor local. `publico/` no se sube.
