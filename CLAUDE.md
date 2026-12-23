@@ -59,6 +59,13 @@ Cada uno publica sin autorización del otro. Lo que importa es nunca dañar lo q
 - **Todo lo que se sube queda con el diseño del sitio.** En las carpetas de contenido, al publicar se ponen solas las hojas de estilo, y se quitan los `<style>`, las hojas de otros sitios y los colores o letras escritos dentro de la página.
 - **Antes de unir, trae lo último de `main`** y mira los pull requests abiertos del otro. Si los dos cambiaron el mismo archivo, se conservan el contenido de Alfredo y el diseño de Leo.
 
+## Portadas y fechas, para Google
+Cada artículo lleva su portada (1200 x 675, con la sección y el título), su fecha de publicación y la de actualización, a la vista y en los datos que lee Google. Todo lo pone la capa general al publicar.
+- **Página nueva o título cambiado:** corre `node general/portadas.mjs` (necesita Google Chrome) y sube la carpeta `portadas/` y los dos archivos `.json` de `general/`. Mientras una página no tenga portada, usa la imagen general.
+- **Fecha de actualización:** es la que el autor escribe en "Actualizado el 23 de diciembre de 2026", en el bloque `.autor`. Al cambiar un dato, cambia esa fecha.
+- **Fecha de publicación:** el primer día que la página estuvo en GitHub, anotada en `general/fechas.json`. Para fijar otra, pon `<meta name="publicado" content="2026-12-28">` en la página.
+- La portada no lleva tasas ni fechas, para que no se quede vieja.
+
 ## Cómo se hace un cambio
 1. Crea una rama nueva desde `main`, con un nombre corto: `alfredo/guia-apr` o `leo/menu`.
 2. Haz el cambio y revísalo en el navegador, en computador y en celular.
@@ -84,7 +91,8 @@ Cualquiera puede leerlo. Nunca subas contraseñas, claves, contratos, datos de p
 |---|---|
 | `index.html` | El home |
 | `estilos/piezas.css` | Colores, letras y piezas. La fuente única de la marca |
-| `general/` | La capa general: menú, logo, pie y flecha de todas las páginas |
+| `general/` | La capa general: menú, logo, pie y flecha de todas las páginas, y lo que lee Google |
+| `portadas/` | La portada de cada página. Se hacen con `general/portadas.mjs`, no a mano |
 | `cuentas-de-ahorro/`, `certificados-de-deposito/`, `cuentas-de-cheques/`, `guias/` | Las páginas por producto y las guías. `index.html` es la principal de cada una |
 | `robots.txt` | Lo que lee Google. `sitemap.xml` se arma al publicar |
 | `estilos/home.css` | Los estilos propios del home |
