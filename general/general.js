@@ -48,7 +48,7 @@ document.querySelectorAll('table.comparar:not(.datos)').forEach((tabla, k) => {
   const dicho = plano(original);
   const inicial = cols.find(c => !c.texto && dicho.includes('por ' + (c.t === 'Ganancias' ? 'lo que ganas' : plano(c.t)) + (/^APY a/.test(c.t) ? '' : ',')) && sigue(c, false)) || cols.find(c => !c.texto && sigue(c, false));
 
-  const marca = () => cols.forEach(c => { if (c === actual) c.th.setAttribute('aria-sort', c.baja !== reves ? 'descending' : 'ascending'); else c.th.removeAttribute('aria-sort'); });
+  const marca = () => { cols.forEach(c => { if (c === actual) c.th.setAttribute('aria-sort', c.baja !== reves ? 'descending' : 'ascending'); else c.th.removeAttribute('aria-sort'); }); filas.forEach(f => [...f.cells].forEach((c, i) => c.classList.toggle('activa', i === actual.i))); };
   const ordena = (c, r) => {
     actual = c; reves = r;
     const dir = c.baja !== r ? -1 : 1;
