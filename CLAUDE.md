@@ -68,6 +68,13 @@ Cada artículo lleva su portada (1200 x 675, con la sección y el título), su f
 - **Fecha de publicación:** el primer día que la página estuvo en GitHub, anotada en `general/fechas.json`. Para fijar otra, pon `<meta name="publicado" content="2026-12-28">` en la página.
 - La portada no lleva tasas ni fechas, para que no se quede vieja.
 
+## Las tablas para comparar
+Toda tabla `<table class="comparar">` con 4 filas o más recibe sola, desde la capa general, "Ordenar por" y "Mostrar", y el nombre de cada fila lleva al mismo análisis que el botón "Ver". No hay que escribir nada.
+- Se ordena por nombre y por las columnas que empiezan por APY, Ganas, Mensualidad, Para abrir o Mínimo para abrir. Usa esos nombres en las tablas nuevas.
+- El orden en que escribes las filas es el que se ve al llegar. Lo que no tiene número ("No lo dice") va al final.
+- "Mostrar" sale de lo que dice cada fila debajo del nombre: Banco por internet, Banco con sucursales, Credit union, NCUA.
+- Una tabla que no es para comparar bancos lleva `class="comparar datos"` y se queda como está.
+
 ## El barrido diario
 Todos los días a las 6 a.m. de Miami, y en cada pull request, GitHub revisa todas las páginas contra las reglas: título, descripción, portada propia, "Publicado el" y "Actualizado el", datos para Google, menú y pie.
 - Lo que puede arreglar solo (portadas y fechas de publicación que falten) lo propone en un pull request llamado "Barrido".
