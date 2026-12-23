@@ -19,6 +19,6 @@
 @media (max-width:760px) { .camino .prov { top:4px; right:4px; width:8px; height:8px; } .calc .prov { top:14px; right:14px; } }
 
 /* debajo del titulo: autor y fecha, en pequeno */
-.firma { margin-top:14px; font:500 14px/1.4 var(--sans); color:var(--gris); letter-spacing:.01em; } .firma strong { font-weight:600; color:var(--noche); } .firma span { color:var(--durazno); font-weight:700; margin:0 4px; }
+.firma { margin-top:12px; font:400 13px/1.4 var(--sans); color:#60737A; } .firma strong { font-weight:500; color:inherit; } .firma span { color:var(--durazno); margin:0 3px; }
 .firma + .sub { margin-top:14px; }
-@media (max-width:600px) { .firma { margin-top:10px; font-size:13px; } }
+@media (max-width:600px) { .firma { margin-top:9px; font-size:12.5px; } }
