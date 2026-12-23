@@ -1,5 +1,5 @@
 // Hace la portada de cada pagina (1200 x 675, para Google y para compartir) y anota su fecha de publicacion.
-// Se corre a mano cuando hay paginas nuevas o cambia un titulo:  node general/portadas.mjs
+// Corre solo en GitHub con cada pull request (.github/workflows/portadas.yml). A mano:  node general/portadas.mjs
 // Necesita Google Chrome. Si no esta en el lugar de siempre:  CHROME=/ruta/a/chrome node general/portadas.mjs
 // La portada lleva solo la seccion y el titulo (el <h1>), sin tasas, para que no se quede vieja.
 import { execFileSync, execFile } from 'node:child_process';
@@ -79,7 +79,7 @@ const una = (p, i) => new Promise((ok, mal) => {
   const f = join(tmp, i + '.html');
   writeFileSync(f, pagina(p));
   mkdirSync(dirname(p.png), { recursive: true });
-  execFile(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1200,675', '--virtual-time-budget=6000', `--user-data-dir=${join(tmp, 'c' + i)}`, `--screenshot=${p.png}`, 'file://' + f], { timeout: 60000 }, e => e && !existsSync(p.png) ? mal(e) : (hechas[p.url] = p.huella, ok()));
+  execFile(chrome, [...(process.env.CI ? ['--no-sandbox'] : []), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1200,675', '--virtual-time-budget=6000', `--user-data-dir=${join(tmp, 'c' + i)}`, `--screenshot=${p.png}`, 'file://' + f], { timeout: 60000 }, e => e && !existsSync(p.png) ? mal(e) : (hechas[p.url] = p.huella, ok()));
 });
 let i = 0;
 await Promise.all(Array.from({ length: 6 }, async () => { while (i < cola.length) { const n = i++; await una(cola[n], n); } }));
