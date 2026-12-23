@@ -60,13 +60,14 @@ Cada uno publica sin autorización del otro. Lo que importa es nunca dañar lo q
 - **Antes de unir, trae lo último de `main`** y mira los pull requests abiertos del otro. Si los dos cambiaron el mismo archivo, se conservan el contenido de Alfredo y el diseño de Leo.
 
 ## Portadas y fechas, para Google
-Cada artículo lleva su portada (1200 x 675, con la sección y el título), su fecha de publicación y la de actualización, a la vista y en los datos que lee Google. Todo lo pone la capa general al publicar.
+Cada artículo lleva su portada (1200 x 675, con una ilustración según la sección, la sección y el título), su fecha de publicación y la de actualización, a la vista y en los datos que lee Google. Todo lo pone la capa general al publicar.
 - **Se hace solo.** Al abrir un pull request, GitHub hace la portada de cada página nueva o con título cambiado, anota su fecha de publicación y lo guarda en la misma rama (un cambio llamado "Portadas y fechas de las páginas nuevas"). No hay que correr nada. Si sigues trabajando en esa rama, baja primero ese cambio (`git pull`).
 - Espera a que ese paso termine (un minuto) antes de unir el pull request. Si se une antes, la página sale con la imagen general hasta el siguiente cambio.
 - A mano, si hace falta: `node general/portadas.mjs` (necesita Google Chrome).
 - **Fecha de actualización:** es la que el autor escribe en "Actualizado el 23 de diciembre de 2026", en el bloque `.autor`. Al cambiar un dato, cambia esa fecha.
 - **Fecha de publicación:** el primer día que la página estuvo en GitHub, anotada en `general/fechas.json`. Para fijar otra, pon `<meta name="publicado" content="2026-12-28">` en la página.
 - La portada no lleva tasas ni fechas, para que no se quede vieja.
+- Google pide que la imagen no sea genérica ni tenga mucho texto: por eso manda la ilustración y el título va pequeño. Hay una ilustración por sección (ahorro, CDs, cheques, guías), en fondo oscuro o claro. Las ilustraciones viven en `general/portadas.mjs`; una sección nueva necesita la suya.
 
 ## Las tablas para comparar
 Toda tabla `<table class="comparar">` con 4 filas o más recibe sola, desde la capa general, "Ordenar por" y "Mostrar", y el nombre de cada fila lleva al mismo análisis que el botón "Ver". No hay que escribir nada.
