@@ -61,10 +61,19 @@ Cada uno publica sin autorización del otro. Lo que importa es nunca dañar lo q
 
 ## Portadas y fechas, para Google
 Cada artículo lleva su portada (1200 x 675, con la sección y el título), su fecha de publicación y la de actualización, a la vista y en los datos que lee Google. Todo lo pone la capa general al publicar.
-- **Página nueva o título cambiado:** corre `node general/portadas.mjs` (necesita Google Chrome) y sube la carpeta `portadas/` y los dos archivos `.json` de `general/`. Mientras una página no tenga portada, usa la imagen general.
+- **Se hace solo.** Al abrir un pull request, GitHub hace la portada de cada página nueva o con título cambiado, anota su fecha de publicación y lo guarda en la misma rama (un cambio llamado "Portadas y fechas de las páginas nuevas"). No hay que correr nada. Si sigues trabajando en esa rama, baja primero ese cambio (`git pull`).
+- Espera a que ese paso termine (un minuto) antes de unir el pull request. Si se une antes, la página sale con la imagen general hasta el siguiente cambio.
+- A mano, si hace falta: `node general/portadas.mjs` (necesita Google Chrome).
 - **Fecha de actualización:** es la que el autor escribe en "Actualizado el 23 de diciembre de 2026", en el bloque `.autor`. Al cambiar un dato, cambia esa fecha.
 - **Fecha de publicación:** el primer día que la página estuvo en GitHub, anotada en `general/fechas.json`. Para fijar otra, pon `<meta name="publicado" content="2026-12-28">` en la página.
 - La portada no lleva tasas ni fechas, para que no se quede vieja.
+
+## El barrido diario
+Todos los días a las 6 a.m. de Miami, y en cada pull request, GitHub revisa todas las páginas contra las reglas: título, descripción, portada propia, "Publicado el" y "Actualizado el", datos para Google, menú y pie.
+- Lo que puede arreglar solo (portadas y fechas de publicación que falten) lo propone en un pull request llamado "Barrido".
+- Lo que no puede arreglar queda en rojo en la pestaña Actions, con la lista de páginas y la regla que falla.
+- **Regla nueva:** se agrega una línea en `general/revisar.mjs`, y desde ese día se revisa en todo el sitio.
+- El barrido nunca cambia un texto.
 
 ## Cómo se hace un cambio
 1. Crea una rama nueva desde `main`, con un nombre corto: `alfredo/guia-apr` o `leo/menu`.
