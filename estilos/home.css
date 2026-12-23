@@ -91,3 +91,6 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; background:var(--no
 .menu .logo,.pie .logo { height:auto; flex:none; }
 @media (max-width:760px) { .menu .logo { width:196px; } }
 @media (max-width:350px) { .menu .logo { width:180px; } }
+/* home en vivo */
+.hoy .pie-tasas { grid-column:1/-1; max-width:none; } .hoy li b { font-weight:600; } .hoy dd.nota a { color:inherit; }
+.viene { list-style:none; margin:18px 0 0; padding:0; } .viene li { min-height:54px; padding:14px 0; border-top:1px solid var(--linea); color:var(--gris); }

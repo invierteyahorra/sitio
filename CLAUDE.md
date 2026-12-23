@@ -30,13 +30,20 @@ Un sitio en español para comparar mortgages, inversiones y ahorro en Estados Un
 
 ## Cómo crear una página nueva
 1. **Dónde va:** un archivo `.html` en la carpeta de su tema: `mortgages/`, `inversiones/`, `ahorro/` o `guias/`. Nombre corto, en minúsculas, sin tildes y con guiones: `guias/rate-y-apr.html` queda en `/guias/rate-y-apr`. Alfredo decide la estructura y las direcciones, por el SEO. Una página publicada no cambia de dirección sin una redirección en `vercel.json`.
-2. **Qué se copia de `index.html`, sin cambiarlo:** los enlaces de letras, íconos y estilos del `<head>`, el dibujo del logo que está al principio del `<body>`, el menú, el pie y la franja de prueba. En la página nueva, los enlaces del menú y del pie llevan `/` adelante: `/#comparar`. El script del home no se copia entero: solo la parte que la página use.
+2. **Qué se copia de `index.html`, sin cambiarlo:** los enlaces de letras, íconos y estilos del `<head>`, y nada más: el logo, el menú, el pie y la flecha de volver arriba se ponen solos (ver "La capa general"). El script del home no se copia entero: solo la parte que la página use.
 3. **Qué se escribe para cada página:** `<title>`, descripción, `og:title`, `og:description` y `og:url`. Un solo `<h1>`.
 4. **El orden de una guía:** la respuesta en la primera frase, el dato con su fecha y su ejemplo, la explicación, la tabla o la calculadora si ayuda, el autor (`.autor`), las fuentes y la nota de que es información, no asesoría personal.
 5. **El orden de un comparativo:** el título, con qué dato se ordena y la fecha, el aviso de quién nos paga arriba de la tabla (`.aviso`), la tabla (`.comparar`), cómo leerla y las fuentes.
 6. **Las piezas:** se usan las de `marca/piezas.html` y las del home, con su misma clase. El texto corrido va en líneas de hasta 70 letras. Todavía no hay una plantilla aprobada de guía ni de comparativo: quien haga la primera página de cada tipo propone su distribución sobre el manual, la ven los dos y queda como modelo.
-7. **Los datos de ejemplo del home** (Lender A, Banco B, las tasas) son inventados. No se copian a otra página ni se citan como reales.
-8. **La franja de prueba:** en una página con datos reales dice "Sitio de prueba. Página en revisión.", porque "Todos los datos son inventados" ya no sería cierto.
+7. **Al publicarla, enlázala:** agrégala a la portada de su sección (`ahorro/index.html` o `guias/index.html`) y a `sitemap.xml`.
+8. **Si cambia una tasa,** revisa también el home y las otras páginas que repiten la tabla.
+
+## La capa general
+El menú (fijo arriba al bajar), el logo con su enlace al inicio, el pie, la flecha de volver arriba y el estilo de la estrella de lo provisional viven en `general/`. Al publicar, Vercel corre `general/armar.mjs` y los pone en todas las páginas, también en las nuevas.
+- **Para cambiar el menú, el pie o la flecha,** edita `general/arriba.html`, `general/abajo.html` o `general/general.css`. Cambia en todo el sitio a la vez.
+- **Lo que una página traiga en esos lugares se reemplaza.** No los edites dentro de una página: no va a salir.
+- **Para ver el sitio completo en tu computador:** `node general/armar.mjs` y abre la carpeta `publico/` con un servidor local. `publico/` no se sube.
+- La capa general lleva marca y navegación: si la cambias, muéstrasela al otro antes de unirla.
 
 ## Cómo se hace un cambio
 1. Crea una rama nueva desde `main`, con un nombre corto: `alfredo/guia-apr` o `leo/menu`.
@@ -52,8 +59,8 @@ Un sitio en español para comparar mortgages, inversiones y ahorro en Estados Un
 - **Cambiar la marca misma** (logo, colores, letras, reglas del manual) lo deciden los dos. Va en su propio pull request y se actualiza el manual.
 - Si se une algo por error, avisa y revierte el pull request.
 
-## Mientras sea un sitio de prueba
-Los datos del home son inventados y el sitio no aparece en Google. No quites la franja "Sitio de prueba", la etiqueta `noindex` ni el `X-Robots-Tag` de `vercel.json` sin el sí de Leo y Alfredo.
+## El sitio está en vivo
+Aparece en Google. No hay tasas ni bancos inventados en ninguna página, y no se agregan. Lo que todavía usa números de ejemplo (las calculadoras de Comprar casa e Invertir) lleva una estrella durazno arriba a la derecha, clase `.prov`, y la palabra "Provisional" en la nota. Cuando el dato es real, se quita la estrella. Si una página no está lista, se queda en su rama. Mortgages, inversiones y los temas para quien vive afuera se publican cuando sus datos tengan fuente y fecha.
 
 ## Este repositorio es público
 Cualquiera puede leerlo. Nunca subas contraseñas, claves, contratos, datos de personas, acuerdos con lenders ni notas internas.
@@ -63,6 +70,9 @@ Cualquiera puede leerlo. Nunca subas contraseñas, claves, contratos, datos de p
 |---|---|
 | `index.html` | El home |
 | `estilos/piezas.css` | Colores, letras y piezas. La fuente única de la marca |
+| `general/` | La capa general: menú, logo, pie y flecha de todas las páginas |
+| `ahorro/`, `guias/` | Las páginas por tema. `index.html` es la portada de cada una |
+| `sitemap.xml`, `robots.txt` | Lo que lee Google |
 | `estilos/home.css` | Los estilos propios del home |
 | `marca/` | Manual, glosario, logo e íconos. No se publica en el sitio |
 | `vercel.json`, `.vercelignore` | Configuración de la publicación |

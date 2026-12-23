@@ -1,0 +1,16 @@
+/* capa general: va en todas las paginas. La pone general/armar.mjs */
+.menu .inicio-logo { display:block; margin-right:auto; }
+/* menu fijo: solido arriba del todo. Al bajar, vidrio solo en el centro y verde original hacia los lados */
+.menu { position:sticky; top:0; z-index:20; transition:background-color .25s,box-shadow .25s; }
+.menu.fijo { background:linear-gradient(90deg,var(--noche) 0,var(--noche) 18%,#0A3744C7 50%,var(--noche) 82%,var(--noche)); -webkit-backdrop-filter:blur(16px) brightness(.62) saturate(1.5); backdrop-filter:blur(16px) brightness(.62) saturate(1.5); box-shadow:0 1px 0 #ffffff1f,0 6px 20px #0A37441f; }
+.menu.fijo:has(details[open]) { background:var(--noche); }
+@media (min-width:761px) { section[id],footer[id] { scroll-margin-top:75px; } }
+@media (prefers-reduced-transparency:reduce) { .menu.fijo { background:var(--noche); } } @media (prefers-reduced-motion:reduce) { .menu { transition:none; } } @media print { .menu { position:static; } }
+/* volver arriba: sale al bajar */
+.arriba { position:fixed; right:20px; bottom:20px; z-index:8; display:grid; place-items:center; width:46px; height:46px; border:1.5px solid #ffffff47; border-radius:50%; background:var(--noche); color:var(--papel); box-shadow:0 4px 14px #0A374440; } .arriba[hidden] { display:none; } .arriba:hover,.arriba:active { background:var(--petroleo); } .arriba:focus-visible { outline-color:var(--turquesa); }
+@media (max-width:760px) { .arriba { right:14px; bottom:14px; width:44px; height:44px; } } @media print { .arriba { display:none; } }
+/* estrella durazno: numeros de ejemplo. Se quita cuando el dato es real */
+.camino,.calc { position:relative; } .prov { position:absolute; top:9px; right:9px; width:12px; height:12px; line-height:0; } .calc .prov { top:16px; right:16px; width:16px; height:16px; }
+.prov svg,.caminos .camino .prov svg { display:block; width:100%; height:100%; } .prov svg path,.prov-l path { fill:var(--durazno); stroke:var(--durazno); stroke-width:1.6; stroke-linejoin:round; }
+.prov span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; } .prov-l { width:13px; height:13px; margin-right:5px; vertical-align:-1px; }
+@media (max-width:760px) { .camino .prov { top:4px; right:4px; width:8px; height:8px; } .calc .prov { top:14px; right:14px; } }
