@@ -87,6 +87,11 @@ function vestir(html, nombre) {
     for (const hoja of ['articulo', 'home', 'piezas']) if (!html.includes(`/estilos/${hoja}.css`)) html = html.replace(/<head[^>]*>/, h => `${h}<link rel="stylesheet" href="/estilos/${hoja}.css">`);
   }
   html = portadaYFechas(html, '/' + nombre.replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, ''));
+  // en las tablas para comparar, el nombre lleva al mismo analisis que el boton "Ver"
+  html = html.replace(/<table class="comparar[^>]*>[\s\S]*?<\/table>/g, t => t.replace(/<tr[^>]*>[\s\S]*?<\/tr>/g, fila => {
+    const boton = (fila.match(/<a [^>]*class="boton[^>]*>/) || [''])[0], a = (boton.match(/href="([^"]+)"/) || [0, ''])[1];
+    return a ? fila.replace(/(<td[^>]*>)([^<]+)/, (_, td, n) => `${td}<a class="nombre" href="${a}">${n.trim()}</a>`) : fila;
+  }));
   // pone la capa general
   const pie = /<footer[\s\S]*?<\/footer>(?![\s\S]*<\/footer>)/;
   html = pie.test(html) ? html.replace(pie, () => abajo) : html.replace('</body>', () => abajo + '\n</body>');

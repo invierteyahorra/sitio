@@ -23,6 +23,7 @@ const reglas = [
   [() => true, p => /class="menu/.test(p.html) && /<footer/.test(p.html), 'no tiene el menú o el pie de la capa general'],
   [() => true, p => !/<main[\s\S]*<style/.test(p.html) || !p.articulo, 'trae estilos propios: debe usar los del sitio'],
   [() => true, p => { const i = imagen(p.html); return i.startsWith(SITIO + '/') && existsSync(join(pub, i.slice(SITIO.length + 1).split('?')[0])); }, 'la imagen para compartir no existe'],
+  [() => true, p => (p.html.match(/<table class="comparar[\s\S]*?<\/table>/g) || []).every(t => (t.match(/<tr[\s\S]*?<\/tr>/g) || []).every(f => !/class="boton/.test(f) || /<a class="nombre" href=/.test(f))), 'tiene una tabla donde el nombre no lleva al análisis'],
   [p => p.articulo, p => imagen(p.html).includes('/portadas/'), 'no tiene portada propia'],
   [p => p.articulo, p => /max-image-preview:large/.test(p.html), 'no le permite a Google mostrar la imagen grande'],
   [p => p.articulo && autor(p.html), p => /Actualizad[oa] el <time datetime="\d{4}-\d{2}-\d{2}">/.test(autor(p.html)), 'no dice "Actualizado el" con fecha en el bloque del autor'],

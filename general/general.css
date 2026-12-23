@@ -22,3 +22,12 @@
 .firma { margin-top:12px; font:400 13px/1.4 var(--sans); color:#60737A; } .firma strong { font-weight:500; color:inherit; } .firma span { color:var(--durazno); margin:0 3px; }
 .firma + .sub { margin-top:14px; }
 @media (max-width:600px) { .firma { margin-top:9px; font-size:12.5px; } }
+
+/* tablas para comparar: ordenar, mostrar y el nombre con enlace */
+.orden-tabla { display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; margin:0 0 14px; } .orden-tabla > div { display:flex; align-items:center; gap:9px; } .orden-tabla label { font:500 14.5px var(--sans); color:var(--gris); white-space:nowrap; } .orden-tabla p { margin:0; }
+.orden-tabla select { -webkit-appearance:none; appearance:none; min-height:44px; padding:0 38px 0 14px; border:1px solid var(--linea); border-radius:10px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23006580' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 13px center; color:var(--noche); font:600 15.5px var(--sans); cursor:pointer; } .orden-tabla select:hover { border-color:var(--petroleo); }
+.comparar th button { all:unset; cursor:pointer; box-sizing:border-box; } .comparar th button:hover { text-decoration:underline; text-underline-offset:4px; } .comparar th button:focus-visible { outline:2px solid var(--turquesa); outline-offset:4px; border-radius:3px; }
+.comparar th[aria-sort] button::after { content:"\2193"; margin-left:6px; color:var(--turquesa); } .comparar th[aria-sort=ascending] button::after { content:"\2191"; }
+.comparar tr[hidden] { display:none; }
+.comparar td .nombre { color:inherit; text-decoration:underline; text-decoration-color:var(--linea); text-decoration-thickness:1px; text-underline-offset:4px; } .comparar td .nombre:hover { color:var(--petroleo); text-decoration-color:currentColor; }
+@media (max-width:760px) { .orden-tabla { gap:10px; } .orden-tabla > div { flex:1 1 140px; min-width:0; flex-direction:column; align-items:stretch; gap:5px; } .orden-tabla select { width:100%; text-overflow:ellipsis; font-size:16px; } .orden-tabla p { flex-basis:100%; } .orden-tabla p:empty { display:none; } }
