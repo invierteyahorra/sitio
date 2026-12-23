@@ -17,3 +17,8 @@
 .prov svg,.caminos .camino .prov svg { display:block; width:100%; height:100%; } .prov svg path,.prov-l path { fill:var(--durazno); stroke:var(--durazno); stroke-width:1.6; stroke-linejoin:round; }
 .prov span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; } .prov-l { width:13px; height:13px; margin-right:5px; vertical-align:-1px; }
 @media (max-width:760px) { .camino .prov { top:4px; right:4px; width:8px; height:8px; } .calc .prov { top:14px; right:14px; } }
+
+/* debajo del titulo: autor y fecha, en pequeno */
+.firma { margin-top:14px; font:500 14px/1.4 var(--sans); color:var(--gris); letter-spacing:.01em; } .firma strong { font-weight:600; color:var(--noche); } .firma span { color:var(--durazno); font-weight:700; margin:0 4px; }
+.firma + .sub { margin-top:14px; }
+@media (max-width:600px) { .firma { margin-top:10px; font-size:13px; } }

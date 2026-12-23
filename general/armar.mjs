@@ -44,6 +44,8 @@ function portadaYFechas(html, url) {
     // a la vista: se suma "Publicado el" antes de "Actualizado el"
     if (nacio && cambio && !/Publicad[oa] el/.test(autor[0])) html = html.replace(autor[0], autor[0].replace(cambio[0], `Publicado el ${larga(nacio)}. ${cambio[0]}`));
     const nombre = (autor[0].match(/Escrito por ([^<]+)/) || [0, ''])[1].trim();
+    // arriba, debajo del titulo: quien lo escribio y cuando se actualizo, en pequeno
+    if (nombre && hoy && !/class="firma"/.test(html)) html = html.replace(/<\/h1>/, () => `</h1><p class="firma">Por <strong>${nombre}</strong><span aria-hidden="true"> · </span>Actualizado el ${larga(hoy)}</p>`);
     const h1 = texto((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [0, ''])[1]);
     const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [0, ''])[1];
     const datos = { '@context': 'https://schema.org', '@type': 'Article', headline: h1.slice(0, 110), description: desc.replace(/&amp;/g, '&').replace(/&quot;/g, '"'), inLanguage: 'es-US', mainEntityOfPage: SITIO + url,
