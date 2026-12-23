@@ -1,3 +1,6 @@
 {
+  "framework": null,
+  "buildCommand": "node general/armar.mjs",
+  "outputDirectory": "publico",
   "cleanUrls": true
 }
