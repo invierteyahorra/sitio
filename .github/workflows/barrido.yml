@@ -1,0 +1,37 @@
+# El barrido diario: revisa todas las paginas contra las reglas (portada, fechas, datos para Google...).
+# Lo que puede arreglar solo (portadas y fechas que falten) lo propone en un pull request.
+# Lo que no, lo deja en rojo aqui, con la lista de paginas, y GitHub avisa por correo.
+name: Barrido diario
+on:
+  schedule:
+    - cron: '0 11 * * *' # todos los dias, 6 a.m. de Miami
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  barrido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Hacer las portadas y fechas que falten
+        run: node general/portadas.mjs
+      - name: Proponer el arreglo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add portadas general/portadas.json general/fechas.json
+          if git diff --cached --quiet; then echo "Nada que arreglar."; exit 0; fi
+          git config user.name "Invierte y Ahorra"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B robot/barrido
+          git commit -m "Barrido: portadas y fechas que faltaban"
+          git push --force origin robot/barrido
+          gh pr create --base main --head robot/barrido --title "Barrido: portadas y fechas que faltaban" --body "Lo hizo el barrido diario. Solo agrega portadas y fechas de publicación; no cambia ningún texto." || echo "Ya hay un pull request abierto del barrido."
+      - name: Armar el sitio
+        run: node general/armar.mjs
+      - name: Revisar las reglas en todas las páginas
+        run: node general/revisar.mjs
