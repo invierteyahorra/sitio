@@ -53,7 +53,7 @@ Un sitio en español para comparar mortgages, inversiones y ahorro en Estados Un
 - Si se une algo por error, avisa y revierte el pull request.
 
 ## El sitio está en vivo
-Aparece en Google. No hay datos inventados en ninguna página, y no se agregan. Si una página no está lista, se queda en su rama. Mortgages, inversiones y los temas para quien vive afuera se publican cuando sus datos tengan fuente y fecha.
+Aparece en Google. No hay tasas ni bancos inventados en ninguna página, y no se agregan. Lo que todavía usa números de ejemplo (las calculadoras de Comprar casa e Invertir) lleva una estrella durazno arriba a la derecha, clase `.prov`, y la palabra "Provisional" en la nota. Cuando el dato es real, se quita la estrella. Si una página no está lista, se queda en su rama. Mortgages, inversiones y los temas para quien vive afuera se publican cuando sus datos tengan fuente y fecha.
 
 ## Este repositorio es público
 Cualquiera puede leerlo. Nunca subas contraseñas, claves, contratos, datos de personas, acuerdos con lenders ni notas internas.
