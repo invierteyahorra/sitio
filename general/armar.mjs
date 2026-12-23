@@ -2,8 +2,9 @@
 // Copia todo a publico/ y pone la capa general en cada pagina: menu, logo, pie y flecha de volver arriba.
 // Lo que una pagina traiga en esos lugares se reemplaza por lo de esta carpeta.
 // Tambien quita el modo de prueba (franja y noindex,nofollow) y arma sitemap.xml con las paginas publicadas.
+// Pone la portada de cada pagina (portadas/, hechas con general/portadas.mjs), sus fechas a la vista y los datos que lee Google.
 // Para que una pagina no salga en Google: <meta name="robots" content="noindex">, sin nofollow.
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,6 +14,50 @@ const fuera = new Set(['general', 'marca', 'publico', 'node_modules', 'CLAUDE.md
 const lee = p => readFileSync(join(raiz, p), 'utf8');
 const arriba = lee('general/arriba.html').trim();
 const abajo = lee('general/abajo.html').trim();
+const SITIO = 'https://www.invierteyahorra.com';
+const fechas = existsSync(join(raiz, 'general/fechas.json')) ? JSON.parse(lee('general/fechas.json')) : {};
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const FECHA = new RegExp(`(\\d{1,2}) de (${MESES.join('|')}) de (\\d{4})`);
+const iso = m => `${m[3]}-${String(MESES.indexOf(m[2]) + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+const larga = d => `${+d.slice(8)} de ${MESES[+d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`;
+const texto = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
+// Portada y fechas, para la gente y para Google. No cambia lo que escribio el autor: marca sus fechas y suma la de publicacion.
+function portadaYFechas(html, url) {
+  let cabeza = '';
+  // la portada de la pagina, si ya se hizo con general/portadas.mjs; si no, queda la imagen general
+  const portada = existsSync(join(raiz, 'portadas', url.slice(1) + '.png')) ? `${SITIO}/portadas${url}.png` : '';
+  if (portada) {
+    html = html.replace(/<meta property="og:image(:(type|width|height|alt))?"[^>]*>/g, '').replace(/<meta name="twitter:(card|image)"[^>]*>/g, '');
+    const titulo = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [0, ''])[1];
+    cabeza += `<meta property="og:image" content="${portada}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="${texto(titulo).replace(/"/g, '&quot;')} · Invierte y Ahorra"><meta name="twitter:card" content="summary_large_image">`;
+  }
+  // Google puede mostrar la imagen grande
+  if (!/<meta name="robots"/.test(html)) cabeza += '<meta name="robots" content="max-image-preview:large">';
+  const autor = html.match(/<div class="autor">[\s\S]*?<\/div>\s*<\/div>/);
+  if (autor) {
+    const cambio = autor[0].match(new RegExp('Actualizad[oa] el ' + FECHA.source));
+    const hoy = cambio ? iso(cambio) : '';
+    const dicho = html.match(/<meta name="publicado" content="(\d{4}-\d{2}-\d{2})">/);
+    let nacio = dicho ? dicho[1] : fechas[url] || hoy;
+    if (hoy && nacio > hoy) nacio = hoy;
+    // a la vista: se suma "Publicado el" antes de "Actualizado el"
+    if (nacio && cambio && !/Publicad[oa] el/.test(autor[0])) html = html.replace(autor[0], autor[0].replace(cambio[0], `Publicado el ${larga(nacio)}. ${cambio[0]}`));
+    const nombre = (autor[0].match(/Escrito por ([^<]+)/) || [0, ''])[1].trim();
+    const h1 = texto((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [0, ''])[1]);
+    const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [0, ''])[1];
+    const datos = { '@context': 'https://schema.org', '@type': 'Article', headline: h1.slice(0, 110), description: desc.replace(/&amp;/g, '&').replace(/&quot;/g, '"'), inLanguage: 'es-US', mainEntityOfPage: SITIO + url,
+      image: [portada || `${SITIO}/compartir.jpg`],
+      ...(nacio && { datePublished: `${nacio}T09:00:00-05:00` }), ...(hoy && { dateModified: `${hoy}T09:00:00-05:00` }),
+      ...(nombre && { author: { '@type': 'Person', name: nombre, url: `${SITIO}/nosotros` } }),
+      publisher: { '@type': 'Organization', name: 'Invierte y Ahorra', url: SITIO, logo: { '@type': 'ImageObject', url: `${SITIO}/apple-touch-icon.png` } } };
+    cabeza += `<script type="application/ld+json">${JSON.stringify(datos).replace(/</g, '\\u003c')}</script>`;
+  }
+  // cada fecha escrita en el texto queda marcada para que Google la lea
+  const corte = html.search(/<main[\s>]/), fin = html.lastIndexOf('</main>');
+  if (corte > -1 && fin > corte) html = html.slice(0, corte) + html.slice(corte, fin).replace(/>([^<]+)</g, (t, x) => '>' + x.replace(new RegExp('((?:Publicad[oa]s?|Actualizad[oa]s?|Revisad[oa]s?) el )' + FECHA.source, 'g'), (_, a, d, m, y) => `${a}<time datetime="${iso([0, d, m, y])}">${d} de ${m} de ${y}</time>`) + '<') + html.slice(fin);
+  return html.replace('</head>', () => cabeza + '</head>');
+}
 
 function vestir(html, nombre) {
   if (!/<body[^>]*>/.test(html) || !html.includes('</head>') || !html.includes('</body>')) throw new Error(`${nombre}: le falta <body>, </head> o </body>`);
@@ -39,6 +84,7 @@ function vestir(html, nombre) {
       });
     for (const hoja of ['articulo', 'home', 'piezas']) if (!html.includes(`/estilos/${hoja}.css`)) html = html.replace(/<head[^>]*>/, h => `${h}<link rel="stylesheet" href="/estilos/${hoja}.css">`);
   }
+  html = portadaYFechas(html, '/' + nombre.replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, ''));
   // pone la capa general
   const pie = /<footer[\s\S]*?<\/footer>(?![\s\S]*<\/footer>)/;
   html = pie.test(html) ? html.replace(pie, () => abajo) : html.replace('</body>', () => abajo + '\n</body>');
