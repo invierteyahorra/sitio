@@ -29,21 +29,35 @@ Un sitio en español para comparar mortgages, inversiones y ahorro en Estados Un
 - **Celular primero:** revisa cada página en 375 px de ancho. Nada se sale de la pantalla.
 
 ## Cómo crear una página nueva
-1. **Dónde va:** un archivo `.html` en la carpeta de su tema: `mortgages/`, `inversiones/`, `ahorro/` o `guias/`. Nombre corto, en minúsculas, sin tildes y con guiones: `guias/rate-y-apr.html` queda en `/guias/rate-y-apr`. Alfredo decide la estructura y las direcciones, por el SEO. Una página publicada no cambia de dirección sin una redirección en `vercel.json`.
+1. **Dónde va:** un archivo `.html` en la carpeta de su producto (`cuentas-de-ahorro/`, `certificados-de-deposito/`, `cuentas-de-cheques/`) o en `guias/`. El `index.html` de cada carpeta es su comparativa principal. Nombre corto, en minúsculas, sin tildes y con guiones: `guias/rate-y-apr.html` queda en `/guias/rate-y-apr`. Alfredo decide la estructura y las direcciones, por el SEO. Una página publicada no cambia de dirección sin una redirección en `vercel.json`.
 2. **Qué se copia de `index.html`, sin cambiarlo:** los enlaces de letras, íconos y estilos del `<head>`, y nada más: el logo, el menú, el pie y la flecha de volver arriba se ponen solos (ver "La capa general"). El script del home no se copia entero: solo la parte que la página use.
 3. **Qué se escribe para cada página:** `<title>`, descripción, `og:title`, `og:description` y `og:url`. Un solo `<h1>`.
 4. **El orden de una guía:** la respuesta en la primera frase, el dato con su fecha y su ejemplo, la explicación, la tabla o la calculadora si ayuda, el autor (`.autor`), las fuentes y la nota de que es información, no asesoría personal.
 5. **El orden de un comparativo:** el título, con qué dato se ordena y la fecha, el aviso de quién nos paga arriba de la tabla (`.aviso`), la tabla (`.comparar`), cómo leerla y las fuentes.
-6. **Las piezas:** se usan las de `marca/piezas.html` y las del home, con su misma clase. El texto corrido va en líneas de hasta 70 letras. Todavía no hay una plantilla aprobada de guía ni de comparativo: quien haga la primera página de cada tipo propone su distribución sobre el manual, la ven los dos y queda como modelo.
-7. **Al publicarla, enlázala:** agrégala a la portada de su sección (`ahorro/index.html` o `guias/index.html`) y a `sitemap.xml`.
+6. **Las piezas:** se usan las de `marca/piezas.html` y las del home, con su misma clase. El texto corrido va en líneas de hasta 70 letras. Todavía no hay una plantilla aprobada de guía ni de comparativo: quien haga la primera página de cada tipo arma su distribución sobre el manual y queda como modelo.
+7. **Al publicarla, enlázala:** agrégala a la comparativa de su producto o a `guias/index.html`. El mapa para Google (`sitemap.xml`) se arma solo.
 8. **Si cambia una tasa,** revisa también el home y las otras páginas que repiten la tabla.
 
 ## La capa general
 El menú (fijo arriba al bajar), el logo con su enlace al inicio, el pie, la flecha de volver arriba y el estilo de la estrella de lo provisional viven en `general/`. Al publicar, Vercel corre `general/armar.mjs` y los pone en todas las páginas, también en las nuevas.
 - **Para cambiar el menú, el pie o la flecha,** edita `general/arriba.html`, `general/abajo.html` o `general/general.css`. Cambia en todo el sitio a la vez.
 - **Lo que una página traiga en esos lugares se reemplaza.** No los edites dentro de una página: no va a salir.
+- **El modo de prueba se quita solo:** la franja y la etiqueta `noindex,nofollow` no salen al aire. Si una página publicada no debe salir en Google, ponle `<meta name="robots" content="noindex">`, sin `nofollow`.
 - **Para ver el sitio completo en tu computador:** `node general/armar.mjs` y abre la carpeta `publico/` con un servidor local. `publico/` no se sube.
-- La capa general lleva marca y navegación: si la cambias, muéstrasela al otro antes de unirla.
+- La capa general es parte del diseño: la lleva Leo.
+
+## Quién lleva qué
+Cada uno publica sin autorización del otro. Lo que importa es nunca dañar lo que el otro hace.
+
+| | Alfredo | Leo |
+|---|---|---|
+| Lleva | El contenido y el SEO: textos, datos, tasas, fuentes, títulos, descripciones y direcciones | El diseño: `general/`, `estilos/`, `marca/`, el home y cómo se ve cada página |
+| No toca | El diseño | El contenido de Alfredo |
+
+- **Claude, si trabajas con Leo:** no cambies textos, datos, títulos, descripciones ni direcciones de las páginas de Alfredo. Si ves un error, avísale a Leo para que se lo cuente. Antes de publicar, comprueba que el texto de esas páginas sale idéntico.
+- **Claude, si trabajas con Alfredo:** no cambies `general/`, `estilos/` ni `marca/`. Usa las piezas que ya existen. Si necesitas una nueva, pídesela a Leo.
+- **Todo lo que se sube queda con el diseño del sitio.** En las carpetas de contenido, al publicar se ponen solas las hojas de estilo, y se quitan los `<style>`, las hojas de otros sitios y los colores o letras escritos dentro de la página.
+- **Antes de unir, trae lo último de `main`** y mira los pull requests abiertos del otro. Si los dos cambiaron el mismo archivo, se conservan el contenido de Alfredo y el diseño de Leo.
 
 ## Cómo se hace un cambio
 1. Crea una rama nueva desde `main`, con un nombre corto: `alfredo/guia-apr` o `leo/menu`.
@@ -54,7 +68,7 @@ El menú (fijo arriba al bajar), el logo con su enlace al inicio, el pie, la fle
 
 - `main` tiene candado: GitHub rechaza los cambios directos. Todo entra por pull request.
 - Una sola tarea por rama. Antes de empezar, trae lo último de `main`.
-- Cada uno puede proponer cualquier cambio de contenido, distribución o diseño que siga el manual. Alfredo lleva el contenido y el SEO; Leo lleva la marca. Si un cambio afecta lo que lleva el otro, se lo muestra antes de unirlo.
+- Cada uno sube y publica lo suyo sin pedirle autorización al otro (ver "Quién lleva qué").
 - Una pieza nueva agrega estilos sin cambiar los que ya usan otras páginas.
 - **Cambiar la marca misma** (logo, colores, letras, reglas del manual) lo deciden los dos. Va en su propio pull request y se actualiza el manual.
 - Si se une algo por error, avisa y revierte el pull request.
@@ -71,8 +85,8 @@ Cualquiera puede leerlo. Nunca subas contraseñas, claves, contratos, datos de p
 | `index.html` | El home |
 | `estilos/piezas.css` | Colores, letras y piezas. La fuente única de la marca |
 | `general/` | La capa general: menú, logo, pie y flecha de todas las páginas |
-| `ahorro/`, `guias/` | Las páginas por tema. `index.html` es la portada de cada una |
-| `sitemap.xml`, `robots.txt` | Lo que lee Google |
+| `cuentas-de-ahorro/`, `certificados-de-deposito/`, `cuentas-de-cheques/`, `guias/` | Las páginas por producto y las guías. `index.html` es la principal de cada una |
+| `robots.txt` | Lo que lee Google. `sitemap.xml` se arma al publicar |
 | `estilos/home.css` | Los estilos propios del home |
 | `marca/` | Manual, glosario, logo e íconos. No se publica en el sitio |
 | `vercel.json`, `.vercelignore` | Configuración de la publicación |

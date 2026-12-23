@@ -2,5 +2,52 @@
   "framework": null,
   "buildCommand": "node general/armar.mjs",
   "outputDirectory": "publico",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/ahorro",
+      "destination": "/cuentas-de-ahorro",
+      "permanent": true
+    },
+    {
+      "source": "/ahorro/mejores-cuentas-de-ahorro",
+      "destination": "/cuentas-de-ahorro",
+      "permanent": true
+    },
+    {
+      "source": "/ahorro/mejores-cds",
+      "destination": "/certificados-de-deposito",
+      "permanent": true
+    },
+    {
+      "source": "/ahorro/cuentas-de-ahorro",
+      "destination": "/guias/cuentas-de-ahorro",
+      "permanent": true
+    },
+    {
+      "source": "/ahorro/certificados-de-deposito",
+      "destination": "/guias/certificados-de-deposito",
+      "permanent": true
+    },
+    {
+      "source": "/ahorro/cuentas-de-ahorro-:tema",
+      "destination": "/cuentas-de-ahorro/:tema",
+      "permanent": true
+    },
+    {
+      "source": "/ahorro/cuenta-de-ahorro-:banco",
+      "destination": "/cuentas-de-ahorro/:banco",
+      "permanent": true
+    },
+    {
+      "source": "/ahorro/cds-:tema",
+      "destination": "/certificados-de-deposito/:tema",
+      "permanent": true
+    },
+    {
+      "source": "/ahorro/cd-:banco",
+      "destination": "/certificados-de-deposito/:banco",
+      "permanent": true
+    }
+  ]
 }
