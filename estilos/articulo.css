@@ -42,4 +42,5 @@
   .indice ol { columns:1; }
   .ficha-t th,.ficha-t td { display:block; width:auto; padding:12px 16px; } .ficha-t td { border-top:0; padding-top:0; } .ficha-t th { padding-bottom:2px; font-size:14px; }
   .art .bts .boton { width:100%; }
+  .comparar.datos td:last-child::before { display:block; } .comparar.datos td:nth-child(2) { text-align:left; font-size:18px; } .comparar.datos td.txt { font-size:16px; }
 }
