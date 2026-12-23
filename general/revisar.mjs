@@ -26,6 +26,7 @@ const reglas = [
   [p => p.articulo, p => imagen(p.html).includes('/portadas/'), 'no tiene portada propia'],
   [p => p.articulo, p => /max-image-preview:large/.test(p.html), 'no le permite a Google mostrar la imagen grande'],
   [p => p.articulo && autor(p.html), p => /Actualizad[oa] el <time datetime="\d{4}-\d{2}-\d{2}">/.test(autor(p.html)), 'no dice "Actualizado el" con fecha en el bloque del autor'],
+  [p => p.articulo && autor(p.html), p => /<\/h1><p class="firma">Por <strong>[^<]+<\/strong>.*?Actualizado el <time datetime="\d{4}-\d{2}-\d{2}">/.test(p.html), 'no muestra el autor y la fecha debajo del título'],
   [p => p.articulo && autor(p.html), p => /Publicad[oa] el <time datetime="\d{4}-\d{2}-\d{2}">/.test(autor(p.html)), 'no dice "Publicado el" con fecha'],
   [p => p.articulo && autor(p.html), p => { const d = datos(p.html); return d && d.headline && d.author && d.datePublished && d.dateModified && d.datePublished <= d.dateModified; }, 'le faltan los datos para Google (título, autor y fechas)'],
   [p => p.articulo && autor(p.html), p => { const d = datos(p.html); return !d || !d.dateModified || d.dateModified.slice(0, 10) <= new Date(Date.now() + 864e5).toISOString().slice(0, 10); }, 'la fecha de actualización está en el futuro'],
