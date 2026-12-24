@@ -79,8 +79,15 @@ Toda tabla `<table class="comparar">` con 4 filas o más recibe sola, desde la c
 - "Mostrar" sale de lo que dice cada fila debajo del nombre: Banco por internet, Banco con sucursales, Credit union, NCUA.
 - Una tabla que no es para comparar bancos lleva `class="comparar datos"` y se queda como está.
 
+## Páginas cortas: tablas de 10 en 10 y listas plegadas
+Para que ninguna página quede larguísima, la capa general hace dos cosas sola, en todo el sitio. No hay que escribir nada distinto en la página.
+- **Tablas:** una tabla `comparar` con más de 10 filas muestra 10 por página, con un paginador arriba y abajo (flechas y números). Todas las filas siguen en la página, así que Google las lee. Al ordenar o filtrar vuelve a la página 1.
+- **Listas largas:** los enlaces de "Más sobre...", "Sigue leyendo" y parecidos (un `<h2>` seguido de `<div class="filas">` con más de 6 enlaces) y las fuentes (`<ul class="fuentes">` con más de 4) salen plegados detrás de un botón: "Ver los 38 enlaces", "Ver las 14 fuentes". Es el mismo botón en todas las páginas (`details.plegar`).
+- Escribe la lista completa como siempre. No la pliegues a mano ni la partas: lo hace `general/armar.mjs`.
+- Un bloque largo nuevo, de otro tipo, que también deba plegarse: se suma en la función `plegar` de `general/armar.mjs`, para que use el mismo botón.
+
 ## El barrido diario
-Todos los días a las 6 a.m. de Miami, y en cada pull request, GitHub revisa todas las páginas contra las reglas: título, descripción, portada propia, "Publicado el" y "Actualizado el", datos para Google, menú y pie.
+Todos los días a las 6 a.m. de Miami, y en cada pull request, GitHub revisa todas las páginas contra las reglas: título, descripción, portada propia, listas largas plegadas, "Publicado el" y "Actualizado el", datos para Google, menú y pie.
 - Lo que puede arreglar solo (portadas y fechas de publicación que falten) lo propone en un pull request llamado "Barrido".
 - Lo que no puede arreglar queda en rojo en la pestaña Actions, con la lista de páginas y la regla que falla.
 - **Regla nueva:** se agrega una línea en `general/revisar.mjs`, y desde ese día se revisa en todo el sitio.

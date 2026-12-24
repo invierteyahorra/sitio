@@ -24,6 +24,7 @@ const reglas = [
   [() => true, p => !/<main[\s\S]*<style/.test(p.html) || !p.articulo, 'trae estilos propios: debe usar los del sitio'],
   [() => true, p => { const i = imagen(p.html); return i.startsWith(SITIO + '/') && existsSync(join(pub, i.slice(SITIO.length + 1).split('?')[0])); }, 'la imagen para compartir no existe'],
   [() => true, p => (p.html.match(/<table class="comparar[\s\S]*?<\/table>/g) || []).every(t => (t.match(/<tr[\s\S]*?<\/tr>/g) || []).every(f => !/class="boton/.test(f) || /<a class="nombre" href=/.test(f))), 'tiene una tabla donde el nombre no lleva al análisis'],
+  [() => true, p => [...p.html.matchAll(/<\/h2>\s*<div class="filas">((?:(?!<div|<\/div>)[\s\S])*)<\/div>/g)].every(m => (m[1].match(/<a\s/g) || []).length <= 6) && [...p.html.matchAll(/<\/h2>\s*<ul class="fuentes">((?:(?!<ul|<\/ul>)[\s\S])*)<\/ul>/g)].every(m => (m[1].match(/<li[\s>]/g) || []).length <= 4), 'tiene una lista larga de enlaces o de fuentes sin plegar'],
   [p => p.articulo, p => imagen(p.html).includes('/portadas/'), 'no tiene portada propia'],
   [p => p.articulo, p => /max-image-preview:large/.test(p.html), 'no le permite a Google mostrar la imagen grande'],
   [p => p.articulo && autor(p.html), p => { const d = datos(p.html), i = (d && d.image) || []; return ['-1x1.png', '-4x3.png'].every(f => i.some(x => x.endsWith(f) && existsSync(join(pub, x.slice(SITIO.length + 1))))); }, 'le faltan las portadas cuadrada y 4:3 para Google'],
