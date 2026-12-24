@@ -79,6 +79,13 @@ Toda tabla `<table class="comparar">` con 4 filas o más recibe sola, desde la c
 - "Mostrar" sale de lo que dice cada fila debajo del nombre: Banco por internet, Banco con sucursales, Credit union, NCUA.
 - Una tabla que no es para comparar bancos lleva `class="comparar datos"` y se queda como está.
 
+## Ancho de la página y columna "En esta página"
+La página se abre hasta 1280 px y ahí se queda: no crece sin límite. El texto corrido no se ensancha (unas 70 letras por línea), porque más ancho cuesta leerlo.
+- **Desde 1280 px de pantalla**, en los artículos el texto lleva a la derecha una columna fija, "En esta página", con las secciones (los `<h2>` de primer nivel). Marca la sección que se está leyendo. En pantallas más angostas y en celular no aparece.
+- Lo ancho sigue de lado a lado: la cabecera, los puntos clave, el índice y la primera tabla `comparar`. La columna empieza debajo.
+- La arma `general/armar.mjs` sola. No hay que escribir nada en la página: basta con que las secciones sean `<h2>`. Si un `<h2>` no trae `id`, se le pone uno.
+- El barrido revisa que cada artículo la lleve y que sus enlaces lleguen a su sección.
+
 ## Páginas cortas: tablas de 10 en 10 y listas plegadas
 Para que ninguna página quede larguísima, la capa general hace dos cosas sola, en todo el sitio. No hay que escribir nada distinto en la página.
 - **Tablas:** una tabla `comparar` con más de 10 filas muestra 10 por página, con un paginador arriba y abajo (flechas y números). Todas las filas siguen en la página, así que Google las lee. Al ordenar o filtrar vuelve a la página 1.
