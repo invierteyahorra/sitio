@@ -6,6 +6,7 @@ on:
     types: [opened, synchronize, reopened]
 permissions:
   contents: write
+  pull-requests: write
 concurrency:
   group: portadas-${{ github.head_ref }}
   cancel-in-progress: true
@@ -32,4 +33,18 @@ jobs:
       - name: Armar el sitio
         run: node general/armar.mjs
       - name: Revisar las reglas en todas las páginas
-        run: node general/revisar.mjs
+        run: |
+          export CAMBIADAS="$(git diff --name-only --diff-filter=d "origin/$BASE...HEAD" -- '*.html' | tr '\n' ' ')"
+          node general/revisar.mjs
+        env:
+          BASE: ${{ github.base_ref }}
+          COMENTARIO: ${{ runner.temp }}/comentario.md
+      - name: Dejar el resultado como comentario
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+          COMENTARIO: ${{ runner.temp }}/comentario.md
+        run: |
+          if [ ! -s "$COMENTARIO" ]; then echo "Nada que comentar."; exit 0; fi
+          gh pr comment "$PR" --edit-last --create-if-none --body-file "$COMENTARIO" || echo "No se pudo comentar."

@@ -78,3 +78,15 @@
   .riel a[aria-current] { color:var(--noche); font-weight:600; border-left-color:var(--turquesa); }
 }
 @media print { .con-riel { display:block; } .riel { display:none; } }
+/* Mientras llegan las letras de la marca se ve una letra del equipo con sus mismas medidas: asi nada se mueve cuando llegan. */
+@font-face { font-family:"Archivo espera"; src:local("Arial"); font-weight:400 500; size-adjust:97.7%; ascent-override:90.1%; descent-override:21.5%; line-gap-override:0%; }
+@font-face { font-family:"Archivo espera"; src:local("Arial Bold"),local("Arial-BoldMT"); font-weight:600 700; size-adjust:95.1%; ascent-override:92.5%; descent-override:22.1%; line-gap-override:0%; }
+@font-face { font-family:"Literata espera"; src:local("Georgia Bold"),local("Georgia-Bold"); font-weight:600 700; size-adjust:92.9%; ascent-override:127%; descent-override:33.4%; line-gap-override:0%; }
+:root { --serif:Literata,"Literata espera",Georgia,serif; --sans:Archivo,"Archivo espera",Arial,sans-serif; }
+/* En celular, los enlaces sueltos tienen mas zona para el dedo sin cambiar como se ven. */
+@media (max-width:760px) {
+  .comparar .nombre { display:inline-block; padding-block:8px; margin-block:-8px; }
+  .inicio-logo { padding-block:10px; margin-block:-10px; }
+}
+/* En computador, los botones que siguen a "Lo mas importante" no van pegados a la tarjeta. */
+@media (min-width:1280px) { .clave + .con-riel > .texto > .bts:first-child { margin-top:26px; } }

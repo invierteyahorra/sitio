@@ -5,6 +5,7 @@
 // Pone la portada de cada pagina (portadas/, hechas con general/portadas.mjs), sus fechas a la vista y los datos que lee Google.
 // Para que una pagina no salga en Google: <meta name="robots" content="noindex">, sin nofollow.
 import { existsSync, cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -20,6 +21,7 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', '
 const FECHA = new RegExp(`(\\d{1,2}) de (${MESES.join('|')}) de (\\d{4})`);
 const iso = m => `${m[3]}-${String(MESES.indexOf(m[2]) + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
 const larga = d => `${+d.slice(8)} de ${MESES[+d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`;
+const dir = nombre => '/' + nombre.replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, ''); // la direccion de un archivo
 const texto = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
 // Las listas largas van plegadas, con el mismo boton en todo el sitio: los enlaces de "Mas sobre..." (.filas, mas de 6)
@@ -105,7 +107,7 @@ function portadaYFechas(html, url) {
     // la portada a la vista, al lado del titulo (debajo en celular). Envuelve el titulo, la firma y la bajada sin tocarlos.
     // en la portada de una seccion (la tabla para comparar) el celular no la muestra ni la descarga: ahi la tabla va primero
     const comparador = url.split('/').length === 2;
-    if (portada && !/class="portada-vista/.test(html)) html = html.replace(/<h1[^>]*>[\s\S]*?<\/h1>(\s*<p class="(firma|sub)"[^>]*>[\s\S]*?<\/p>)*/, t => `<div class="cab"><div class="cab-texto">${t}</div><img class="portada-vista${comparador ? ' solo-ancha' : ''}" src="/portadas${url}.png" width="1200" height="675" alt="" decoding="async"${comparador ? ' loading="lazy"' : ''}></div>`);
+    if (portada && !/class="portada-vista/.test(html)) html = html.replace(/<h1[^>]*>[\s\S]*?<\/h1>(\s*<p class="(firma|sub)"[^>]*>[\s\S]*?<\/p>)*/, t => `<div class="cab"><div class="cab-texto">${t}</div><img class="portada-vista${comparador ? ' solo-ancha' : ''}" src="/portadas${url}${existsSync(join(raiz, 'portadas', url.slice(1) + '-vista.webp')) ? '-vista.webp' : '.png'}" width="1200" height="675" alt="" decoding="async"${comparador ? ' loading="lazy"' : ' fetchpriority="high"'}></div>`);
     const h1 = texto((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [0, ''])[1]);
     const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [0, ''])[1];
     const datos = { '@context': 'https://schema.org', '@type': 'Article', headline: h1.slice(0, 110), description: desc.replace(/&amp;/g, '&').replace(/&quot;/g, '"'), inLanguage: 'es-US', mainEntityOfPage: SITIO + url,
@@ -113,12 +115,59 @@ function portadaYFechas(html, url) {
       ...(nacio && { datePublished: `${nacio}T09:00:00-05:00` }), ...(hoy && { dateModified: `${hoy}T09:00:00-05:00` }),
       ...(nombre && { author: { '@type': 'Person', name: nombre, url: `${SITIO}/nosotros` } }),
       publisher: { '@type': 'Organization', name: 'Invierte y Ahorra', url: SITIO, logo: { '@type': 'ImageObject', url: `${SITIO}/apple-touch-icon.png` } } };
+    if (nacio) cabeza += `<meta property="article:published_time" content="${nacio}T09:00:00-05:00">`;
+    if (hoy) { cabeza += `<meta property="article:modified_time" content="${hoy}T09:00:00-05:00">`; cambiadas[url] = hoy; }
     cabeza += `<script type="application/ld+json">${JSON.stringify(datos).replace(/</g, '\\u003c')}</script>`;
   }
   // cada fecha escrita en el texto queda marcada para que Google la lea
   const corte = html.search(/<main[\s>]/), fin = html.lastIndexOf('</main>');
   if (corte > -1 && fin > corte) html = html.slice(0, corte) + html.slice(corte, fin).replace(/>([^<]+)</g, (t, x) => '>' + x.replace(new RegExp('((?:Publicad[oa]s?|Actualizad[oa]s?|Revisad[oa]s?) el )' + FECHA.source, 'g'), (_, a, d, m, y) => `${a}<time datetime="${iso([0, d, m, y])}">${d} de ${m} de ${y}</time>`) + '<') + html.slice(fin);
   return html.replace('</head>', () => cabeza + '</head>');
+}
+
+// Lo que Google lee del sitio y de donde esta cada pagina: el nombre del sitio y quien es (en el inicio), y la miga de pan (en las demas).
+const cambiadas = {}; // direccion -> fecha de "Actualizado el", para sitemap.xml
+const enDatos = o => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
+function datosDelSitio(html, url) {
+  if (url === '/') return html.replace('</head>', () => enDatos({ '@graph': [
+    { '@type': 'WebSite', '@id': `${SITIO}/#sitio`, name: 'Invierte y Ahorra', alternateName: 'invierteyahorra.com', url: `${SITIO}/`, inLanguage: 'es-US', publisher: { '@id': `${SITIO}/#organizacion` } },
+    { '@type': 'Organization', '@id': `${SITIO}/#organizacion`, name: 'Invierte y Ahorra', url: `${SITIO}/`, logo: `${SITIO}/apple-touch-icon.png`, email: 'info@invierteyahorra.com', description: 'Sitio en español para comparar cuentas de ahorro, CDs y cuentas de cheques en Estados Unidos.' }] }) + '</head>');
+  const miga = (html.match(/<p class="miga">([\s\S]*?)<\/p>/) || [])[1];
+  if (!miga) return html;
+  const pasos = miga.split('·').map(x => ({ name: texto(x), a: (x.match(/href="(\/[^"]*)"/) || [])[1] })).filter(x => x.name);
+  // si la miga termina en un enlace (las guias), el ultimo paso es la pagina misma
+  if (pasos.length && pasos.at(-1).a) pasos.push({ name: texto((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [0, ''])[1]) });
+  if (pasos.length < 2) return html;
+  return html.replace('</head>', () => enDatos({ '@type': 'BreadcrumbList', itemListElement: pasos.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, ...(x.a && i < pasos.length - 1 && { item: SITIO + x.a }) })) }) + '</head>');
+}
+
+// Velocidad: las hojas de estilo de la pagina salen juntas en un solo archivo, y las letras cargan sin frenar la pagina.
+// El nombre del archivo lleva una huella de lo que dice: el navegador lo guarda un ano, y si algo cambia, cambia el nombre.
+const conHuella = (nombre, tipo, cuerpo) => {
+  const f = `${nombre}-${createHash('sha1').update(cuerpo).digest('hex').slice(0, 10)}.${tipo}`;
+  writeFileSync(join(salida, 'general', f), cuerpo);
+  return `/general/${f}`;
+};
+function acelerar(html) {
+  const hojas = [];
+  html = html.replace(/<link rel="stylesheet" href="\/((?:estilos|general)\/[\w-]+\.css)">/g, (_, f) => { if (!hojas.includes(f)) hojas.push(f); return hojas.length === 1 ? '<!--estilos-->' : ''; });
+  const css = conHuella('estilos', 'css', hojas.map(lee).join('\n').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n'));
+  return html.replace('<!--estilos-->', `<link rel="stylesheet" href="${css}">`)
+    .replace('<script src="/general/general.js" defer>', () => `<script src="${conHuella('general', 'js', lee('general/general.js'))}" defer>`)
+    .replace(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">/, '')
+    .replace(/<link href="(https:\/\/fonts\.googleapis\.com\/[^"]+)" rel="stylesheet">/, (_, u) => `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${u}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${u}"></noscript>`)
+    // al pasar por un enlace del sitio, el navegador prepara esa pagina y abre al instante
+    .replace('</body>', () => '<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script></body>');
+}
+
+// El inicio dice cuantas cuentas hay en cada tabla ("Compara 30 cuentas de ahorro...", "Ver los 21 CDs"): el numero sale de la tabla misma.
+const filasDe = carpeta => { const t = (lee(`${carpeta}/index.html`).match(/<table class="comparar[\s\S]*?<\/table>/) || [''])[0]; return (t.split('</thead>').pop().match(/<tr[\s>]/g) || []).length; };
+function cuentas(html) {
+  const a = filasDe('cuentas-de-ahorro'), c = filasDe('certificados-de-deposito'), q = filasDe('cuentas-de-cheques');
+  const pon = (patron, n) => { if (n) html = html.replace(patron, (_, antes, despues) => `${antes || ''}${n}${despues}`); };
+  pon(/(\b)\d+( cuentas de ahorro)/g, a); pon(/(\b)\d+( cuentas de cheques)/g, q); pon(/(\b)\d+( CDs)/g, c);
+  pon(/(href="\/cuentas-de-ahorro">Ver las )\d+( cuentas)/g, a); pon(/(href="\/cuentas-de-cheques">Ver las )\d+( cuentas)/g, q);
+  return html;
 }
 
 function vestir(html, nombre) {
@@ -147,8 +196,10 @@ function vestir(html, nombre) {
     for (const hoja of ['articulo', 'home', 'piezas']) if (!html.includes(`/estilos/${hoja}.css`)) html = html.replace(/<head[^>]*>/, h => `${h}<link rel="stylesheet" href="/estilos/${hoja}.css">`);
   }
   html = plegar(html);
-  html = portadaYFechas(html, '/' + nombre.replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, ''));
+  html = portadaYFechas(html, dir(nombre));
   html = columna(html);
+  if (dir(nombre) === '/') html = cuentas(html);
+  html = datosDelSitio(html, dir(nombre));
   // en las tablas para comparar, el nombre lleva al mismo analisis que el boton "Ver"
   html = html.replace(/<table class="comparar[^>]*>[\s\S]*?<\/table>/g, t => t.replace(/<tr[^>]*>[\s\S]*?<\/tr>/g, fila => {
     const boton = (fila.match(/<a [^>]*class="boton[^>]*>/) || [''])[0], a = (boton.match(/href="([^"]+)"/) || [0, ''])[1];
@@ -159,7 +210,7 @@ function vestir(html, nombre) {
   html = pie.test(html) ? html.replace(pie, () => abajo) : html.replace('</body>', () => abajo + '\n</body>');
   html = html.replace(/<body[^>]*>/, b => b + arriba);
   const piezas = html.includes('/estilos/piezas.css') ? '' : '<link rel="stylesheet" href="/estilos/piezas.css">';
-  return html.replace('</head>', () => piezas + '<link rel="stylesheet" href="/general/general.css"><script src="/general/general.js" defer></script></head>');
+  return acelerar(html.replace('</head>', () => piezas + '<link rel="stylesheet" href="/general/general.css"><script src="/general/general.js" defer></script></head>'));
 }
 
 rmSync(salida, { recursive: true, force: true });
@@ -175,11 +226,11 @@ function copiar(carpeta) {
     if (e.isDirectory()) { mkdirSync(join(salida, ruta), { recursive: true }); copiar(ruta); }
     else if (e.name.endsWith('.html')) { const html = vestir(lee(ruta), ruta);
       writeFileSync(join(salida, ruta), html); paginas++;
-      if (!/<meta name="robots" content="noindex/.test(html)) enGoogle.push('/' + ruta.replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, ''));
+      if (!/<meta name="robots" content="noindex/.test(html)) enGoogle.push(dir(ruta));
     }
     else cpSync(join(raiz, ruta), join(salida, ruta));
   }
 }
 copiar('');
-writeFileSync(join(salida, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + enGoogle.sort().map(u => `<url><loc>https://www.invierteyahorra.com${u}</loc></url>\n`).join('') + '</urlset>\n');
+writeFileSync(join(salida, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + enGoogle.sort().map(u => `<url><loc>${SITIO}${u}</loc>${cambiadas[u] ? `<lastmod>${cambiadas[u]}</lastmod>` : ''}</url>\n`).join('') + '</urlset>\n');
 console.log(`Listo: ${paginas} paginas con la capa general, ${enGoogle.length} en sitemap.xml`);

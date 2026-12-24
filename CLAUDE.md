@@ -59,12 +59,36 @@ Cada uno publica sin autorización del otro. Lo que importa es nunca dañar lo q
 - **Todo lo que se sube queda con el diseño del sitio.** En las carpetas de contenido, al publicar se ponen solas las hojas de estilo, y se quitan los `<style>`, las hojas de otros sitios y los colores o letras escritos dentro de la página.
 - **Antes de unir, trae lo último de `main`** y mira los pull requests abiertos del otro. Si los dos cambiaron el mismo archivo, se conservan el contenido de Alfredo y el diseño de Leo.
 
+## Antes de publicar una página
+Claude: haz esta lista completa antes de abrir el pull request, y dile a la persona qué encontraste.
+1. **Trae lo último de `main`.** Arma el sitio y pásale el barrido: `node general/armar.mjs && node general/revisar.mjs --consejos`. Tiene que salir con 0 fallas. Los consejos de la página que tocaste se leen y se resuelven, o se explica por qué no.
+2. **Título (`<title>`):** lo que la gente busca va primero, y lo importante cabe en 65 letras, porque Google corta el resto. No repitas el nombre del banco: "Chase Savings", no "Chase Chase Savings".
+3. **Descripción:** entre 70 y 170 letras, con el dato principal y su número. Distinta en cada página.
+4. **La respuesta va en la primera frase.** Después, el dato con su fecha, el ejemplo y la explicación.
+5. **Si cambia una tasa,** busca el banco en todo el sitio y cámbiala en todas las tablas. El barrido compara APY, mensualidad y mínimo para abrir entre tablas, y falla si no dicen lo mismo.
+6. **Fecha:** si cambió un dato, "Actualizado el" lleva la fecha de hoy. Si solo corregiste una coma, no la cambies: Google pide que esa fecha sea la del último cambio importante.
+7. **Fuentes:** cada número con su enlace a la página del banco o de la agencia, en `<ul class="fuentes">`.
+8. **Enlaces:** a otras páginas del sitio, con la dirección corta y sin barra al final (`/cuentas-de-ahorro/ally`). La página nueva se enlaza desde su comparativa y desde una guía que venga al caso.
+9. **Títulos de sección en orden:** un `<h1>`, después `<h2>` y dentro `<h3>`. Sin saltos.
+10. **Imágenes:** con `alt`, `width` y `height`.
+
+Al abrir el pull request, GitHub deja un comentario con lo que falta en las páginas que cambiaste. Las fallas se arreglan antes de unir.
+
+## Lo técnico que se pone solo
+Nadie lo escribe ni lo copia: lo arma `general/armar.mjs` cada vez que se publica.
+- **Datos para Google:** artículo con autor, fechas y tres imágenes; la ruta de navegación (miga); en el inicio, el nombre del sitio y quién es. Las preguntas frecuentes no llevan datos especiales: Google dejó de mostrarlas como resultado en mayo de 2026.
+- **`sitemap.xml`:** todas las páginas que salen en Google, con la fecha de "Actualizado el".
+- **Velocidad:** los estilos salen en un solo archivo con huella (`general/estilos-….css`), que el navegador guarda un año; si algo cambia, cambia el nombre. Las letras cargan sin frenar la página, con una letra de espera de las mismas medidas. La portada que se ve en la página es una versión liviana (`-vista.webp`). Al pasar por un enlace, el navegador prepara la página y abre al instante.
+- **Los números del inicio:** "Compara 30 cuentas de ahorro, 21 CDs..." y "Ver las 30 cuentas" se cuentan de las tablas.
+- **Seguridad y direcciones:** `vercel.json`. Una dirección con barra al final, con `.html` o en `invierteyahorra.vercel.app` va a la oficial.
+- **Enlaces a bancos y fuentes:** `general/enlaces.mjs` los revisa cada día y avisa si una página ya no existe.
+
 ## Portadas y fechas, para Google
 Cada artículo lleva su portada (con una ilustración según la sección, la sección y el título), su fecha de publicación y la de actualización, a la vista y en los datos que lee Google. Todo lo pone la capa general al publicar.
 - **Se hace solo.** Al abrir un pull request, GitHub hace la portada de cada página nueva o con título cambiado, anota su fecha de publicación y lo guarda en la misma rama (un cambio llamado "Portadas y fechas de las páginas nuevas"). No hay que correr nada. Si sigues trabajando en esa rama, baja primero ese cambio (`git pull`).
 - Espera a que ese paso termine (un minuto) antes de unir el pull request. Si se une antes, la página sale con la imagen general hasta el siguiente cambio.
 - A mano, si hace falta: `node general/portadas.mjs` (necesita Google Chrome).
-- **Tres formas de cada portada, siempre.** Google pide la imagen en 16:9, 4:3 y 1:1; si solo recibe la horizontal, la recorta a un cuadro y corta el título. Por eso cada portada sale en tres archivos: `portadas/<ruta>.png` (1200 x 675), `<ruta>-4x3.png` (1200 x 900) y `<ruta>-1x1.png` (1200 x 1200). Las tres van en los datos que lee Google; la horizontal es la que se usa al compartir el enlace.
+- **Tres formas de cada portada, siempre.** Google pide la imagen en 16:9, 4:3 y 1:1; si solo recibe la horizontal, la recorta a un cuadro y corta el título. Por eso cada portada sale en tres archivos: `portadas/<ruta>.png` (1200 x 675), `<ruta>-4x3.png` (1200 x 900) y `<ruta>-1x1.png` (1200 x 1200). Hay una cuarta, liviana, que es la que se ve en la página: `<ruta>-vista.webp`. Las tres primeras van en los datos que lee Google; la horizontal es la que se usa al compartir el enlace.
 - **La portada se ve en el artículo.** La capa general la pone al lado del título en pantallas anchas y debajo de la bajada en celular, sin tocar el texto del autor. En la portada de una sección (la tabla para comparar) el celular no la muestra ni la descarga, para que la tabla quede arriba. No pongas la imagen a mano en la página.
 - **El barrido lo vigila.** Si a un artículo le falta una de las tres formas o la portada a la vista, el barrido lo marca como falla.
 - **Fecha de actualización:** es la que el autor escribe en "Actualizado el 23 de diciembre de 2026", en el bloque `.autor`. Al cambiar un dato, cambia esa fecha.
@@ -94,10 +118,11 @@ Para que ninguna página quede larguísima, la capa general hace dos cosas sola,
 - Un bloque largo nuevo, de otro tipo, que también deba plegarse: se suma en la función `plegar` de `general/armar.mjs`, para que use el mismo botón.
 
 ## El barrido diario
-Todos los días a las 6 a.m. de Miami, y en cada pull request, GitHub revisa todas las páginas contra las reglas: título, descripción, portada propia, listas largas plegadas, "Publicado el" y "Actualizado el", datos para Google, menú y pie.
+Todos los días a las 6 a.m. de Miami, y en cada pull request, GitHub revisa todas las páginas contra las reglas: título, descripción, portada propia, listas largas plegadas, "Publicado el" y "Actualizado el", datos para Google, enlaces rotos, títulos repetidos, tasas que no coinciden entre tablas, menú y pie.
+- Hay **fallas** (dejan la revisión en rojo) y **consejos** (no detienen nada). Los consejos son para quien escribe: `node general/revisar.mjs --consejos`.
 - Lo que puede arreglar solo (portadas y fechas de publicación que falten) lo propone en un pull request llamado "Barrido".
 - Lo que no puede arreglar queda en rojo en la pestaña Actions, con la lista de páginas y la regla que falla.
-- **Regla nueva:** se agrega una línea en `general/revisar.mjs`, y desde ese día se revisa en todo el sitio.
+- **Regla nueva:** se agrega una línea en `reglas` (o en `consejos`) de `general/revisar.mjs`, y desde ese día se revisa en todo el sitio.
 - El barrido nunca cambia un texto.
 
 ## Cómo se hace un cambio
