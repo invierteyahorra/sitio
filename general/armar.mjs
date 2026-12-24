@@ -190,6 +190,38 @@ function acelerar(html) {
     .replace('</body>', () => '<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script></body>');
 }
 
+// El inicio se pone al dia solo con las tablas del autor: las cinco primeras filas de cada una y el APY mas alto de cada plazo.
+const tablaDe = carpeta => (lee(`${carpeta}/index.html`).match(/<table class="comparar[\s\S]*?<\/table>/) || [''])[0];
+const filasTabla = t => t.split('</thead>').pop().match(/<tr[\s>][\s\S]*?<\/tr>/g) || [];
+const soloTexto = s => s.replace(/<small[\s\S]*?<\/small>|<span class="senal[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').trim();
+function masAlto(t, columna) {
+  const i = [...t.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].findIndex(m => soloTexto(m[1]) === columna);
+  let mejor = null;
+  for (const f of filasTabla(t)) {
+    const c = [...f.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(m => m[1]), v = parseFloat(soloTexto(c[i] || ''));
+    if (i >= 0 && v > 0 && (!mejor || v > mejor.v)) mejor = { v, apy: soloTexto(c[i]).replace('%', ''), banco: soloTexto(c[0]) };
+  }
+  return mejor;
+}
+function alDia(html) {
+  for (const [id, carpeta] of [['t-aho', 'cuentas-de-ahorro'], ['t-cd', 'certificados-de-deposito'], ['t-che', 'cuentas-de-cheques']]) {
+    const t = tablaDe(carpeta), f = filasTabla(t);
+    if (f.length < 5) continue;
+    const cinco = `${t.split('</thead>')[0]}</thead><tbody>${f.slice(0, 5).join('')}</tbody></table>`;
+    html = html.replace(new RegExp(`(id="${id}"[\\s\\S]*?)<table class="comparar[\\s\\S]*?</table>`), (_, antes) => antes + cinco);
+  }
+  const cd = tablaDe('certificados-de-deposito'), aho = masAlto(tablaDe('cuentas-de-ahorro'), 'APY');
+  const pon = (rotulo, m) => { if (m) html = html.replace(new RegExp(`(<dt>${rotulo}</dt><dd>)[^<]*(</dd><dd class="nota"><a href="[^"]*">)[^<]*`), (_, a, b) => `${a}${m.apy}%${b}${m.banco}`); };
+  pon('Cuenta de ahorro', aho);
+  for (const [meses, columna, rotulo] of [[6, 'APY a 6 meses', 'CD a 6 meses'], [12, 'APY a 12 meses', 'CD a 12 meses'], [60, 'APY a 5 años', 'CD a 5 años']]) {
+    const m = masAlto(cd, columna);
+    if (!m) continue;
+    pon(rotulo, m);
+    html = html.replace(new RegExp(`(<option value="${meses}" data-apy=")[^"]*(" data-b=")[^"]*`), (_, a, b) => `${a}${m.apy}${b}${m.banco}`);
+  }
+  return html;
+}
+
 // El inicio dice cuantas cuentas hay en cada tabla ("Compara 30 cuentas de ahorro...", "Ver los 21 CDs"): el numero sale de la tabla misma.
 const filasDe = carpeta => { const t = (lee(`${carpeta}/index.html`).match(/<table class="comparar[\s\S]*?<\/table>/) || [''])[0]; return (t.split('</thead>').pop().match(/<tr[\s>]/g) || []).length; };
 function cuentas(html) {
@@ -228,7 +260,7 @@ function vestir(html, nombre) {
   html = plegar(html);
   html = portadaYFechas(html, dir(nombre));
   html = columna(html);
-  if (dir(nombre) === '/') html = cuentas(html);
+  if (dir(nombre) === '/') html = cuentas(alDia(html));
   html = datosDelSitio(html, dir(nombre));
   html = datosALaVista(html, dir(nombre));
   // en las tablas para comparar, el nombre lleva al mismo analisis que el boton "Ver"
