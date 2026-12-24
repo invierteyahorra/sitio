@@ -1,4 +1,5 @@
-// Hace la portada de cada pagina (1200 x 675, para Google y para compartir) y anota su fecha de publicacion.
+// Hace la portada de cada pagina y anota su fecha de publicacion. Cada portada sale en las tres formas que pide Google:
+// horizontal 16:9 (1200 x 675, la que se ve en el articulo y al compartir), 4:3 (1200 x 900) y cuadrada (1200 x 1200).
 // Corre solo en GitHub con cada pull request (.github/workflows/portadas.yml). A mano:  node general/portadas.mjs
 // Necesita Google Chrome. Si no esta en el lugar de siempre:  CHROME=/ruta/a/chrome node general/portadas.mjs
 // La portada lleva una ilustracion segun la seccion, la seccion y el titulo (el <h1>), sin tasas, para que no se quede vieja.
@@ -22,6 +23,7 @@ const limpio = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&n
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const logo = lee('general/arriba.html').match(/<symbol id="a1"[\s\S]*?<\/symbol>/)[0];
 
+const formas = [['', 675], ['-4x3', 900], ['-1x1', 1200]]; // el archivo termina en .png, -4x3.png y -1x1.png
 const temas = { 'cuentas-de-ahorro': 'ahorro', 'certificados-de-deposito': 'cd', 'cuentas-de-cheques': 'cheques', guias: 'guias' };
 const paginas = [];
 (function busca(carpeta) {
@@ -52,7 +54,7 @@ for (const archivo of paginas) {
   }
   const huella = createHash('sha1').update([VERSION, seccion, titulo].join('|')).digest('hex').slice(0, 12);
   const png = join(raiz, 'portadas', url.slice(1) + '.png');
-  if (hechas[url] === huella && existsSync(png)) continue;
+  if (hechas[url] === huella && formas.every(([f]) => existsSync(png.replace(/\.png$/, f + '.png')))) continue;
   cola.push({ url, huella, png, seccion: seccion === titulo ? '' : seccion, titulo, tipo: temas[url.split('/')[1]], claro: parseInt(createHash('sha1').update(url).digest('hex').slice(0, 4), 16) % 2 === 1 });
 }
 
@@ -87,18 +89,19 @@ const arte = {
   <path d="M420 122v170l38-30 38 30V118c-26-4-52-2-76 4z" fill="${P}" ${S}/>
   <circle cx="420" cy="380" r="46" fill="${T}" ${S}/><path d="M400 380l14 14 28-30" fill="none" stroke="${D}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,
 };
-const pagina = ({ seccion, titulo, tipo, claro }) => `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+// alto 675 y 900: el texto a la izquierda y el dibujo a la derecha. Alto 1200 (cuadrada): el dibujo arriba y el texto abajo, a lo ancho.
+const pagina = ({ seccion, titulo, tipo, claro }, h) => { const q = h >= 1200; return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Literata:opsz,wght@7..72,600&display=block" rel="stylesheet">
 <style>
-html,body{margin:0;width:1200px;height:675px;overflow:hidden}
+html,body{margin:0;width:1200px;height:${h}px;overflow:hidden}
 body{background:${claro ? C : D};color:${claro ? D : '#fff'};font-family:Archivo,Arial,sans-serif;position:relative}
-.disco{position:absolute;right:-60px;top:-22px;width:720px;height:720px;border-radius:50%;background:${claro ? '#D9F1F3' : '#0F4A5A'}}
-.arte{position:absolute;right:40px;top:38px;width:600px;height:600px}
-.a{position:absolute;right:120px;top:118px;width:440px;height:440px;color:${claro ? M : T}}
+.disco{position:absolute;border-radius:50%;background:${claro ? '#D9F1F3' : '#0F4A5A'};${q ? 'left:130px;top:40px;width:940px;height:940px' : `right:-60px;top:${(h - 720) / 2}px;width:720px;height:720px`}}
+.arte{position:absolute;${q ? 'left:220px;top:110px;width:760px;height:760px' : `right:40px;top:${(h - 600) / 2}px;width:600px;height:600px`}}
+.a{position:absolute;${q ? 'left:320px;top:230px;width:560px;height:560px' : `right:120px;top:${(h - 440) / 2}px;width:440px;height:440px`};color:${claro ? M : T}}
 .marca{position:absolute;left:64px;top:60px;width:262px;height:33.6px;color:${claro ? D : '#fff'}}
-.texto{position:absolute;left:64px;width:470px;bottom:76px}
-.sec{font-weight:600;font-size:22px;letter-spacing:.09em;text-transform:uppercase;color:${claro ? M : T};margin:0 0 14px}
-h1{font-family:Literata,Georgia,serif;font-weight:600;font-size:58px;line-height:1.1;letter-spacing:-.012em;margin:0;text-wrap:balance;overflow-wrap:break-word}
+.texto{position:absolute;left:64px;width:${q ? 1072 : 470}px;bottom:76px}
+.sec{font-weight:600;font-size:${q ? 26 : 22}px;letter-spacing:.09em;text-transform:uppercase;color:${claro ? M : T};margin:0 0 14px}
+h1{font-family:Literata,Georgia,serif;font-weight:600;font-size:${q ? 72 : 58}px;line-height:1.1;letter-spacing:-.012em;margin:0;text-wrap:balance;overflow-wrap:break-word}
 .raya{position:absolute;left:0;bottom:0;width:100%;height:10px;background:${P}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute">${logo}</svg>
@@ -106,15 +109,19 @@ h1{font-family:Literata,Georgia,serif;font-weight:600;font-size:58px;line-height
 ${arte[tipo] ? `<svg class="arte" viewBox="0 0 600 600">${claro ? arte[tipo].replaceAll(`stroke="${C}"`, `stroke="${M}"`) : arte[tipo]}</svg>` : '<svg class="a" viewBox="0 -11.7 150 150"><use href="#a1" x="0" y="-11.7" width="1169.6" height="150"/></svg>'}
 <svg class="marca" viewBox="0 -11.7 1169.6 150"><use href="#a1" x="0" y="-11.7" width="1169.6" height="150"/></svg>
 <div class="texto">${seccion ? `<p class="sec">${esc(seccion)}</p>` : ''}<h1>${esc(titulo)}</h1></div><div class="raya"></div>
-<script>const h=document.querySelector('h1');let t=58;document.fonts.ready.then(()=>{while(t>30&&h.offsetHeight>300){t-=2;h.style.fontSize=t+'px'}});</script>
-</body></html>`;
+<script>const h=document.querySelector('h1');let t=${q ? 72 : 58};document.fonts.ready.then(()=>{while(t>30&&h.offsetHeight>${q ? 170 : 300}){t-=2;h.style.fontSize=t+'px'}});</script>
+</body></html>`; };
 
-const una = (p, i) => new Promise((ok, mal) => {
-  const f = join(tmp, i + '.html');
-  writeFileSync(f, pagina(p));
-  mkdirSync(dirname(p.png), { recursive: true });
-  execFile(chrome, [...(process.env.CI ? ['--no-sandbox'] : []), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1200,675', '--virtual-time-budget=6000', `--user-data-dir=${join(tmp, 'c' + i)}`, `--screenshot=${p.png}`, 'file://' + f], { timeout: 60000 }, e => e && !existsSync(p.png) ? mal(e) : (hechas[p.url] = p.huella, ok()));
+const foto = (html, alto, png, n) => new Promise((ok, mal) => {
+  const f = join(tmp, n + '.html');
+  writeFileSync(f, html);
+  execFile(chrome, [...(process.env.CI ? ['--no-sandbox'] : []), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', `--window-size=1200,${alto}`, '--virtual-time-budget=6000', `--user-data-dir=${join(tmp, 'c' + n)}`, `--screenshot=${png}`, 'file://' + f], { timeout: 60000 }, e => e && !existsSync(png) ? mal(e) : ok());
 });
+const una = async (p, i) => {
+  mkdirSync(dirname(p.png), { recursive: true });
+  for (const [f, alto] of formas) await foto(pagina(p, alto), alto, p.png.replace(/\.png$/, f + '.png'), i + f);
+  hechas[p.url] = p.huella;
+};
 let i = 0;
 await Promise.all(Array.from({ length: 6 }, async () => { while (i < cola.length) { const n = i++; await una(cola[n], n); } }));
 rmSync(tmp, { recursive: true, force: true });

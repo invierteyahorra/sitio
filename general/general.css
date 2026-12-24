@@ -21,6 +21,13 @@
 /* debajo del titulo: autor y fecha, en pequeno */
 .firma { margin-top:12px; font:400 13px/1.4 var(--sans); color:#60737A; } .firma strong { font-weight:500; color:inherit; } .firma span { color:var(--durazno); margin:0 3px; }
 .firma + .sub { margin-top:14px; }
+/* La portada a la vista en el articulo: al lado del titulo en pantallas anchas, debajo de la bajada en las angostas. */
+.cab { display:flex; align-items:center; } .cab-texto { flex:1 1 0%; min-width:0; }
+.portada-vista { display:block; flex:0 0 360px; width:360px; max-width:100%; height:auto; margin-left:44px; border-radius:16px; box-shadow:0 10px 30px -18px rgba(10,55,68,.5); }
+@media (max-width:1080px) { .portada-vista { flex-basis:300px; width:300px; margin-left:32px; } }
+@media (max-width:860px) { .cab { display:block; } .portada-vista { width:100%; max-width:460px; margin:20px 0 0; border-radius:12px; } }
+@media (max-width:600px) { .portada-vista { max-width:none; margin-top:16px; } .portada-vista.solo-ancha { display:none; } }
+@media print { .portada-vista { display:none; } }
 @media (max-width:600px) { .firma { margin-top:9px; font-size:12.5px; } }
 
 /* tablas para comparar: ordenar, mostrar y el nombre con enlace */
@@ -37,3 +44,6 @@
 .comparar tr[hidden] { display:none; }
 .comparar td .nombre { color:inherit; text-decoration:underline; text-decoration-color:var(--linea); text-decoration-thickness:1px; text-underline-offset:4px; } .comparar td .nombre:hover { color:var(--petroleo); text-decoration-color:currentColor; }
 @media (max-width:760px) { .orden-tabla { gap:10px; } .orden-tabla > div { flex:1 1 140px; min-width:0; flex-direction:column; align-items:stretch; gap:5px; } .orden-tabla select { width:100%; text-overflow:ellipsis; font-size:16px; } .orden-tabla p { flex-basis:100%; } .orden-tabla p:empty { display:none; } }
+/* En tablets angostas (761 a 860 px) la tabla para comparar se aprieta un poco para no salirse de la pantalla. */
+@media (min-width:761px) and (max-width:860px) { .comparar th { padding:13px 9px; font-size:13.5px; } .comparar td { padding:14px 9px; font-size:17px; } .comparar td:first-child { font-size:15.5px; } .comparar td.txt { font-size:14.5px; } .comparar small { font-size:13px; } .comparar .boton { padding:0 12px; font-size:15px; } }
+@media (min-width:761px) and (max-width:800px) { .menu .ancho { gap:12px; } .menu nav.largo { gap:10px; font-size:13.5px; } .menu .logo { width:156px; } }
