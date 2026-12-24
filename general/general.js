@@ -7,11 +7,49 @@
   addEventListener('scroll', v, { passive: true });
   v();
 }
+// las tablas largas se ven de 10 en 10, con un paginador arriba y abajo (flechas y numeros). Todas las filas siguen en la pagina:
+// solo se esconden. Una fila que el filtro "Mostrar" saca lleva data-fuera.
+const POR = 10;
+const paginar = (tabla, barra) => {
+  const cuerpo = tabla.tBodies[0], navs = [];
+  let pag = 0;
+  const pinta = ir => {
+    const todas = [...cuerpo.rows], ver = todas.filter(f => !f.dataset.fuera), total = Math.max(1, Math.ceil(ver.length / POR));
+    pag = Math.min(Math.max(ir ?? pag, 0), total - 1);
+    const desde = navs.length ? pag * POR : 0, hasta = navs.length ? desde + POR : ver.length;
+    todas.forEach(f => { f.hidden = true; });
+    ver.slice(desde, hasta).forEach(f => { f.hidden = false; });
+    const flecha = (a, d, n, off) => `<button type="button" data-p="${n}" aria-label="Página ${a}"${off ? ' disabled' : ''}><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></button>`;
+    navs.forEach(v => {
+      v.hidden = total < 2;
+      v.innerHTML = `<span>${desde + 1} a ${Math.min(hasta, ver.length)} de ${ver.length}</span>` + flecha('anterior', 'M12 5l-5 5 5 5', pag - 1, !pag)
+        + Array.from({ length: total }, (_, n) => `<button type="button" data-p="${n}"${n === pag ? ' aria-current="page"' : ''} aria-label="Página ${n + 1}">${n + 1}</button>`).join('') + flecha('siguiente', 'M8 5l5 5-5 5', pag + 1, pag === total - 1);
+    });
+  };
+  if (cuerpo && cuerpo.rows.length > POR) {
+    for (const abajo of [false, true]) {
+      const v = document.createElement('nav');
+      v.className = 'paginas'; v.setAttribute('aria-label', 'Páginas de la tabla');
+      if (abajo) tabla.after(v); else if (barra) barra.append(v); else tabla.before(v);
+      v.addEventListener('click', e => {
+        const b = e.target.closest('button[data-p]');
+        if (!b || b.disabled) return;
+        pinta(+b.dataset.p);
+        if (abajo) { scrollTo({ top: (barra || tabla).getBoundingClientRect().top + scrollY - 96 }); navs[1].querySelector('[aria-current]')?.focus({ preventScroll: true }); }
+        else navs[0].querySelector('[aria-current]')?.focus({ preventScroll: true });
+      });
+      navs.push(v);
+    }
+  }
+  pinta(0);
+  return pinta;
+};
 // las tablas para comparar: el usuario escoge el orden y que ve. Sale sola en toda tabla "comparar" con 4 filas o mas.
 // No cambia ningun dato: solo mueve o esconde filas. Al recargar vuelve el orden del autor.
+document.querySelectorAll('table.comparar.datos').forEach(t => { if (t.tBodies[0]) paginar(t); });
 document.querySelectorAll('table.comparar:not(.datos)').forEach((tabla, k) => {
   const cuerpo = tabla.tBodies[0], filas = cuerpo ? [...cuerpo.rows] : [], ths = tabla.tHead ? [...tabla.tHead.rows[0].cells] : [];
-  if (filas.length < 4 || ths.length < 3) return;
+  if (filas.length < 4 || ths.length < 3) { if (cuerpo) paginar(tabla); return; }
   const plano = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const nombre = f => { const c = f.cells[0].cloneNode(true); c.querySelectorAll('small,.paga,.senal').forEach(x => x.remove()); return c.textContent.trim(); };
   // el primer numero de la celda; si no hay ("No lo dice", "No tiene") la fila va al final
@@ -25,7 +63,7 @@ document.querySelectorAll('table.comparar:not(.datos)').forEach((tabla, k) => {
     const c = /^APY/.test(corto) ? corto : corto.toLowerCase();
     return { i, th, t: corto, baja: gana, frase: `por ${c}, de ${gana ? 'mayor a menor' : 'menor a mayor'}`, alreves: `por ${c}, de ${gana ? 'menor a mayor' : 'mayor a menor'}` };
   }).filter(Boolean);
-  if (cols.length < 2) return;
+  if (cols.length < 2) { paginar(tabla); return; }
 
   // que se puede mostrar, segun lo que dice cada fila
   const tipo = f => f.cells[0].querySelector('small')?.textContent || '';
@@ -42,7 +80,7 @@ document.querySelectorAll('table.comparar:not(.datos)').forEach((tabla, k) => {
 
   // la frase "Ordenadas por ..." de arriba sigue al orden que escoge el usuario
   const top = tabla.previousElementSibling.previousElementSibling, linea = top?.classList.contains('tabla-top') ? top.querySelector('span') : null, original = linea?.textContent || '';
-  let actual, reves = false;
+  let actual, reves = false, pagina;
   // con que orden llega la tabla
   const sigue = (c, r) => filas.every((f, n) => { if (!n) return true; const a = numero(filas[n - 1], c.i), b = numero(f, c.i); return b === null || (a !== null && (c.baja !== r ? a >= b : a <= b)); });
   const dicho = plano(original);
@@ -58,6 +96,7 @@ document.querySelectorAll('table.comparar:not(.datos)').forEach((tabla, k) => {
       return x === null || y === null ? (x === null) - (y === null) : dir * (x - y);
     });
     cuerpo.append(...nuevas);
+    pagina?.(0);
     orden.value = cols.indexOf(c);
     marca();
     if (linea) linea.textContent = c === inicial && !r ? original : original.replace(/^(Ordenad[oa]s) por .*?\.(?=\s|$)/, (_, o) => `${o} ${r ? c.alreves : c.frase}.`);
@@ -70,8 +109,10 @@ document.querySelectorAll('table.comparar:not(.datos)').forEach((tabla, k) => {
   orden.addEventListener('change', () => ordena(cols[orden.value], false));
   mostrar?.addEventListener('change', () => {
     const t = tipos[mostrar.value - 1];
-    filas.forEach(f => { f.hidden = !!t && !t[1](f); });
-    estado.textContent = t ? `${filas.filter(f => !f.hidden).length} de ${filas.length}` : '';
+    filas.forEach(f => { if (t && !t[1](f)) f.dataset.fuera = '1'; else delete f.dataset.fuera; });
+    pagina(0);
+    estado.textContent = t ? `${filas.filter(f => !f.dataset.fuera).length} de ${filas.length}` : '';
   });
+  pagina = paginar(tabla, barra);
   if (inicial) { actual = inicial; orden.value = cols.indexOf(inicial); marca(); } else orden.selectedIndex = -1;
 });

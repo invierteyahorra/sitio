@@ -22,6 +22,19 @@ const iso = m => `${m[3]}-${String(MESES.indexOf(m[2]) + 1).padStart(2, '0')}-${
 const larga = d => `${+d.slice(8)} de ${MESES[+d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`;
 const texto = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
+// Las listas largas van plegadas, con el mismo boton en todo el sitio: los enlaces de "Mas sobre..." (.filas, mas de 6)
+// y las fuentes (.fuentes, mas de 4). No cambia nada de lo que escribio el autor: solo lo envuelve. Google lee lo que hay adentro.
+const flechaAbajo = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>';
+const boton = (ver, n) => `<summary><span class="mas">${ver}</span><span class="menos">Ocultar</span>${flechaAbajo}</summary>`;
+function plegar(html) {
+  const corte = html.search(/<main[\s>]/), fin = html.lastIndexOf('</main>');
+  if (corte < 0 || fin < corte || /class="plegar"/.test(html)) return html;
+  const medio = html.slice(corte, fin)
+    .replace(/(<\/h2>\s*)(<div class="filas">(?:(?!<div|<\/div>)[\s\S])*<\/div>)/g, (t, h, lista) => { const n = (lista.match(/<a\s/g) || []).length; return n > 6 ? `${h}<details class="plegar">${boton(`Ver los ${n} enlaces`)}${lista}</details>` : t; })
+    .replace(/(<\/h2>\s*)(<ul class="fuentes">(?:(?!<ul|<\/ul>)[\s\S])*<\/ul>)/g, (t, h, lista) => { const n = (lista.match(/<li[\s>]/g) || []).length; return n > 4 ? `${h}<details class="plegar">${boton(`Ver las ${n} fuentes`)}${lista}</details>` : t; });
+  return html.slice(0, corte) + medio + html.slice(fin);
+}
+
 // Portada y fechas, para la gente y para Google. No cambia lo que escribio el autor: marca sus fechas y suma la de publicacion.
 function portadaYFechas(html, url) {
   let cabeza = '';
@@ -92,6 +105,7 @@ function vestir(html, nombre) {
       });
     for (const hoja of ['articulo', 'home', 'piezas']) if (!html.includes(`/estilos/${hoja}.css`)) html = html.replace(/<head[^>]*>/, h => `${h}<link rel="stylesheet" href="/estilos/${hoja}.css">`);
   }
+  html = plegar(html);
   html = portadaYFechas(html, '/' + nombre.replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, ''));
   // en las tablas para comparar, el nombre lleva al mismo analisis que el boton "Ver"
   html = html.replace(/<table class="comparar[^>]*>[\s\S]*?<\/table>/g, t => t.replace(/<tr[^>]*>[\s\S]*?<\/tr>/g, fila => {
