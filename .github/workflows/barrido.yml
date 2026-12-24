@@ -34,4 +34,7 @@ jobs:
       - name: Armar el sitio
         run: node general/armar.mjs
       - name: Revisar las reglas en todas las páginas
-        run: node general/revisar.mjs
+        run: node general/revisar.mjs --consejos
+      - name: Revisar los enlaces a bancos y fuentes (solo avisa)
+        if: always()
+        run: node general/enlaces.mjs
