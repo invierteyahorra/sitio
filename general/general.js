@@ -130,3 +130,6 @@ document.querySelectorAll('table.comparar:not(.datos)').forEach((tabla, k) => {
   pagina = paginar(tabla, barra);
   if (inicial) { actual = inicial; orden.value = cols.indexOf(inicial); marca(); } else orden.selectedIndex = -1;
 });
+// los avisos de un dato (zona, fecha, "No lo dice") se cierran al tocar afuera o con Escape
+document.addEventListener('click', e => document.querySelectorAll('details.dato[open]').forEach(d => d.contains(e.target) || (d.open = false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.dato[open]').forEach(d => { d.open = false; }); });

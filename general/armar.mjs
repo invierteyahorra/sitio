@@ -28,6 +28,36 @@ const texto = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nb
 // y las fuentes (.fuentes, mas de 4). No cambia nada de lo que escribio el autor: solo lo envuelve. Google lee lo que hay adentro.
 const flechaAbajo = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg>';
 const boton = (ver, n) => `<summary><span class="mas">${ver}</span><span class="menos">Ocultar</span>${flechaAbajo}</summary>`;
+// Zona, fecha vieja y "No lo dice" a la vista. Sale de lo que el autor ya escribio en el analisis de cada cuenta
+// (la nota bajo su tabla de condiciones). No cambia ningun dato: solo lo acerca al numero.
+const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const deCuenta = {};
+const cuenta = url => deCuenta[url] ??= (() => {
+  const f = url.slice(1) + '.html';
+  if (!url.slice(1) || !existsSync(join(raiz, f))) return {};
+  const h = lee(f), nota = ((h.match(/<table class="ficha-t[\s\S]*?<\/table>\s*<p class="nota"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || '').replace(/<[^>]+>/g, ' ');
+  const ds = [...nota.matchAll(/(leída el )?(\d{1,2}) de ([a-z]+) de (20\d\d)/g)].filter(m => !m[1] && MES.includes(m[3])).map(m => new Date(+m[4], MES.indexOf(m[3]), +m[2])).sort((a, b) => a - b);
+  const d = ds[0], mes = d && `${MES[d.getMonth()]} de ${d.getFullYear()}`;
+  return { zona: /ZIP code \d{5}|para Miami, Florida|sureste de Florida/.test(nota) ? 'Miami' : '', fecha: d ? `${d.getDate()} de ${mes}` : '', vieja: d && (Date.now() - d) / 864e5 > 90 ? mes : '',
+    banco: (h.match(/<div class="bts"><a class="boton" href="([^"]+)"[^>]*>Ir a la página de ([^<]+)</) || []).slice(1) };
+})();
+const dato = (rotulo, texto, clase = '') => `<details class="dato ${clase}" name="dato"><summary>${rotulo}</summary><span>${texto}</span></details>`;
+const NLD = dato('No lo dice', 'El banco no publica este dato en su página. No quiere decir que sea gratis: confírmalo con el banco antes de abrir.', 'nld');
+const avisos = (c, mira) => (c.zona ? dato(`Tasa de ${c.zona}`, `Este banco paga distinto según la zona. Esta es la tasa de ${c.zona}, Florida. ${mira}`) : '')
+  + (c.vieja ? dato(`Tasa de ${c.vieja}`, `La fecha que da el banco para esta tasa es el ${c.fecha}. Puede haber cambiado: confírmala en la página del banco.`, 'vieja') : '');
+const nld = t => t.replace(/(<td[^>]*>)\s*No lo dice\s*(<\/td>)/g, (_, a, b) => a + NLD + b);
+function datosALaVista(html, url) {
+  html = html.replace(/<table class="comparar[^>]*>[\s\S]*?<\/table>/g, t => t.replace(/<tr[^>]*>[\s\S]*?<\/tr>/g, fila => {
+    const a = (((fila.match(/<a [^>]*class="boton[^>]*>/) || [''])[0]).match(/href="([^"]+)"/) || [0, ''])[1];
+    const x = avisos(cuenta(a || url), 'Mira la de tu zona en la página del banco.');
+    fila = nld(fila);
+    return x ? fila.replace(/(<td data-t="APY[^"]*"[^>]*>[\s\S]*?)(<\/td>)/, (_, i, f) => i + x + f) : fila;
+  }));
+  const c = cuenta(url);
+  return html.replace(/<table class="ficha-t[\s\S]*?<\/table>/, t => nld(t).replace(/(<th scope="row">APY[^<]*<\/th><td[^>]*>[^<]*)(<\/td>)/, (_, i, f) =>
+    i + avisos(c, c.banco?.[0] ? `<a href="${c.banco[0]}" target="_blank" rel="noopener">Mira la de tu zona en ${c.banco[1]}</a>.` : '') + (c.fecha && !c.vieja ? `<small class="al">Según el banco, al ${c.fecha}</small>` : '') + f));
+}
+
 function plegar(html) {
   const corte = html.search(/<main[\s>]/), fin = html.lastIndexOf('</main>');
   if (corte < 0 || fin < corte || /class="plegar"/.test(html)) return html;
@@ -200,6 +230,7 @@ function vestir(html, nombre) {
   html = columna(html);
   if (dir(nombre) === '/') html = cuentas(html);
   html = datosDelSitio(html, dir(nombre));
+  html = datosALaVista(html, dir(nombre));
   // en las tablas para comparar, el nombre lleva al mismo analisis que el boton "Ver"
   html = html.replace(/<table class="comparar[^>]*>[\s\S]*?<\/table>/g, t => t.replace(/<tr[^>]*>[\s\S]*?<\/tr>/g, fila => {
     const boton = (fila.match(/<a [^>]*class="boton[^>]*>/) || [''])[0], a = (boton.match(/href="([^"]+)"/) || [0, ''])[1];

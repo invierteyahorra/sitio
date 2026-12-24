@@ -122,7 +122,7 @@ for (const p of todas) for (const [t] of p.html.matchAll(/<table class="comparar
     if (!va) continue;
     [...f.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].forEach((m, i) => {
       if (!/^(APY|Mensualidad|Para abrir|Mínimo para abrir)/.test(cols[i] || '')) return;
-      const k = `${va}|${cols[i]}`, v = limpio(m[1].replace(/<span class="senal[\s\S]*?<\/span>/g, '')).replace(/ ?El más (alto|bajo).*$/, '');
+      const k = `${va}|${cols[i]}`, v = limpio(m[1].replace(/<details class="dato nld[\s\S]*?<\/details>/g, 'No lo dice').replace(/<details class="dato[\s\S]*?<\/details>/g, '').replace(/<span class="senal[\s\S]*?<\/span>/g, '')).replace(/ ?El más (alto|bajo).*$/, '');
       if (!dicho.has(k)) dicho.set(k, new Map());
       if (!dicho.get(k).has(v)) dicho.get(k).set(v, []);
       dicho.get(k).get(v).push(p.url);
