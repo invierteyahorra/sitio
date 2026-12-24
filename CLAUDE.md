@@ -60,10 +60,13 @@ Cada uno publica sin autorización del otro. Lo que importa es nunca dañar lo q
 - **Antes de unir, trae lo último de `main`** y mira los pull requests abiertos del otro. Si los dos cambiaron el mismo archivo, se conservan el contenido de Alfredo y el diseño de Leo.
 
 ## Portadas y fechas, para Google
-Cada artículo lleva su portada (1200 x 675, con una ilustración según la sección, la sección y el título), su fecha de publicación y la de actualización, a la vista y en los datos que lee Google. Todo lo pone la capa general al publicar.
+Cada artículo lleva su portada (con una ilustración según la sección, la sección y el título), su fecha de publicación y la de actualización, a la vista y en los datos que lee Google. Todo lo pone la capa general al publicar.
 - **Se hace solo.** Al abrir un pull request, GitHub hace la portada de cada página nueva o con título cambiado, anota su fecha de publicación y lo guarda en la misma rama (un cambio llamado "Portadas y fechas de las páginas nuevas"). No hay que correr nada. Si sigues trabajando en esa rama, baja primero ese cambio (`git pull`).
 - Espera a que ese paso termine (un minuto) antes de unir el pull request. Si se une antes, la página sale con la imagen general hasta el siguiente cambio.
 - A mano, si hace falta: `node general/portadas.mjs` (necesita Google Chrome).
+- **Tres formas de cada portada, siempre.** Google pide la imagen en 16:9, 4:3 y 1:1; si solo recibe la horizontal, la recorta a un cuadro y corta el título. Por eso cada portada sale en tres archivos: `portadas/<ruta>.png` (1200 x 675), `<ruta>-4x3.png` (1200 x 900) y `<ruta>-1x1.png` (1200 x 1200). Las tres van en los datos que lee Google; la horizontal es la que se usa al compartir el enlace.
+- **La portada se ve en el artículo.** La capa general la pone al lado del título en pantallas anchas y debajo de la bajada en celular, sin tocar el texto del autor. En la portada de una sección (la tabla para comparar) el celular no la muestra ni la descarga, para que la tabla quede arriba. No pongas la imagen a mano en la página.
+- **El barrido lo vigila.** Si a un artículo le falta una de las tres formas o la portada a la vista, el barrido lo marca como falla.
 - **Fecha de actualización:** es la que el autor escribe en "Actualizado el 23 de diciembre de 2026", en el bloque `.autor`. Al cambiar un dato, cambia esa fecha.
 - **Fecha de publicación:** el primer día que la página estuvo en GitHub, anotada en `general/fechas.json`. Para fijar otra, pon `<meta name="publicado" content="2026-12-28">` en la página.
 - La portada no lleva tasas ni fechas, para que no se quede vieja.
