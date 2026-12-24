@@ -26,6 +26,8 @@ const reglas = [
   [() => true, p => (p.html.match(/<table class="comparar[\s\S]*?<\/table>/g) || []).every(t => (t.match(/<tr[\s\S]*?<\/tr>/g) || []).every(f => !/class="boton/.test(f) || /<a class="nombre" href=/.test(f))), 'tiene una tabla donde el nombre no lleva al análisis'],
   [p => p.articulo, p => imagen(p.html).includes('/portadas/'), 'no tiene portada propia'],
   [p => p.articulo, p => /max-image-preview:large/.test(p.html), 'no le permite a Google mostrar la imagen grande'],
+  [p => p.articulo && autor(p.html), p => { const d = datos(p.html), i = (d && d.image) || []; return ['-1x1.png', '-4x3.png'].every(f => i.some(x => x.endsWith(f) && existsSync(join(pub, x.slice(SITIO.length + 1))))); }, 'le faltan las portadas cuadrada y 4:3 para Google'],
+  [p => p.articulo && autor(p.html), p => /<img class="portada-vista[^"]*" src="\/portadas\/[^"]+\.png" width="1200" height="675"/.test(p.html), 'no muestra la portada en el artículo'],
   [p => p.articulo && autor(p.html), p => /Actualizad[oa] el <time datetime="\d{4}-\d{2}-\d{2}">/.test(autor(p.html)), 'no dice "Actualizado el" con fecha en el bloque del autor'],
   [p => p.articulo && autor(p.html), p => /<\/h1><p class="firma">Por <strong>[^<]+<\/strong>.*?Actualizado el <time datetime="\d{4}-\d{2}-\d{2}">/.test(p.html), 'no muestra el autor y la fecha debajo del título'],
   [p => p.articulo && autor(p.html), p => /Publicad[oa] el <time datetime="\d{4}-\d{2}-\d{2}">/.test(autor(p.html)), 'no dice "Publicado el" con fecha'],

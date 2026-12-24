@@ -27,6 +27,8 @@ function portadaYFechas(html, url) {
   let cabeza = '';
   // la portada de la pagina, si ya se hizo con general/portadas.mjs; si no, queda la imagen general
   const portada = existsSync(join(raiz, 'portadas', url.slice(1) + '.png')) ? `${SITIO}/portadas${url}.png` : '';
+  // las otras dos formas que pide Google para sus resultados: cuadrada y 4:3
+  const formas = portada ? ['-1x1', '-4x3'].filter(f => existsSync(join(raiz, 'portadas', url.slice(1) + f + '.png'))).map(f => `${SITIO}/portadas${url}${f}.png`) : [];
   if (portada) {
     html = html.replace(/<meta property="og:image(:(type|width|height|alt))?"[^>]*>/g, '').replace(/<meta name="twitter:(card|image)"[^>]*>/g, '');
     const titulo = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [0, ''])[1];
@@ -46,10 +48,14 @@ function portadaYFechas(html, url) {
     const nombre = (autor[0].match(/Escrito por ([^<]+)/) || [0, ''])[1].trim();
     // arriba, debajo del titulo: quien lo escribio y cuando se actualizo, en pequeno
     if (nombre && hoy && !/class="firma"/.test(html)) html = html.replace(/<\/h1>/, () => `</h1><p class="firma">Por <strong>${nombre}</strong><span aria-hidden="true"> · </span>Actualizado el ${larga(hoy)}</p>`);
+    // la portada a la vista, al lado del titulo (debajo en celular). Envuelve el titulo, la firma y la bajada sin tocarlos.
+    // en la portada de una seccion (la tabla para comparar) el celular no la muestra ni la descarga: ahi la tabla va primero
+    const comparador = url.split('/').length === 2;
+    if (portada && !/class="portada-vista/.test(html)) html = html.replace(/<h1[^>]*>[\s\S]*?<\/h1>(\s*<p class="(firma|sub)"[^>]*>[\s\S]*?<\/p>)*/, t => `<div class="cab"><div class="cab-texto">${t}</div><img class="portada-vista${comparador ? ' solo-ancha' : ''}" src="/portadas${url}.png" width="1200" height="675" alt="" decoding="async"${comparador ? ' loading="lazy"' : ''}></div>`);
     const h1 = texto((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [0, ''])[1]);
     const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [0, ''])[1];
     const datos = { '@context': 'https://schema.org', '@type': 'Article', headline: h1.slice(0, 110), description: desc.replace(/&amp;/g, '&').replace(/&quot;/g, '"'), inLanguage: 'es-US', mainEntityOfPage: SITIO + url,
-      image: [portada || `${SITIO}/compartir.jpg`],
+      image: [...formas, portada || `${SITIO}/compartir.jpg`],
       ...(nacio && { datePublished: `${nacio}T09:00:00-05:00` }), ...(hoy && { dateModified: `${hoy}T09:00:00-05:00` }),
       ...(nombre && { author: { '@type': 'Person', name: nombre, url: `${SITIO}/nosotros` } }),
       publisher: { '@type': 'Organization', name: 'Invierte y Ahorra', url: SITIO, logo: { '@type': 'ImageObject', url: `${SITIO}/apple-touch-icon.png` } } };
