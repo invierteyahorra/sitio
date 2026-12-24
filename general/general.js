@@ -20,10 +20,11 @@ const paginar = (tabla, barra) => {
     todas.forEach(f => { f.hidden = true; });
     ver.slice(desde, hasta).forEach(f => { f.hidden = false; });
     const flecha = (a, d, n, off) => `<button type="button" data-p="${n}" aria-label="Página ${a}"${off ? ' disabled' : ''}><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></button>`;
+    tabla.classList.toggle('con-pie', navs.length > 0 && total > 1);
     navs.forEach(v => {
       v.hidden = total < 2;
       v.innerHTML = `<span>${desde + 1} a ${Math.min(hasta, ver.length)} de ${ver.length}</span>` + flecha('anterior', 'M12 5l-5 5 5 5', pag - 1, !pag)
-        + Array.from({ length: total }, (_, n) => `<button type="button" data-p="${n}"${n === pag ? ' aria-current="page"' : ''} aria-label="Página ${n + 1}">${n + 1}</button>`).join('') + flecha('siguiente', 'M8 5l5 5-5 5', pag + 1, pag === total - 1);
+        + Array.from({ length: total }, (_, n) => `<button type="button" class="n" data-p="${n}"${n === pag ? ' aria-current="page"' : ''} aria-label="Página ${n + 1}">${n + 1}</button>`).join('') + flecha('siguiente', 'M8 5l5 5-5 5', pag + 1, pag === total - 1);
     });
   };
   if (cuerpo && cuerpo.rows.length > POR) {
