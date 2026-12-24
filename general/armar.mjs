@@ -35,6 +35,47 @@ function plegar(html) {
   return html.slice(0, corte) + medio + html.slice(fin);
 }
 
+// En pantallas anchas el texto lleva al lado una columna fija con las secciones de la pagina ("En esta pagina"), para que no quede
+// medio ancho vacio. Lo ancho (cabecera, puntos clave, indice, tabla para comparar) sigue de lado a lado; de ahi para abajo va el texto
+// con la columna. No cambia nada de lo que escribio el autor: envuelve, y le pone id al titulo de seccion que no lo traiga.
+const CAJAS = /<(\/?)(div|section|figure|details|nav|aside|ul|ol|dl|table|blockquote|form)\b([^>]*)>/g;
+function columna(html) {
+  const a = /<article class="art">\s*<div class="ancho">/.exec(html);
+  if (!a || html.includes('class="con-riel"')) return html;
+  const ini = a.index + a[0].length, resto = html.slice(ini), bloques = [];
+  let hondo = 0, fin = -1, abre = null, t;
+  CAJAS.lastIndex = 0;
+  while ((t = CAJAS.exec(resto))) {
+    if (!t[1]) { if (!hondo) abre = { tag: t[2], clase: (t[3].match(/class="([^"]*)"/) || [0, ''])[1], de: t.index }; hondo++; }
+    else if (!hondo) { fin = t.index; break; }
+    else if (!--hondo) { abre.a = t.index + t[0].length; bloques.push(abre); }
+  }
+  if (fin < 0) return html;
+  const con = c => bloques.find(b => b.clase.split(' ').includes(c));
+  // la tabla para comparar va de lado a lado solo cuando abre la pagina (a lo sumo con su titulo encima); mas abajo va con el texto
+  const suelto = p => !bloques.some(b => p > b.de && p < b.a);
+  const antes = b => [...resto.slice(0, b.de).matchAll(/<h2[\s>]/g)].filter(m => suelto(m.index)).length;
+  const tabla = bloques.find(b => b.tag === 'table' && b.clase.split(' ').includes('comparar') && antes(b) < 2);
+  const ancla = tabla || con('indice') || con('clave') || con('cab');
+  if (!ancla) return html;
+  const usados = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])), enlaces = [];
+  const zona = resto.slice(ancla.a, fin).replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (todo, attrs, dentro, pos) => {
+    const p = ancla.a + pos;
+    if (!suelto(p)) return todo; // un titulo dentro de una caja no es una seccion de la pagina
+    let id = (attrs.match(/\sid="([^"]+)"/) || [])[1];
+    if (!id) {
+      const base = 's-' + (texto(dentro).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'seccion');
+      for (let n = 1; usados.has(id = n > 1 ? `${base}-${n}` : base); n++);
+      usados.add(id);
+      todo = `<h2 id="${id}"${attrs}>${dentro}</h2>`;
+    }
+    enlaces.push(`<a href="#${id}">${texto(dentro).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</a>`);
+    return todo;
+  });
+  if (enlaces.length < 2) return html;
+  return html.slice(0, ini) + resto.slice(0, ancla.a) + `<div class="con-riel"><div class="texto">${zona}</div><nav class="riel" aria-label="Secciones de esta página"><strong>En esta página</strong>${enlaces.join('')}</nav></div>` + resto.slice(fin);
+}
+
 // Portada y fechas, para la gente y para Google. No cambia lo que escribio el autor: marca sus fechas y suma la de publicacion.
 function portadaYFechas(html, url) {
   let cabeza = '';
@@ -107,6 +148,7 @@ function vestir(html, nombre) {
   }
   html = plegar(html);
   html = portadaYFechas(html, '/' + nombre.replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, ''));
+  html = columna(html);
   // en las tablas para comparar, el nombre lleva al mismo analisis que el boton "Ver"
   html = html.replace(/<table class="comparar[^>]*>[\s\S]*?<\/table>/g, t => t.replace(/<tr[^>]*>[\s\S]*?<\/tr>/g, fila => {
     const boton = (fila.match(/<a [^>]*class="boton[^>]*>/) || [''])[0], a = (boton.match(/href="([^"]+)"/) || [0, ''])[1];

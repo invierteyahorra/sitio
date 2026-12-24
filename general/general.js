@@ -7,6 +7,19 @@
   addEventListener('scroll', v, { passive: true });
   v();
 }
+// la columna "En esta pagina" (pantallas anchas) marca la seccion que se esta leyendo
+{
+  const ls = [...document.querySelectorAll('.riel a')], hs = ls.map(l => document.getElementById(l.hash.slice(1)));
+  let pide = 0;
+  const ve = () => {
+    pide = 0;
+    if (!ls[0].offsetParent) return;
+    let m = -1;
+    hs.forEach((h, n) => { if (h && h.getBoundingClientRect().top < 170) m = n; });
+    ls.forEach((l, n) => n === m ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+  };
+  if (ls.length) { addEventListener('scroll', () => { pide = pide || requestAnimationFrame(ve); }, { passive: true }); addEventListener('resize', ve); ve(); }
+}
 // las tablas largas se ven de 10 en 10, con un paginador arriba y abajo (flechas y numeros). Todas las filas siguen en la pagina:
 // solo se esconden. Una fila que el filtro "Mostrar" saca lleva data-fuera.
 const POR = 10;
