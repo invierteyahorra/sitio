@@ -71,7 +71,7 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; background:var(--no
   /* inicio: los tres caminos en una fila y la calculadora a la vista */
   .inicio { padding:26px 0 32px; } .inicio h1 { font-size:clamp(30px,10vw,46px); letter-spacing:-.02em; line-height:1.08; } .inicio .sub { margin:10px 0 18px; font-size:16.5px; line-height:1.5; } .inicio .ancho { gap:14px; }
   .inicio::before { background:radial-gradient(ellipse 110% 42% at 50% 58%,#00658075 0%,#00658048 38%,#00658019 70%,#00658000 100%); }
-  .caminos { grid-template-columns:1.4fr 1fr 1fr; gap:8px; } .camino { justify-content:center; text-align:center; min-height:52px; padding:6px; font-size:0; } .camino svg { display:none; } .camino strong { font-size:clamp(14.5px,4.3vw,18px); line-height:1.15; }
+  .caminos { grid-template-columns:1.25fr .7fr 1.25fr; gap:8px; } .camino { justify-content:center; text-align:center; min-height:52px; padding:6px; font-size:0; } .camino svg { display:none; } .camino strong { font-size:clamp(14.5px,4.3vw,18px); line-height:1.15; }
   .calc { padding:20px 18px; } .calc h2 { font-size:23px; } .campos { gap:12px; margin:14px 0 18px; } .res { padding-top:14px; } .res output { font-size:44px; } .ley { gap:2px 14px; font-size:14.5px; } .oscuro .calc .boton { margin:16px 0 10px; min-height:50px; }
   section.s { padding:44px 0; } .fichas { margin-top:20px; margin-bottom:16px; scroll-padding:0 16px; } .tabla-top { gap:2px 24px; }
   /* tarjeta de comparar: el dato que manda va arriba a la derecha */
