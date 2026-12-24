@@ -24,7 +24,7 @@
 // solo se esconden. Una fila que el filtro "Mostrar" saca lleva data-fuera.
 const POR = 10;
 const paginar = (tabla, barra) => {
-  const cuerpo = tabla.tBodies[0], navs = [];
+  const cuerpo = tabla.tBodies[0], navs = [], n = [...document.querySelectorAll('table.comparar')].indexOf(tabla);
   let pag = 0;
   const pinta = ir => {
     const todas = [...cuerpo.rows], ver = todas.filter(f => !f.dataset.fuera), total = Math.max(1, Math.ceil(ver.length / POR));
@@ -43,7 +43,7 @@ const paginar = (tabla, barra) => {
   if (cuerpo && cuerpo.rows.length > POR) {
     for (const abajo of [false, true]) {
       const v = document.createElement('nav');
-      v.className = 'paginas'; v.setAttribute('aria-label', 'Páginas de la tabla');
+      v.className = 'paginas'; v.setAttribute('aria-label', `Páginas de la tabla ${navs.length ? '(abajo)' : '(arriba)'}${n ? ' ' + (n + 1) : ''}`);
       if (abajo) tabla.after(v); else if (barra) barra.append(v); else tabla.before(v);
       v.addEventListener('click', e => {
         const b = e.target.closest('button[data-p]');

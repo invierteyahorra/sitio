@@ -23,7 +23,7 @@ const limpio = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&n
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const logo = lee('general/arriba.html').match(/<symbol id="a1"[\s\S]*?<\/symbol>/)[0];
 
-const formas = [['', 675], ['-4x3', 900], ['-1x1', 1200]]; // el archivo termina en .png, -4x3.png y -1x1.png
+const formas = [['.png', 675], ['-4x3.png', 900], ['-1x1.png', 1200], ['-vista.webp', 675, .6]]; // la ultima es la que se ve en la pagina: 720 x 405, liviana
 const temas = { 'cuentas-de-ahorro': 'ahorro', 'certificados-de-deposito': 'cd', 'cuentas-de-cheques': 'cheques', guias: 'guias' };
 const paginas = [];
 (function busca(carpeta) {
@@ -54,8 +54,9 @@ for (const archivo of paginas) {
   }
   const huella = createHash('sha1').update([VERSION, seccion, titulo].join('|')).digest('hex').slice(0, 12);
   const png = join(raiz, 'portadas', url.slice(1) + '.png');
-  if (hechas[url] === huella && formas.every(([f]) => existsSync(png.replace(/\.png$/, f + '.png')))) continue;
-  cola.push({ url, huella, png, seccion: seccion === titulo ? '' : seccion, titulo, tipo: temas[url.split('/')[1]], claro: parseInt(createHash('sha1').update(url).digest('hex').slice(0, 4), 16) % 2 === 1 });
+  const faltan = hechas[url] === huella ? formas.filter(([f]) => !existsSync(png.replace(/\.png$/, f))) : formas;
+  if (!faltan.length) continue;
+  cola.push({ url, huella, png, faltan, seccion: seccion === titulo ? '' : seccion, titulo, tipo: temas[url.split('/')[1]], claro: parseInt(createHash('sha1').update(url).digest('hex').slice(0, 4), 16) % 2 === 1 });
 }
 
 // Las ilustraciones: una por seccion, dibujadas con los colores de la marca. Para sumar una, agrega su dibujo
@@ -112,14 +113,14 @@ ${arte[tipo] ? `<svg class="arte" viewBox="0 0 600 600">${claro ? arte[tipo].rep
 <script>const h=document.querySelector('h1');let t=${q ? 72 : 58};document.fonts.ready.then(()=>{while(t>30&&h.offsetHeight>${q ? 170 : 300}){t-=2;h.style.fontSize=t+'px'}});</script>
 </body></html>`; };
 
-const foto = (html, alto, png, n) => new Promise((ok, mal) => {
+const foto = (html, alto, png, n, escala = 1) => new Promise((ok, mal) => {
   const f = join(tmp, n + '.html');
   writeFileSync(f, html);
-  execFile(chrome, [...(process.env.CI ? ['--no-sandbox'] : []), '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', `--window-size=1200,${alto}`, '--virtual-time-budget=6000', `--user-data-dir=${join(tmp, 'c' + n)}`, `--screenshot=${png}`, 'file://' + f], { timeout: 60000 }, e => e && !existsSync(png) ? mal(e) : ok());
+  execFile(chrome, [...(process.env.CI ? ['--no-sandbox'] : []), '--headless=new', '--disable-gpu', '--hide-scrollbars', `--force-device-scale-factor=${escala}`, `--window-size=1200,${alto}`, '--virtual-time-budget=6000', `--user-data-dir=${join(tmp, 'c' + n)}`, `--screenshot=${png}`, 'file://' + f], { timeout: 60000 }, e => e && !existsSync(png) ? mal(e) : ok());
 });
 const una = async (p, i) => {
   mkdirSync(dirname(p.png), { recursive: true });
-  for (const [f, alto] of formas) await foto(pagina(p, alto), alto, p.png.replace(/\.png$/, f + '.png'), i + f);
+  for (const [f, alto, escala] of p.faltan) await foto(pagina(p, alto), alto, p.png.replace(/\.png$/, f), i + f.replace(/\W/g, ''), escala);
   hechas[p.url] = p.huella;
 };
 let i = 0;
