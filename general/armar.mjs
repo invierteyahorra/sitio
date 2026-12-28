@@ -222,6 +222,24 @@ function alDia(html) {
   return html;
 }
 
+// Las cuentas del inicio salen ya hechas en la pagina, con los mismos numeros que pone el script al cargar.
+// Asi el resultado no aparece despues y no empuja lo que hay alrededor (el salto que Google mide como CLS).
+function lleno(html) {
+  const num = s => +String(s).replace(/[^0-9.]/g, '') || 0, plata = x => '$' + Math.round(x).toLocaleString('en-US');
+  const campo = id => (html.match(new RegExp(`<input id="${id}"[^>]*value="([^"]*)"`)) || [])[1];
+  const opcion = id => { const s = (html.match(new RegExp(`<select id="${id}"[\\s\\S]*?</select>`)) || [''])[0]; return (s.match(/<option[^>]*selected[^>]*>/) || s.match(/<option[^>]*>/) || [''])[0]; };
+  const valor = o => num((o.match(/value="([^"]*)"/) || [])[1]), dato = (o, k) => (o.match(new RegExp(`data-${k}="([^"]*)"`)) || [])[1];
+  const pon = (k, r, a, b) => {
+    html = html.replace(`<output id="r-${k}"></output>`, `<output id="r-${k}">${plata(r)}</output>`).replace(`<b id="x-${k}"></b>`, `<b id="x-${k}">${plata(a)}</b>`)
+      .replace(`<b id="y-${k}"></b>`, `<b id="y-${k}">${plata(b)}</b>`).replace(`<i id="b-${k}"></i>`, `<i id="b-${k}" style="width:${a + b > 0 ? 100 * a / (a + b) : 50}%"></i>`);
+  };
+  const m = num(campo('mon')), g = m * ((1 + valor(opcion('apy')) / 100) ** (valor(opcion('pl')) / 12) - 1); pon('ahorrar', g, m, g);
+  const o = opcion('cdp'), c = num(campo('cdm')), e = c * ((1 + num(dato(o, 'apy')) / 100) ** (valor(o) / 12) - 1); pon('cd', e, c, e);
+  html = html.replace('<span id="n-cd"></span>', `<span id="n-cd">${dato(o, 'apy')}% APY (${dato(o, 'b')})</span>`);
+  const y = num(campo('chm')) * 12; pon('cheques', y * valor(opcion('cht')), y, 0);
+  return html;
+}
+
 // El inicio dice cuantas cuentas hay en cada tabla ("Compara 30 cuentas de ahorro...", "Ver los 21 CDs"): el numero sale de la tabla misma.
 const filasDe = carpeta => { const t = (lee(`${carpeta}/index.html`).match(/<table class="comparar[\s\S]*?<\/table>/) || [''])[0]; return (t.split('</thead>').pop().match(/<tr[\s>]/g) || []).length; };
 function cuentas(html) {
@@ -260,7 +278,7 @@ function vestir(html, nombre) {
   html = plegar(html);
   html = portadaYFechas(html, dir(nombre));
   html = columna(html);
-  if (dir(nombre) === '/') html = cuentas(alDia(html));
+  if (dir(nombre) === '/') html = lleno(cuentas(alDia(html)));
   html = datosDelSitio(html, dir(nombre));
   html = datosALaVista(html, dir(nombre));
   // en las tablas para comparar, el nombre lleva al mismo analisis que el boton "Ver"
