@@ -190,6 +190,11 @@ function acelerar(html) {
     .replace('</body>', () => '<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script></body>');
 }
 
+// Google Tag Manager: el contenedor de Leo, en todas las paginas. Es el codigo oficial de Google, sin cambios.
+const GTM = 'GTM-5J33Z3HB';
+const GTM_CABEZA = `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');</script>`;
+const GTM_CUERPO = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
+
 // El inicio se pone al dia solo con las tablas del autor: las cinco primeras filas de cada una y el APY mas alto de cada plazo.
 const tablaDe = carpeta => (lee(`${carpeta}/index.html`).match(/<table class="comparar[\s\S]*?<\/table>/) || [''])[0];
 const filasTabla = t => t.split('</thead>').pop().match(/<tr[\s>][\s\S]*?<\/tr>/g) || [];
@@ -289,9 +294,9 @@ function vestir(html, nombre) {
   // pone la capa general
   const pie = /<footer[\s\S]*?<\/footer>(?![\s\S]*<\/footer>)/;
   html = pie.test(html) ? html.replace(pie, () => abajo) : html.replace('</body>', () => abajo + '\n</body>');
-  html = html.replace(/<body[^>]*>/, b => b + arriba);
+  html = html.replace(/<body[^>]*>/, b => b + GTM_CUERPO + arriba);
   const piezas = html.includes('/estilos/piezas.css') ? '' : '<link rel="stylesheet" href="/estilos/piezas.css">';
-  return acelerar(html.replace('</head>', () => piezas + '<link rel="stylesheet" href="/general/general.css"><script src="/general/general.js" defer></script></head>'));
+  return acelerar(html.replace('</head>', () => piezas + '<link rel="stylesheet" href="/general/general.css"><script src="/general/general.js" defer></script>' + GTM_CABEZA + '</head>'));
 }
 
 rmSync(salida, { recursive: true, force: true });
