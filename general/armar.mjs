@@ -17,6 +17,12 @@ const arriba = lee('general/arriba.html').trim();
 const abajo = lee('general/abajo.html').trim();
 const SITIO = 'https://www.invierteyahorra.com';
 const fechas = existsSync(join(raiz, 'general/fechas.json')) ? JSON.parse(lee('general/fechas.json')) : {};
+// Quien escribe: general/autores.json dice la pagina de cada autor, su cargo y sus perfiles publicos.
+// De ahi salen el enlace de la firma, los datos de autor que lee Google y la pagina de perfil. La foto sale sola cuando el archivo existe.
+const autores = existsSync(join(raiz, 'general/autores.json')) ? JSON.parse(lee('general/autores.json')) : {};
+const fotoDe = a => a && a.foto && existsSync(join(raiz, a.foto.slice(1))) ? a.foto : '';
+const ORG = `${SITIO}/#organizacion`;
+const persona = (nombre, a) => ({ '@type': 'Person', '@id': `${SITIO}${a.url}#persona`, name: nombre, url: SITIO + a.url, ...(a.cargo && { jobTitle: a.cargo }), ...(a.sameAs?.length && { sameAs: a.sameAs }) });
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const FECHA = new RegExp(`(\\d{1,2}) de (${MESES.join('|')}) de (\\d{4})`);
 const iso = m => `${m[3]}-${String(MESES.indexOf(m[2]) + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
@@ -133,18 +139,24 @@ function portadaYFechas(html, url) {
     if (nacio && cambio && !/Publicad[oa] el/.test(autor[0])) html = html.replace(autor[0], autor[0].replace(cambio[0], `Publicado el ${larga(nacio)}. ${cambio[0]}`));
     const nombre = (autor[0].match(/Escrito por ([^<]+)/) || [0, ''])[1].trim();
     // arriba, debajo del titulo: quien lo escribio y cuando se actualizo, en pequeno
-    if (nombre && hoy && !/class="firma"/.test(html)) html = html.replace(/<\/h1>/, () => `</h1><p class="firma">Por <strong>${nombre}</strong><span aria-hidden="true"> · </span>Actualizado el ${larga(hoy)}</p>`);
+    const quien = autores[nombre];
+    if (nombre && hoy && !/class="firma"/.test(html)) html = html.replace(/<\/h1>/, () => `</h1><p class="firma">Por <strong>${quien ? `<a href="${quien.url}">${nombre}</a>` : nombre}</strong><span aria-hidden="true"> · </span>Actualizado el ${larga(hoy)}</p>`);
     // la portada a la vista, al lado del titulo (debajo en celular). Envuelve el titulo, la firma y la bajada sin tocarlos.
     // en la portada de una seccion (la tabla para comparar) el celular no la muestra ni la descarga: ahi la tabla va primero
     const comparador = url.split('/').length === 2;
     if (portada && !/class="portada-vista/.test(html)) html = html.replace(/<h1[^>]*>[\s\S]*?<\/h1>(\s*<p class="(firma|sub)"[^>]*>[\s\S]*?<\/p>)*/, t => `<div class="cab"><div class="cab-texto">${t}</div><img class="portada-vista${comparador ? ' solo-ancha' : ''}" src="/portadas${url}${existsSync(join(raiz, 'portadas', url.slice(1) + '-vista.webp')) ? '-vista.webp' : '.png'}" width="1200" height="675" alt="" decoding="async"${comparador ? ' loading="lazy"' : ' fetchpriority="high"'}></div>`);
+    // el nombre de la caja del autor lleva a su pagina, y su foto reemplaza las iniciales cuando existe
+    if (quien) {
+      html = html.replace(/(<div class="autor">[\s\S]*?<strong>Escrito por )([^<]+)(<\/strong>)/, (_, a, n, c) => `${a}<a href="${quien.url}">${n.trim()}</a>${c}`);
+      if (fotoDe(quien)) html = html.replace(/(<div class="autor">)<span class="foto[^"]*"[^>]*>[^<]*<\/span>/, (_, a) => `${a}<img class="foto" src="${fotoDe(quien)}" width="136" height="136" alt="Foto de ${nombre}" loading="lazy" decoding="async">`);
+    }
     const h1 = texto((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [0, ''])[1]);
     const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [0, ''])[1];
     const datos = { '@context': 'https://schema.org', '@type': 'Article', headline: h1.slice(0, 110), description: desc.replace(/&amp;/g, '&').replace(/&quot;/g, '"'), inLanguage: 'es-US', mainEntityOfPage: SITIO + url,
       image: [...formas, portada || `${SITIO}/compartir.jpg`],
       ...(nacio && { datePublished: `${nacio}T09:00:00-05:00` }), ...(hoy && { dateModified: `${hoy}T09:00:00-05:00` }),
-      ...(nombre && { author: { '@type': 'Person', name: nombre, url: `${SITIO}/nosotros` } }),
-      publisher: { '@type': 'Organization', name: 'Invierte y Ahorra', url: SITIO, logo: { '@type': 'ImageObject', url: `${SITIO}/apple-touch-icon.png` } } };
+      ...(nombre && { author: quien ? persona(nombre, quien) : { '@type': 'Person', name: nombre, url: `${SITIO}/nosotros` } }),
+      publisher: { '@type': 'Organization', '@id': ORG, name: 'Invierte y Ahorra', url: SITIO, logo: { '@type': 'ImageObject', url: `${SITIO}/apple-touch-icon.png` } } };
     if (nacio) cabeza += `<meta property="article:published_time" content="${nacio}T09:00:00-05:00">`;
     if (hoy) { cabeza += `<meta property="article:modified_time" content="${hoy}T09:00:00-05:00">`; cambiadas[url] = hoy; }
     cabeza += `<script type="application/ld+json">${JSON.stringify(datos).replace(/</g, '\\u003c')}</script>`;
@@ -162,6 +174,12 @@ function datosDelSitio(html, url) {
   if (url === '/') return html.replace('</head>', () => enDatos({ '@graph': [
     { '@type': 'WebSite', '@id': `${SITIO}/#sitio`, name: 'Invierte y Ahorra', alternateName: 'invierteyahorra.com', url: `${SITIO}/`, inLanguage: 'es-US', publisher: { '@id': `${SITIO}/#organizacion` } },
     { '@type': 'Organization', '@id': `${SITIO}/#organizacion`, name: 'Invierte y Ahorra', url: `${SITIO}/`, logo: `${SITIO}/apple-touch-icon.png`, email: 'info@invierteyahorra.com', description: 'Sitio en español para comparar cuentas de ahorro, CDs y cuentas de cheques en Estados Unidos.' }] }) + '</head>');
+  // la pagina de un autor es una pagina de perfil: quien es, su cargo, sus perfiles publicos y para quien escribe
+  const [nombre, a] = Object.entries(autores).find(([, x]) => x.url === url) || [];
+  if (a) { const dia = (html.match(/Actualizad[oa] el <time datetime="(\d{4}-\d{2}-\d{2})">/) || [])[1];
+    html = html.replace('</head>', () => enDatos({ '@type': 'ProfilePage', '@id': `${SITIO}${url}`, url: SITIO + url, inLanguage: 'es-US', ...(dia && { dateModified: `${dia}T09:00:00-05:00` }),
+      mainEntity: { ...persona(nombre, a), ...(a.descripcion && { description: a.descripcion }), ...(fotoDe(a) && { image: SITIO + fotoDe(a) }), worksFor: { '@type': 'Organization', '@id': ORG, name: 'Invierte y Ahorra', url: `${SITIO}/` } } }) + '</head>'); }
+  if (url === '/nosotros') html = html.replace('</head>', () => enDatos({ '@type': 'AboutPage', url: SITIO + url, name: 'Quiénes somos', inLanguage: 'es-US', mainEntity: { '@type': 'Organization', '@id': ORG, name: 'Invierte y Ahorra', url: `${SITIO}/` } }) + '</head>');
   const miga = (html.match(/<p class="miga">([\s\S]*?)<\/p>/) || [])[1];
   if (!miga) return html;
   const pasos = miga.split('·').map(x => ({ name: texto(x), a: (x.match(/href="(\/[^"]*)"/) || [])[1] })).filter(x => x.name);
@@ -255,6 +273,33 @@ function cuentas(html) {
   return html;
 }
 
+// La pagina de cada autor lista sola todo lo que ha escrito, por seccion, y muestra su foto cuando el archivo existe.
+const SECCIONES = [['cuentas-de-ahorro', 'Cuentas de ahorro'], ['certificados-de-deposito', 'Certificados de depósito (CDs)'], ['cuentas-de-cheques', 'Cuentas de cheques'], ['guias', 'Guías']];
+let losEscritos;
+const escritos = () => losEscritos ??= SECCIONES.flatMap(([c]) => readdirSync(join(raiz, c)).filter(f => f.endsWith('.html')).map(f => { const h = lee(`${c}/${f}`);
+  return { c, url: dir(`${c}/${f}`), titulo: texto((h.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [0, ''])[1]), autor: ((h.match(/<div class="autor">[\s\S]*?Escrito por ([^<]+)/) || [0, ''])[1]).trim(),
+    dia: (h.match(new RegExp('Actualizad[oa] el ' + FECHA.source)) || []), fuera: /<meta name="robots" content="noindex">/.test(h) }; })).filter(x => x.autor && !x.fuera);
+const flechaLado = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
+function paginaDeAutor(html, url) {
+  const [nombre, a] = Object.entries(autores).find(([, x]) => x.url === url) || [];
+  if (!a) return html;
+  const suyos = escritos().filter(x => x.autor === nombre), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const lista = SECCIONES.map(([c, rotulo]) => { const l = suyos.filter(x => x.c === c).sort((x, y) => (x.url.split('/').length - y.url.split('/').length) || x.titulo.localeCompare(y.titulo, 'es'));
+    return l.length ? `<h2 id="en-${c}">${rotulo}: ${l.length} ${l.length === 1 ? 'artículo' : 'artículos'}</h2><div class="filas">${l.map(x => `<a href="${x.url}">${esc(x.titulo)}${flechaLado}</a>`).join('')}</div>` : ''; }).join('');
+  const foto = fotoDe(a) ? `<img class="foto-autor" src="${fotoDe(a)}" width="320" height="320" alt="Foto de ${nombre}">` : `<span class="foto-autor ini" aria-hidden="true">${a.iniciales || ''}</span>`;
+  return html.replace('<!--foto-->', foto).replace('<!--cuantos-->', String(suyos.length)).replace('<!--articulos-->', lista);
+}
+
+// Un enlace a quien nos paga lleva rel="sponsored", como pide Google. Se pone solo: en la fila de una tabla que lleve la etiqueta
+// "Nos paga" (class="paga"), y en el boton de salida de una pagina cuya cabecera la lleve.
+const pagado = a => /^<a [^>]*href="https?:/.test(a) ? (/\srel="/.test(a) ? a.replace(/\srel="([^"]*)"/, (t, r) => /\bsponsored\b/.test(r) ? t : ` rel="${r} sponsored"`) : a.replace(/^<a /, '<a rel="sponsored noopener" ')) : a;
+function pagados(html) {
+  if (!html.includes('class="paga')) return html;
+  html = html.replace(/<tr[^>]*>[\s\S]*?<\/tr>/g, f => f.includes('class="paga') ? f.replace(/<a [^>]*>/g, pagado) : f);
+  const cab = (html.match(/<div class="cab">[\s\S]*?<\/h1>|<h1[^>]*>[\s\S]*?<\/h1>(\s*<p[^>]*>[\s\S]*?<\/p>){0,2}/) || [''])[0];
+  return cab.includes('class="paga') ? html.replace(/<div class="bts">[\s\S]*?<\/div>/g, b => b.replace(/<a [^>]*>/g, pagado)) : html;
+}
+
 function vestir(html, nombre) {
   if (!/<body[^>]*>/.test(html) || !html.includes('</head>') || !html.includes('</body>')) throw new Error(`${nombre}: le falta <body>, </head> o </body>`);
   // quita lo que traiga la pagina
@@ -280,8 +325,14 @@ function vestir(html, nombre) {
       });
     for (const hoja of ['articulo', 'home', 'piezas']) if (!html.includes(`/estilos/${hoja}.css`)) html = html.replace(/<head[^>]*>/, h => `${h}<link rel="stylesheet" href="/estilos/${hoja}.css">`);
   }
+  html = paginaDeAutor(html, dir(nombre));
   html = plegar(html);
   html = portadaYFechas(html, dir(nombre));
+  // una pagina que no es articulo pero dice cuando se actualizo (privacidad, la de un autor) tambien lleva su fecha al mapa del sitio
+  if (!cambiadas[dir(nombre)]) { const m = html.match(/Actualizad[oa] el <time datetime="(\d{4}-\d{2}-\d{2})">/); if (m) cambiadas[dir(nombre)] = m[1]; }
+  html = pagados(html);
+  // el icono para Google: ademas del .ico, uno en PNG de 96 x 96 (Google recomienda mas de 48)
+  if (existsSync(join(raiz, 'favicon-96.png')) && !html.includes('/favicon-96.png')) html = html.replace(/(<link rel="icon" href="\/favicon\.ico[^>]*>)/, '$1<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=3">');
   html = columna(html);
   if (dir(nombre) === '/') html = lleno(cuentas(alDia(html)));
   html = datosDelSitio(html, dir(nombre));
@@ -318,5 +369,12 @@ function copiar(carpeta) {
   }
 }
 copiar('');
+// Las paginas que se arman con lo de otras llevan la fecha de la mas reciente de ellas: el inicio (sus tablas salen de las tres comparativas),
+// la portada de guias y la pagina de cada autor (su lista de articulos).
+const reciente = urls => urls.map(u => cambiadas[u]).filter(Boolean).sort().pop();
+const pon = (u, d) => { if (d && enGoogle.includes(u) && (!cambiadas[u] || d > cambiadas[u])) cambiadas[u] = d; };
+pon('/', reciente(['/cuentas-de-ahorro', '/certificados-de-deposito', '/cuentas-de-cheques']));
+pon('/guias', reciente(enGoogle.filter(u => u.startsWith('/guias/'))));
+for (const [n, a] of Object.entries(autores)) pon(a.url, reciente(escritos().filter(x => x.autor === n).map(x => x.url)));
 writeFileSync(join(salida, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + enGoogle.sort().map(u => `<url><loc>${SITIO}${u}</loc>${cambiadas[u] ? `<lastmod>${cambiadas[u]}</lastmod>` : ''}</url>\n`).join('') + '</urlset>\n');
 console.log(`Listo: ${paginas} paginas con la capa general, ${enGoogle.length} en sitemap.xml`);

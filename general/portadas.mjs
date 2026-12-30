@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const VERSION = 5; // sube este numero si cambia el diseno: se rehacen todas
-const fuera = new Set(['general', 'marca', 'publico', 'portadas', 'node_modules']);
+const fuera = new Set(['general', 'marca', 'publico', 'portadas', 'node_modules', 'autores']); // las paginas de autor usan la imagen general
 const chrome = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(p => p && existsSync(p));
 if (!chrome) throw new Error('No encuentro Google Chrome. Pasa la ruta en CHROME=');
 

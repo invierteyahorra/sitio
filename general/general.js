@@ -133,3 +133,21 @@ document.querySelectorAll('table.comparar:not(.datos)').forEach((tabla, k) => {
 // los avisos de un dato (zona, fecha, "No lo dice") se cierran al tocar afuera o con Escape
 document.addEventListener('click', e => document.querySelectorAll('details.dato[open]').forEach(d => d.contains(e.target) || (d.open = false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.dato[open]').forEach(d => { d.open = false; }); });
+// medicion: le avisa a Google Tag Manager cuando alguien sale a la pagina de un banco por el boton, usa una calculadora
+// u ordena o filtra una tabla. No manda nada que la persona escriba: solo que lo hizo, en que pagina y con que banco.
+{
+  const dl = window.dataLayer = window.dataLayer || [], seccion = location.pathname.split('/')[1] || 'inicio', hechas = new Set();
+  const una = (clave, dato) => { if (!hechas.has(clave)) { hechas.add(clave); dl.push(dato); } };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.boton[href^="http"]');
+    if (!a || a.host === location.host) return;
+    dl.push({ event: 'ir_al_banco', banco: a.textContent.trim().replace(/^Ir a la página de /, '').slice(0, 60), banco_dominio: a.hostname.replace(/^www\./, ''), seccion, pagado: /\bsponsored\b/.test(a.rel) ? 'si' : 'no' });
+  });
+  const usa = e => {
+    const c = e.target.closest('.calc'), t = e.target.closest('.orden-tabla');
+    if (c) { const n = (c.querySelector('h2,h3')?.textContent || 'calculadora').trim().slice(0, 60); una('c' + n, { event: 'usa_calculadora', calculadora: n, seccion }); }
+    else if (t && e.type === 'change') una(e.target.id, { event: 'usa_tabla', accion: e.target.id.startsWith('ot-') ? 'ordenar' : 'filtrar', seccion });
+  };
+  document.addEventListener('input', usa);
+  document.addEventListener('change', usa);
+}
