@@ -367,6 +367,230 @@
   "palabras": "Wells Fargo Clear Access",
   "dibujo": "cheques-cheque"
  },
+ "/curso-de-inversion": {
+  "palabras": "Curso de ahorro e inversión",
+  "dibujo": "guia-libro"
+ },
+ "/curso-de-inversion/bond-funds-de-corto-plazo": {
+  "palabras": "Bond funds de corto plazo",
+  "dibujo": "cd-plazo-corto"
+ },
+ "/curso-de-inversion/bonos": {
+  "palabras": "Bonos",
+  "dibujo": "cd-certificado"
+ },
+ "/curso-de-inversion/bonos-a-largo-plazo": {
+  "palabras": "Bonos a 20 y 30 años",
+  "dibujo": "cd-plazo-largo"
+ },
+ "/curso-de-inversion/como-se-calculan-los-intereses": {
+  "palabras": "Cómo se calculan los intereses",
+  "dibujo": "guia-calculadora"
+ },
+ "/curso-de-inversion/cuando-sube-o-baja-la-fed": {
+  "palabras": "La Fed y las tasas",
+  "dibujo": "ahorro-alto-rendimiento"
+ },
+ "/curso-de-inversion/curva-de-rendimientos": {
+  "palabras": "La curva de rendimientos",
+  "dibujo": "guia-escalera"
+ },
+ "/curso-de-inversion/fdic-ncua-sipc": {
+  "palabras": "FDIC, NCUA y SIPC",
+  "dibujo": "guia-seguro"
+ },
+ "/curso-de-inversion/inflacion": {
+  "palabras": "La inflación",
+  "dibujo": "guia-billetes"
+ },
+ "/curso-de-inversion/instrumentos-de-inversion": {
+  "palabras": "Instrumentos de inversión",
+  "dibujo": "inversiones-torta"
+ },
+ "/curso-de-inversion/interes-compuesto": {
+  "palabras": "El interés compuesto",
+  "dibujo": "guia-interes-compuesto"
+ },
+ "/curso-de-inversion/money-market-funds": {
+  "palabras": "Money market funds",
+  "dibujo": "ahorro-monedas"
+ },
+ "/curso-de-inversion/por-que-invertir": {
+  "palabras": "¿Por qué invertir?",
+  "dibujo": "inversiones-planta"
+ },
+ "/curso-de-inversion/que-mirar-antes-de-comprar-un-bono": {
+  "palabras": "Antes de comprar un bono",
+  "dibujo": "guia-comparar"
+ },
+ "/curso-de-inversion/taxes-de-los-intereses": {
+  "palabras": "Taxes de los intereses",
+  "dibujo": "guia-taxes"
+ },
+ "/curso-de-inversion/tips-e-i-bonds": {
+  "palabras": "TIPS e I bonds",
+  "dibujo": "cd-candado"
+ },
+ "/curso-de-inversion/treasury-bills": {
+  "palabras": "Treasury bills",
+  "dibujo": "cd-calendario"
+ },
+ "/curso-de-inversion/401k": {
+  "palabras": "El 401(k)",
+  "dibujo": "cd-caja-fuerte"
+ },
+ "/curso-de-inversion/acciones": {
+  "palabras": "Acciones",
+  "dibujo": "inversiones-planta"
+ },
+ "/curso-de-inversion/acciones-individuales-en-tu-cartera": {
+  "palabras": "Acciones individuales",
+  "dibujo": "inversiones-planta"
+ },
+ "/curso-de-inversion/cartera-de-berkshire-y-el-13f": {
+  "palabras": "Berkshire y el Form 13F",
+  "dibujo": "guia-comparar"
+ },
+ "/curso-de-inversion/cartera-de-index-funds": {
+  "palabras": "Cartera de index funds",
+  "dibujo": "inversiones-torta"
+ },
+ "/curso-de-inversion/como-invertir-en-oro": {
+  "palabras": "Cómo invertir en oro",
+  "dibujo": "guia-billetes"
+ },
+ "/curso-de-inversion/como-leer-la-ficha-de-un-fondo": {
+  "palabras": "Cómo leer la ficha de un fondo",
+  "dibujo": "guia-comparar"
+ },
+ "/curso-de-inversion/computacion-cuantica": {
+  "palabras": "Computación cuántica",
+  "dibujo": "guia-libro"
+ },
+ "/curso-de-inversion/computacion-en-la-nube": {
+  "palabras": "Computación en la nube",
+  "dibujo": "guia-libro"
+ },
+ "/curso-de-inversion/consumo-basico": {
+  "palabras": "Consumo básico",
+  "dibujo": "ahorro-frasco"
+ },
+ "/curso-de-inversion/consumo-discrecional": {
+  "palabras": "Consumo discrecional",
+  "dibujo": "cheques-tarjeta"
+ },
+ "/curso-de-inversion/cuentas-de-retiro": {
+  "palabras": "Cuentas de retiro",
+  "dibujo": "ahorro-monedas"
+ },
+ "/curso-de-inversion/fondos-esg": {
+  "palabras": "Fondos ESG",
+  "dibujo": "inversiones-planta"
+ },
+ "/curso-de-inversion/gestion-activa-o-pasiva": {
+  "palabras": "Gestión activa o pasiva",
+  "dibujo": "guia-balanza"
+ },
+ "/curso-de-inversion/hsa-y-529": {
+  "palabras": "HSA y plan 529",
+  "dibujo": "ahorro-libreta"
+ },
+ "/curso-de-inversion/invertir-de-golpe-o-poco-a-poco": {
+  "palabras": "¿De golpe o poco a poco?",
+  "dibujo": "guia-escalera"
+ },
+ "/curso-de-inversion/invertir-fuera-de-estados-unidos": {
+  "palabras": "Invertir fuera de Estados Unidos",
+  "dibujo": "inversiones-torta"
+ },
+ "/curso-de-inversion/ira-y-roth-ira": {
+  "palabras": "IRA y Roth IRA",
+  "dibujo": "cd-plazo-largo"
+ },
+ "/curso-de-inversion/mutual-fund-o-etf": {
+  "palabras": "Mutual fund o ETF",
+  "dibujo": "guia-balanza"
+ },
+ "/curso-de-inversion/oro": {
+  "palabras": "El oro como inversión",
+  "dibujo": "ahorro-cofre"
+ },
+ "/curso-de-inversion/pe-price-to-earnings": {
+  "palabras": "El P/E",
+  "dibujo": "guia-calculadora"
+ },
+ "/curso-de-inversion/que-es-la-beta": {
+  "palabras": "Qué es la beta",
+  "dibujo": "ahorro-alto-rendimiento"
+ },
+ "/curso-de-inversion/reits-y-sector-inmobiliario": {
+  "palabras": "REITs y sector inmobiliario",
+  "dibujo": "mortgages-casa"
+ },
+ "/curso-de-inversion/resultados-de-las-empresas": {
+  "palabras": "Resultados de las empresas",
+  "dibujo": "guia-taxes"
+ },
+ "/curso-de-inversion/retiro-si-trabajas-por-tu-cuenta": {
+  "palabras": "Retiro si trabajas por tu cuenta",
+  "dibujo": "ahorro-alcancia"
+ },
+ "/curso-de-inversion/ropa-y-moda": {
+  "palabras": "Ropa y moda",
+  "dibujo": "cheques-billetera"
+ },
+ "/curso-de-inversion/sacar-el-dinero-del-retiro": {
+  "palabras": "Sacar el dinero del retiro",
+  "dibujo": "cheques-cajero"
+ },
+ "/curso-de-inversion/sector-automotriz": {
+  "palabras": "El sector automotriz",
+  "dibujo": "mortgages-llave"
+ },
+ "/curso-de-inversion/sector-defensa": {
+  "palabras": "El sector de defensa",
+  "dibujo": "guia-seguro"
+ },
+ "/curso-de-inversion/sector-financiero": {
+  "palabras": "El sector financiero",
+  "dibujo": "cheques-cheque"
+ },
+ "/curso-de-inversion/sector-salud": {
+  "palabras": "El sector de salud",
+  "dibujo": "guia-libro"
+ },
+ "/curso-de-inversion/sector-tecnologia": {
+  "palabras": "El sector de tecnología",
+  "dibujo": "cheques-celular"
+ },
+ "/curso-de-inversion/sectores-de-la-bolsa": {
+  "palabras": "Los 11 sectores de la bolsa",
+  "dibujo": "inversiones-torta"
+ },
+ "/curso-de-inversion/semiconductores": {
+  "palabras": "Semiconductores",
+  "dibujo": "guia-libro"
+ },
+ "/curso-de-inversion/small-caps": {
+  "palabras": "Small caps",
+  "dibujo": "guia-interes-compuesto"
+ },
+ "/curso-de-inversion/sp-500-y-los-indices": {
+  "palabras": "El S&P 500 y los índices",
+  "dibujo": "guia-escalera"
+ },
+ "/curso-de-inversion/taxes-de-las-inversiones": {
+  "palabras": "Taxes de las inversiones",
+  "dibujo": "guia-taxes"
+ },
+ "/curso-de-inversion/value-y-growth": {
+  "palabras": "Value y growth",
+  "dibujo": "guia-balanza"
+ },
+ "/curso-de-inversion/vehiculos-autonomos": {
+  "palabras": "Vehículos autónomos",
+  "dibujo": "mortgages-llave"
+ },
  "/guias": {
   "palabras": "Guías",
   "dibujo": "guia-libro"
