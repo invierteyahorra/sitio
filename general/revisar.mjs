@@ -3,6 +3,7 @@
 // Para sumar una regla nueva, agrega una linea en "reglas". Si algo falla, termina con error y lista que pagina y que regla.
 // "consejos" es lo mismo, pero no detiene nada: son mejoras para quien escribe. Para verlos todos: node general/revisar.mjs --consejos
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -54,8 +55,6 @@ const reglas = [
   [p => p.url === '/', p => /"@type":"WebSite"/.test(p.html) && /"@type":"Organization"/.test(p.html), 'el inicio no dice el nombre del sitio ni quién es'],
   [p => p.articulo, p => todosLosDatos(p.html).some(d => d['@type'] === 'BreadcrumbList' && d.itemListElement.length > 1), 'no lleva la ruta de navegación (miga) para Google'],
   [() => true, p => { const n = [...p.html.slice(p.html.search(/<main/), p.html.lastIndexOf('</main>')).matchAll(/<h([1-6])[\s>]/g)].map(m => +m[1]); return n.every((x, i) => !i || x - n[i - 1] < 2); }, 'se salta un nivel de título (por ejemplo, de h2 a h4)'],
-  [() => true, p => !/<img(?![^>]*\balt=)[^>]*>/.test(p.html), 'tiene una imagen sin texto alternativo (alt)'],
-  [() => true, p => !/<img(?![^>]*\bwidth=)[^>]*>/.test(p.html), 'tiene una imagen sin medidas: la página salta al cargar'],
   [() => true, p => { const i = [...p.html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]); return new Set(i).size === i.length; }, 'tiene un id repetido'],
   [() => true, p => p.html.length < 400000, 'pesa demasiado (más de 400 KB de texto y código)'],
   [() => true, p => /<link rel="stylesheet" href="\/general\/estilos-[0-9a-f]{10}\.css">/.test(p.html), 'no usa la hoja de estilos única, la que hace rápido el sitio'],
@@ -119,6 +118,10 @@ for (const p of todas) {
   else if (d && !linea.includes(`<lastmod>${d.dateModified.slice(0, 10)}</lastmod>`)) fallas.push({ url: p.url, dice: 'su fecha en sitemap.xml no es la del artículo' });
 }
 
+// las imagenes: cada una con su texto alternativo, sus medidas y su descripcion al compartir. Lo revisa general/imagenes.mjs,
+// que dice que pagina, que imagen y como arreglarla. La guia para escribir un alt esta en CLAUDE.md, "Imágenes y texto alternativo".
+for (const f of JSON.parse(execFileSync(process.execPath, [join(raiz, 'general/imagenes.mjs'), '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 }))) if (f.url.startsWith('(') || todas.some(p => p.url === f.url)) fallas.push(f);
+
 // la misma cuenta en dos tablas debe decir lo mismo: si cambia una tasa, cambia en todas (tambien en el inicio)
 const dicho = new Map();
 for (const p of todas) for (const [t] of p.html.matchAll(/<table class="comparar[\s\S]*?<\/table>/g)) {
@@ -138,13 +141,13 @@ for (const p of todas) for (const [t] of p.html.matchAll(/<table class="comparar
 for (const [k, v] of dicho) if (v.size > 1) { const [va, col] = k.split('|'); fallas.push({ url: va, dice: `"${col}" no dice lo mismo en todas las tablas: ${[...v].map(([x, en]) => `${x} en ${en.slice(0, 3).join(', ')}${en.length > 3 ? ` y ${en.length - 3} más` : ''}`).join('; ')}` }); }
 
 const lista = l => l.map(x => `${x.url}: ${x.dice}`).join('\n');
-console.log(`Barrido: ${todas.length} páginas, ${reglas.length + 3} reglas, ${fallas.length} fallas, ${avisos.length} consejos.`);
+console.log(`Barrido: ${todas.length} páginas, ${reglas.length + 4} reglas, ${fallas.length} fallas, ${avisos.length} consejos.`);
 if (fallas.length) console.log('\nFALLAS (hay que arreglarlas):\n' + lista(fallas));
 if (avisos.length && process.argv.includes('--consejos')) console.log('\nCONSEJOS (no detienen nada):\n' + lista(avisos));
 
 // En GitHub: el resumen de la corrida y, en un pull request, el comentario con lo que toca a las paginas que cambiaron.
 const tabla = l => l.map(x => `- \`${x.url}\`: ${x.dice}`).join('\n');
-if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Barrido\n${todas.length} páginas, ${reglas.length + 3} reglas.\n\n### Fallas: ${fallas.length}\n${tabla(fallas) || 'Ninguna.'}\n\n### Consejos: ${avisos.length}\n${tabla(avisos) || 'Ninguno.'}\n`);
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Barrido\n${todas.length} páginas, ${reglas.length + 4} reglas.\n\n### Fallas: ${fallas.length}\n${tabla(fallas) || 'Ninguna.'}\n\n### Consejos: ${avisos.length}\n${tabla(avisos) || 'Ninguno.'}\n`);
 if (process.env.COMENTARIO) {
   const suyas = new Set((process.env.CAMBIADAS || '').split(/\s+/).filter(a => a.endsWith('.html')).map(direccion)), tuyos = avisos.filter(x => suyas.has(x.url));
   if (fallas.length || tuyos.length) writeFileSync(process.env.COMENTARIO, `### Revisión de la página\n${fallas.length ? `**Arréglalo antes de unir:**\n${tabla(fallas.slice(0, 40))}\n\n` : 'Pasa todas las reglas.\n\n'}${tuyos.length ? `**Para que quede mejor (no detiene nada):**\n${tabla(tuyos.slice(0, 40))}\n\n` : ''}Los textos los decide quien lleva la página. Las reglas están en CLAUDE.md.\n`);

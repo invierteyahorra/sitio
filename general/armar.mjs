@@ -115,6 +115,20 @@ function columna(html) {
 }
 
 // Portada y fechas, para la gente y para Google. No cambia lo que escribio el autor: marca sus fechas y suma la de publicacion.
+// El texto alternativo de cada portada: lo que se ve en el dibujo (general/dibujos.json) y de que pagina es, con las mismas
+// pocas palabras que lleva escritas (general/portadas-palabras.json). "vista" va en el alt de la imagen del articulo;
+// "social" describe la imagen completa al compartir el enlace (og:image:alt y twitter:image:alt). No repiten el titulo pegado.
+const queSeVe = JSON.parse(lee('general/dibujos.json')), pocas = JSON.parse(lee('general/portadas-palabras.json'));
+const temaDe = { 'cuentas-de-ahorro': 'ahorro-monedas', 'certificados-de-deposito': 'cd-calendario', 'cuentas-de-cheques': 'cheques-tarjeta', guias: 'guia-libro' }; // igual que en general/portadas.mjs
+const enAtributo = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+function altDePortada(url, titulo) {
+  const d = typeof pocas[url] === 'string' ? { palabras: pocas[url] } : pocas[url] || {};
+  const corto = d.palabras || (/: (cuenta|certificado)/.test(titulo) ? titulo.split(': ')[0] : titulo);
+  const dibujo = queSeVe[d.dibujo || temaDe[url.split('/')[1]]] || '', solo = dibujo.replace(/^(un|una|unos|unas) /, '');
+  return { vista: enAtributo(`${dibujo ? solo[0].toUpperCase() + solo.slice(1) + '. ' : ''}Portada de «${corto}»`),
+    social: enAtributo(`Portada de Invierte y Ahorra con el título «${corto}»${dibujo ? ` y el dibujo de ${dibujo}` : ''}`) };
+}
+
 function portadaYFechas(html, url) {
   let cabeza = '';
   // la portada de la pagina, si ya se hizo con general/portadas.mjs; si no, queda la imagen general
@@ -122,9 +136,13 @@ function portadaYFechas(html, url) {
   // las otras dos formas que pide Google para sus resultados: cuadrada y 4:3
   const formas = portada ? ['-1x1', '-4x3'].filter(f => existsSync(join(raiz, 'portadas', url.slice(1) + f + '.png'))).map(f => `${SITIO}/portadas${url}${f}.png`) : [];
   if (portada) {
-    html = html.replace(/<meta property="og:image(:(type|width|height|alt))?"[^>]*>/g, '').replace(/<meta name="twitter:(card|image)"[^>]*>/g, '');
+    html = html.replace(/<meta property="og:image(:(type|width|height|alt))?"[^>]*>/g, '').replace(/<meta name="twitter:(card|image(:alt)?)"[^>]*>/g, '');
     const titulo = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [0, ''])[1];
-    cabeza += `<meta property="og:image" content="${portada}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="${texto(titulo).replace(/"/g, '&quot;')} · Invierte y Ahorra"><meta name="twitter:card" content="summary_large_image">`;
+    cabeza += `<meta property="og:image" content="${portada}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta property="og:image:alt" content="${altDePortada(url, texto(titulo)).social}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image:alt" content="${altDePortada(url, texto(titulo)).social}">`;
+  } else if (!/<meta name="twitter:image:alt"/.test(html)) {
+    // sin portada propia (inicio, nosotros...): la descripcion de la imagen general vale tambien para X
+    const dice = html.match(/<meta property="og:image:alt" content="([^"]*)"/);
+    if (dice) cabeza += `<meta name="twitter:image:alt" content="${dice[1]}">`;
   }
   // Google puede mostrar la imagen grande
   if (!/<meta name="robots"/.test(html)) cabeza += '<meta name="robots" content="max-image-preview:large">';
@@ -144,11 +162,11 @@ function portadaYFechas(html, url) {
     // la portada a la vista, al lado del titulo (debajo en celular). Envuelve el titulo, la firma y la bajada sin tocarlos.
     // en la portada de una seccion (la tabla para comparar) el celular no la muestra ni la descarga: ahi la tabla va primero
     const comparador = url.split('/').length === 2;
-    if (portada && !/class="portada-vista/.test(html)) html = html.replace(/<h1[^>]*>[\s\S]*?<\/h1>(\s*<p class="(firma|sub)"[^>]*>[\s\S]*?<\/p>)*/, t => `<div class="cab"><div class="cab-texto">${t}</div><img class="portada-vista${comparador ? ' solo-ancha' : ''}" src="/portadas${url}${existsSync(join(raiz, 'portadas', url.slice(1) + '-vista.webp')) ? '-vista.webp' : '.png'}" width="1200" height="675" alt="" decoding="async"${comparador ? ' loading="lazy"' : ' fetchpriority="high"'}></div>`);
+    if (portada && !/class="portada-vista/.test(html)) html = html.replace(/<h1[^>]*>[\s\S]*?<\/h1>(\s*<p class="(firma|sub)"[^>]*>[\s\S]*?<\/p>)*/, t => `<div class="cab"><div class="cab-texto">${t}</div><img class="portada-vista${comparador ? ' solo-ancha' : ''}" src="/portadas${url}${existsSync(join(raiz, 'portadas', url.slice(1) + '-vista.webp')) ? '-vista.webp' : '.png'}" width="1200" height="675" alt="${altDePortada(url, texto((t.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [0, ''])[1])).vista}" decoding="async"${comparador ? ' loading="lazy"' : ' fetchpriority="high"'}></div>`);
     // el nombre de la caja del autor lleva a su pagina, y su foto reemplaza las iniciales cuando existe
     if (quien) {
       html = html.replace(/(<div class="autor">[\s\S]*?<strong>Escrito por )([^<]+)(<\/strong>)/, (_, a, n, c) => `${a}<a href="${quien.url}">${n.trim()}</a>${c}`);
-      if (fotoDe(quien)) html = html.replace(/(<div class="autor">)<span class="foto[^"]*"[^>]*>[^<]*<\/span>/, (_, a) => `${a}<img class="foto" src="${fotoDe(quien)}" width="136" height="136" alt="Foto de ${nombre}" loading="lazy" decoding="async">`);
+      if (fotoDe(quien)) html = html.replace(/(<div class="autor">)<span class="foto[^"]*"[^>]*>[^<]*<\/span>/, (_, a) => `${a}<img class="foto" src="${fotoDe(quien)}" width="136" height="136" alt="${nombre}" loading="lazy" decoding="async">`);
     }
     const h1 = texto((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [0, ''])[1]);
     const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [0, ''])[1];
@@ -291,7 +309,7 @@ function paginaDeAutor(html, url) {
   const suyos = escritos().filter(x => x.autor === nombre), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const lista = SECCIONES.map(([c, rotulo]) => { const l = suyos.filter(x => x.c === c).sort((x, y) => (x.url.split('/').length - y.url.split('/').length) || x.titulo.localeCompare(y.titulo, 'es'));
     return l.length ? `<h2 id="en-${c}">${rotulo}: ${l.length} ${l.length === 1 ? 'artículo' : 'artículos'}</h2><div class="filas">${l.map(x => `<a href="${x.url}">${esc(x.titulo)}${flechaLado}</a>`).join('')}</div>` : ''; }).join('');
-  const foto = fotoDe(a) ? `<img class="foto-autor" src="${fotoDe(a)}" width="320" height="320" alt="Foto de ${nombre}">` : `<span class="foto-autor ini" aria-hidden="true">${a.iniciales || ''}</span>`;
+  const foto = fotoDe(a) ? `<img class="foto-autor" src="${fotoDe(a)}" width="320" height="320" alt="${nombre}">` : `<span class="foto-autor ini" aria-hidden="true">${a.iniciales || ''}</span>`;
   return html.replace('<!--foto-->', foto).replace('<!--cuantos-->', String(suyos.length)).replace('<!--articulos-->', lista);
 }
 
@@ -383,3 +401,11 @@ pon('/guias', reciente(enGoogle.filter(u => u.startsWith('/guias/'))));
 for (const [n, a] of Object.entries(autores)) pon(a.url, reciente(escritos().filter(x => x.autor === n).map(x => x.url)));
 writeFileSync(join(salida, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + enGoogle.sort().map(u => `<url><loc>${SITIO}${u}</loc>${cambiadas[u] ? `<lastmod>${cambiadas[u]}</lastmod>` : ''}</url>\n`).join('') + '</urlset>\n');
 console.log(`Listo: ${paginas} paginas con la capa general, ${enGoogle.length} en sitemap.xml`);
+
+// El mapa de imagenes para Google: cada pagina con portada propia lleva ahi su portada grande (1200 x 675),
+// que no esta en ningun <img> (en la pagina se ve la version liviana) y asi Google la encuentra seguro.
+{
+  const mapa = join(salida, 'sitemap.xml');
+  writeFileSync(mapa, readFileSync(mapa, 'utf8').replace('<urlset ', '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" ')
+    .replace(/<loc>([^<]+)<\/loc>(.*)<\/url>/g, (t, u, resto) => { const r = u.slice(SITIO.length); return r && existsSync(join(raiz, 'portadas', r.slice(1) + '.png')) ? `<loc>${u}</loc>${resto}<image:image><image:loc>${SITIO}/portadas${r}.png</image:loc></image:image></url>` : t; }));
+}
