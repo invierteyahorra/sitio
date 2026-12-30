@@ -175,3 +175,16 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') document.que
   if (europa && !lee()) muestra();
   document.addEventListener('click', e => { if (e.target.closest('[data-cookies]')) { e.preventDefault(); muestra(); } });
 }
+// marca de equipo: quien abre el sitio con ?equipo=si deja su navegador marcado como interno y Analytics no cuenta sus visitas
+// (la marca se pone en la cabeza de la pagina, en armar.mjs). Con ?equipo=no se quita. Aqui solo se le confirma a la persona.
+{
+  const q = location.search.match(/[?&]equipo=(si|no)\b/);
+  if (q) {
+    const a = document.createElement('div');
+    a.className = 'cookies'; a.setAttribute('role', 'status');
+    a.innerHTML = '<p>' + (q[1] === 'si' ? 'Listo: las visitas desde este navegador ya no se cuentan.' : 'Listo: las visitas desde este navegador se vuelven a contar.') + '</p><div><button type="button" class="boton">Entendido</button></div>';
+    a.querySelector('button').addEventListener('click', () => a.remove());
+    document.querySelector('.cookies')?.remove();
+    document.body.append(a);
+  }
+}
