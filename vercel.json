@@ -27,7 +27,7 @@
       ]
     },
     {
-      "source": "/general/(estilos|general)-([0-9a-f]{10}).(css|js)",
+      "source": "/general/(estilos|general|calculadora)-([0-9a-f]{10}).(css|js)",
       "headers": [
         {
           "key": "Cache-Control",
