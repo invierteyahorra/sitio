@@ -26,7 +26,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const logo = lee('general/arriba.html').match(/<symbol id="a1"[\s\S]*?<\/symbol>/)[0];
 
 const formas = [['.png', 675], ['-4x3.png', 900], ['-1x1.png', 1200], ['-vista.webp', 675, .6]]; // la ultima es la que se ve en la pagina: 720 x 405, liviana
-const temas = { 'cuentas-de-ahorro': 'ahorro-monedas', 'certificados-de-deposito': 'cd-calendario', 'cuentas-de-cheques': 'cheques-tarjeta', guias: 'guia-libro' }; // el dibujo de una pagina que aun no tiene uno propio
+const temas = { 'cuentas-de-ahorro': 'ahorro-monedas', 'certificados-de-deposito': 'cd-calendario', 'cuentas-de-cheques': 'cheques-tarjeta', guias: 'guia-libro', 'curso-de-inversion': 'guia-libro' }; // el dibujo de una pagina que aun no tiene uno propio
 const paginas = [];
 (function busca(carpeta) {
   for (const e of readdirSync(join(raiz, carpeta), { withFileTypes: true })) {
