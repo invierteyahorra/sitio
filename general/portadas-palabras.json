@@ -367,6 +367,74 @@
   "palabras": "Wells Fargo Clear Access",
   "dibujo": "cheques-cheque"
  },
+ "/curso-de-inversion": {
+  "palabras": "Curso de ahorro e inversión",
+  "dibujo": "guia-libro"
+ },
+ "/curso-de-inversion/bond-funds-de-corto-plazo": {
+  "palabras": "Bond funds de corto plazo",
+  "dibujo": "cd-plazo-corto"
+ },
+ "/curso-de-inversion/bonos": {
+  "palabras": "Bonos",
+  "dibujo": "cd-certificado"
+ },
+ "/curso-de-inversion/bonos-a-largo-plazo": {
+  "palabras": "Bonos a 20 y 30 años",
+  "dibujo": "cd-plazo-largo"
+ },
+ "/curso-de-inversion/como-se-calculan-los-intereses": {
+  "palabras": "Cómo se calculan los intereses",
+  "dibujo": "guia-calculadora"
+ },
+ "/curso-de-inversion/cuando-sube-o-baja-la-fed": {
+  "palabras": "La Fed y las tasas",
+  "dibujo": "ahorro-alto-rendimiento"
+ },
+ "/curso-de-inversion/curva-de-rendimientos": {
+  "palabras": "La curva de rendimientos",
+  "dibujo": "guia-escalera"
+ },
+ "/curso-de-inversion/fdic-ncua-sipc": {
+  "palabras": "FDIC, NCUA y SIPC",
+  "dibujo": "guia-seguro"
+ },
+ "/curso-de-inversion/inflacion": {
+  "palabras": "La inflación",
+  "dibujo": "guia-billetes"
+ },
+ "/curso-de-inversion/instrumentos-de-inversion": {
+  "palabras": "Instrumentos de inversión",
+  "dibujo": "inversiones-torta"
+ },
+ "/curso-de-inversion/interes-compuesto": {
+  "palabras": "El interés compuesto",
+  "dibujo": "guia-interes-compuesto"
+ },
+ "/curso-de-inversion/money-market-funds": {
+  "palabras": "Money market funds",
+  "dibujo": "ahorro-monedas"
+ },
+ "/curso-de-inversion/por-que-invertir": {
+  "palabras": "¿Por qué invertir?",
+  "dibujo": "inversiones-planta"
+ },
+ "/curso-de-inversion/que-mirar-antes-de-comprar-un-bono": {
+  "palabras": "Antes de comprar un bono",
+  "dibujo": "guia-comparar"
+ },
+ "/curso-de-inversion/taxes-de-los-intereses": {
+  "palabras": "Taxes de los intereses",
+  "dibujo": "guia-taxes"
+ },
+ "/curso-de-inversion/tips-e-i-bonds": {
+  "palabras": "TIPS e I bonds",
+  "dibujo": "cd-candado"
+ },
+ "/curso-de-inversion/treasury-bills": {
+  "palabras": "Treasury bills",
+  "dibujo": "cd-calendario"
+ },
  "/guias": {
   "palabras": "Guías",
   "dibujo": "guia-libro"
