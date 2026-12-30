@@ -6,9 +6,10 @@ import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } 
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { prepara, enlacesVacios, variables, numeros, vencidas, cambiosPasados, porVencer, desorden, otroValor, programaPropio } from './tablas.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
-const pub = join(raiz, 'publico');
+const pub = process.env.PUBLICO || join(raiz, 'publico'); // PUBLICO: para probar las reglas sobre una copia (general/prueba-reglas.mjs)
 const SITIO = 'https://www.invierteyahorra.com';
 const articulos = ['cuentas-de-ahorro', 'certificados-de-deposito', 'cuentas-de-cheques', 'guias'];
 
@@ -63,6 +64,13 @@ const reglas = [
   [() => true, p => !enlaces(p).some(([x]) => x === 'vuelta'), p => 'tiene enlaces a una dirección vieja: ' + enlaces(p).filter(([x]) => x === 'vuelta').map(x => x[1]).join(', ')],
   [() => true, p => !todas.some(o => o !== p && titulo(o.html) === titulo(p.html)), 'tiene el mismo título que otra página'],
   [() => true, p => !todas.some(o => o !== p && bajada(o.html) === bajada(p.html)), 'tiene la misma descripción que otra página'],
+  // tablas a prueba de errores (general/tablas.mjs): cada una dice la fila y como arreglarlo
+  [() => true, p => !enlacesVacios(p).length, p => `tiene enlaces que no llevan a ninguna parte ("#" o vacíos): ${enlacesVacios(p).join(', ')}. Pon la dirección o quita el enlace`],
+  [() => true, p => !variables(p).length, p => `muestra una variable de plantilla sin llenar: ${variables(p).join(', ')}. Escribe el texto que va ahí`],
+  [() => true, p => !numeros(p).length, p => numeros(p).join('; ')],
+  [() => true, p => !vencidas(p).length, p => `anuncia una fecha que ya pasó: ${vencidas(p).join('; ')}. Quita la oferta o pon la fecha nueva`],
+  [() => true, p => !desorden(p).length, p => desorden(p).join('; ')],
+  [() => true, p => !otroValor(p).length, p => `el mismo dato tiene dos valores: ${otroValor(p).join('; ')}`],
 ];
 
 // Consejos para quien escribe. No detienen nada: salen en el pull request para mejorar la pagina antes de unirla.
@@ -75,6 +83,9 @@ const consejos = [
   [p => datos(p.html), p => (Date.now() - new Date(datos(p.html).dateModified)) / 864e5 < DIAS, p => `se actualizó hace más de ${DIAS} días: revisa que los números sigan vigentes`],
   [() => true, p => !/—/.test(limpio(p.html.slice(p.html.search(/<main/)))), 'usa guiones largos'],
   [() => true, p => !/\bEspaña\b|\beuros?\b/i.test(limpio(p.html.slice(p.html.search(/<main/)).replace(/<script[\s\S]*?<\/script>/g, ''))), 'menciona España o euros'],
+  [() => true, p => !porVencer(p).length, p => `tiene una fecha que vence en los próximos 7 días: ${porVencer(p).join('; ')}`],
+  [() => true, p => !cambiosPasados(p).length, p => `anuncia un cambio con una fecha que ya pasó: ${cambiosPasados(p).join('; ')}. Escríbelo como algo que ya pasó`],
+  [() => true, p => !programaPropio(p), 'trae pegado su propio programa de calculadora: quítalo, el general (general/calculadora.js) se pone solo'],
   [p => p.articulo, p => todas.some(o => o !== p && new RegExp(`href="${p.url}["#]`).test(o.html.slice(o.html.search(/<main/), o.html.lastIndexOf('</main>')))), 'ninguna otra página la enlaza desde su texto'],
 ];
 
@@ -107,6 +118,7 @@ const direccion = a => '/' + a.replace(/(^|\/)index\.html$/, '').replace(/\.html
 // las que no salen en Google (noindex) no se revisan
 const todas = paginas.sort().map(a => ({ url: direccion(a), html: readFileSync(join(pub, a), 'utf8'), articulo: articulos.includes(a.split('/')[0]) && a.includes('/') }))
   .filter(p => !/<meta name="robots" content="[^"]*noindex/.test(p.html));
+prepara(todas);
 const pasa = lista => todas.flatMap(p => lista.filter(([aplica, cumple]) => aplica(p) && !cumple(p)).map(([, , dice]) => ({ url: p.url, dice: typeof dice === 'function' ? dice(p) : dice })));
 const fallas = pasa(reglas), avisos = pasa(consejos);
 
@@ -130,7 +142,7 @@ for (const p of todas) for (const [t] of p.html.matchAll(/<table class="comparar
     const va = (f.match(/class="nombre" href="([^"#]+)/) || [])[1] || (/Esta página/.test(f) ? p.url : '');
     if (!va) continue;
     [...f.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].forEach((m, i) => {
-      if (!/^(APY|Mensualidad|Para abrir|Mínimo para abrir)/.test(cols[i] || '')) return;
+      if (!/^(APY|Mensualidad|Cargo mensual|Para abrir|Mínimo para abrir|¿Acepta ITIN\?)/.test(cols[i] || '')) return;
       const k = `${va}|${cols[i]}`, v = limpio(m[1].replace(/<details class="dato nld[\s\S]*?<\/details>/g, 'No lo dice').replace(/<details class="dato[\s\S]*?<\/details>/g, '').replace(/<span class="senal[\s\S]*?<\/span>/g, '')).replace(/ ?El más (alto|bajo).*$/, '');
       if (!dicho.has(k)) dicho.set(k, new Map());
       if (!dicho.get(k).has(v)) dicho.get(k).set(v, []);
