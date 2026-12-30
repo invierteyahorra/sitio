@@ -70,7 +70,7 @@ Claude: haz esta lista completa antes de abrir el pull request, y dile a la pers
 7. **Fuentes:** cada número con su enlace a la página del banco o de la agencia, en `<ul class="fuentes">`.
 8. **Enlaces:** a otras páginas del sitio, con la dirección corta y sin barra al final (`/cuentas-de-ahorro/ally`). La página nueva se enlaza desde su comparativa y desde una guía que venga al caso.
 9. **Títulos de sección en orden:** un `<h1>`, después `<h2>` y dentro `<h3>`. Sin saltos.
-10. **Imágenes:** con `alt`, `width` y `height`.
+10. **Imágenes:** cada una con su `alt`, `width` y `height`, como dice "Imágenes y texto alternativo". La portada no se pone a mano ni se le escribe alt: sale sola.
 
 Al abrir el pull request, GitHub deja un comentario con lo que falta en las páginas que cambiaste. Las fallas se arreglan antes de unir.
 
@@ -96,14 +96,6 @@ Cada artículo lleva su portada (con una ilustración según la sección, la sec
 - La portada no lleva tasas ni fechas, para que no se quede vieja.
 - Google pide que la imagen no sea genérica ni tenga mucho texto: por eso manda la ilustración y el título va pequeño. Hay una ilustración por sección (ahorro, CDs, cheques, guías), en fondo oscuro o claro. Las ilustraciones viven en `general/portadas.mjs`; una sección nueva necesita la suya.
 
-## Quién escribe, quién nos paga y la medición
-Se pone solo al armar. No hay que escribir nada de esto en cada página.
-- **Página de autor:** cada autor tiene la suya en `autores/` y una entrada en `general/autores.json` (dirección, cargo, descripción, perfiles públicos y foto). Con eso, la firma y la caja "Escrito por" enlazan a su página, Google lee quién es (`ProfilePage`) y la página lista sola todo lo que ha escrito. Para un autor nuevo: copia `autores/alfredo-barandiaran.html`, cambia sus textos y agrega su entrada.
-- **La foto del autor:** guárdala cuadrada, de 480 x 480 o más, en la dirección que dice `foto` en `general/autores.json` (hoy `autores/alfredo-barandiaran.jpg`). Mientras no exista, salen sus iniciales.
-- **Enlaces a quien nos paga:** en la fila de una tabla que lleva la etiqueta "Nos paga", y en el botón de salida de una página cuya cabecera la lleva, el enlace sale con `rel="sponsored"`, como pide Google. El barrido falla si falta.
-- **Medición:** `general/general.js` le avisa a Google Tag Manager de tres cosas: `ir_al_banco` (clic en el botón de salida, con el nombre del banco), `usa_calculadora` y `usa_tabla`. No manda nada que la persona escriba.
-- **Fechas en el mapa del sitio:** el inicio, `/guias` y las páginas de autor llevan la fecha de la página más reciente de las que muestran. Una página que no es artículo lleva la suya si dice "Actualizado el".
-
 ## Las tablas para comparar
 Toda tabla `<table class="comparar">` con 4 filas o más recibe sola, desde la capa general, "Ordenar por" y "Mostrar", y el nombre de cada fila lleva al mismo análisis que el botón "Ver". No hay que escribir nada.
 - Se ordena por nombre y por las columnas que empiezan por APY, Ganas, Mensualidad, Para abrir o Mínimo para abrir. Usa esos nombres en las tablas nuevas.
@@ -124,6 +116,34 @@ Para que ninguna página quede larguísima, la capa general hace dos cosas sola,
 - **Listas largas:** los enlaces de "Más sobre...", "Sigue leyendo" y parecidos (un `<h2>` seguido de `<div class="filas">` con más de 6 enlaces) y las fuentes (`<ul class="fuentes">` con más de 4) salen plegados detrás de un botón: "Ver los 38 enlaces", "Ver las 14 fuentes". Es el mismo botón en todas las páginas (`details.plegar`).
 - Escribe la lista completa como siempre. No la pliegues a mano ni la partas: lo hace `general/armar.mjs`.
 - Un bloque largo nuevo, de otro tipo, que también deba plegarse: se suma en la función `plegar` de `general/armar.mjs`, para que use el mismo botón.
+
+## Imágenes y texto alternativo
+El texto alternativo (`alt`) es lo que Google lee de una imagen y lo que oye quien usa un lector de pantalla. Toda imagen va en `<img>`, nunca como fondo de CSS si informa algo: Google no indexa las de CSS.
+1. **Di lo que se ve y para qué está,** en una frase natural de hasta unas 125 letras.
+2. **Sin "imagen de" ni "foto de"** al empezar.
+3. **Sin lista de palabras clave.** El nombre del banco o del producto entra una vez, si de verdad está en la imagen. Google puede tomar el relleno como spam.
+4. **No repitas el título de la página:** ya está escrito al lado.
+5. **Si solo adorna, `alt=""`.** Nunca sin el atributo.
+6. **Si la imagen es un enlace o un botón,** el alt dice a dónde lleva o qué hace.
+7. **Una gráfica:** el alt dice la conclusión, y los números van también en una tabla o en el texto.
+8. **Nunca una tabla ni un texto largo como imagen:** van en HTML.
+9. **Dos imágenes distintas, dos alt distintos.**
+10. **Siempre `width` y `height`,** con las medidas del archivo. Las imágenes que quedan abajo llevan `loading="lazy"`. Sin `title`.
+
+| Imagen | Mal | Bien |
+|---|---|---|
+| Logo de un banco, con enlace | `alt="logo"` | `alt="Chase, ver el análisis"` |
+| Logo de un banco, sin enlace | `alt="imagen del logo de Chase bank"` | `alt="Chase"` |
+| Gráfica | `alt="gráfica apy ahorro cd mejores tasas"` | `alt="El APY promedio de las cuentas de ahorro bajó de 4.30% a 3.90% en 2026"` |
+| Foto del autor | `alt="Foto de Alfredo"` | `alt="Alfredo Barandiarán"` |
+| Flecha al lado de "Ver" | `alt="flecha"` | `alt=""` |
+
+Los números de la tabla son de ejemplo, para mostrar la forma.
+
+- **La portada lo trae solo.** `general/armar.mjs` le pone el alt ("Candado cerrado. Portada de «CD de Ally»"), la descripción al compartir (`og:image:alt` y `twitter:image:alt`) y la suma al mapa de imágenes de `sitemap.xml`. Lo arma con las palabras de `general/portadas-palabras.json` y con lo que se ve en el dibujo, que está en `general/dibujos.json`.
+- **Un dibujo nuevo** en `general/dibujos/` necesita su línea en `general/dibujos.json`: lo que se ve, en minúscula y con su artículo ("un candado cerrado").
+- **Los íconos SVG** que van al lado de un texto llevan `aria-hidden="true"`. Un SVG que informa lleva `role="img"` y `aria-label`.
+- **El barrido lo vigila** con `general/imagenes.mjs`: falla si una imagen no tiene alt o medidas, si el alt es relleno o repite el título, si dos imágenes comparten alt o si falta la descripción al compartir. Dice qué página, qué imagen y cómo arreglarla. Para ver el inventario completo: `node general/armar.mjs && node general/imagenes.mjs --lista`.
 
 ## El barrido diario
 Todos los días a las 6 a.m. de Miami, y en cada pull request, GitHub revisa todas las páginas contra las reglas: título, descripción, portada propia, listas largas plegadas, "Publicado el" y "Actualizado el", datos para Google, enlaces rotos, títulos repetidos, tasas que no coinciden entre tablas, menú y pie.
