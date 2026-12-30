@@ -96,6 +96,14 @@ Cada artículo lleva su portada (con una ilustración según la sección, la sec
 - La portada no lleva tasas ni fechas, para que no se quede vieja.
 - Google pide que la imagen no sea genérica ni tenga mucho texto: por eso manda la ilustración y el título va pequeño. Hay una ilustración por sección (ahorro, CDs, cheques, guías), en fondo oscuro o claro. Las ilustraciones viven en `general/portadas.mjs`; una sección nueva necesita la suya.
 
+## Quién escribe, quién nos paga y la medición
+Se pone solo al armar. No hay que escribir nada de esto en cada página.
+- **Página de autor:** cada autor tiene la suya en `autores/` y una entrada en `general/autores.json` (dirección, cargo, descripción, perfiles públicos y foto). Con eso, la firma y la caja "Escrito por" enlazan a su página, Google lee quién es (`ProfilePage`) y la página lista sola todo lo que ha escrito. Para un autor nuevo: copia `autores/alfredo-barandiaran.html`, cambia sus textos y agrega su entrada.
+- **La foto del autor:** guárdala cuadrada, de 480 x 480 o más, en la dirección que dice `foto` en `general/autores.json` (hoy `autores/alfredo-barandiaran.jpg`). Mientras no exista, salen sus iniciales.
+- **Enlaces a quien nos paga:** en la fila de una tabla que lleva la etiqueta "Nos paga", y en el botón de salida de una página cuya cabecera la lleva, el enlace sale con `rel="sponsored"`, como pide Google. El barrido falla si falta.
+- **Medición:** `general/general.js` le avisa a Google Tag Manager de tres cosas: `ir_al_banco` (clic en el botón de salida, con el nombre del banco), `usa_calculadora` y `usa_tabla`. No manda nada que la persona escriba.
+- **Fechas en el mapa del sitio:** el inicio, `/guias` y las páginas de autor llevan la fecha de la página más reciente de las que muestran. Una página que no es artículo lleva la suya si dice "Actualizado el".
+
 ## Las tablas para comparar
 Toda tabla `<table class="comparar">` con 4 filas o más recibe sola, desde la capa general, "Ordenar por" y "Mostrar", y el nombre de cada fila lleva al mismo análisis que el botón "Ver". No hay que escribir nada.
 - Se ordena por nombre y por las columnas que empiezan por APY, Ganas, Mensualidad, Para abrir o Mínimo para abrir. Usa esos nombres en las tablas nuevas.
