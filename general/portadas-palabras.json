@@ -383,9 +383,21 @@
   "palabras": "Bonos a 20 y 30 años",
   "dibujo": "curso-bono-largo-plazo"
  },
+ "/curso-de-inversion/como-construir-credito": {
+  "palabras": "Cómo construir crédito",
+  "dibujo": "guia-escalera"
+ },
  "/curso-de-inversion/como-se-calculan-los-intereses": {
   "palabras": "Cómo se calculan los intereses",
   "dibujo": "guia-apy"
+ },
+ "/curso-de-inversion/credit-report": {
+  "palabras": "Credit report",
+  "dibujo": "guia-comparar"
+ },
+ "/curso-de-inversion/credit-score": {
+  "palabras": "Credit score",
+  "dibujo": "ahorro-alto-rendimiento"
  },
  "/curso-de-inversion/cuando-sube-o-baja-la-fed": {
   "palabras": "La Fed y las tasas",
@@ -415,6 +427,10 @@
   "palabras": "Money market funds",
   "dibujo": "curso-money-market"
  },
+ "/curso-de-inversion/pagar-deudas-o-invertir": {
+  "palabras": "¿Pagar deudas o invertir?",
+  "dibujo": "guia-balanza"
+ },
  "/curso-de-inversion/por-que-invertir": {
   "palabras": "¿Por qué invertir?",
   "dibujo": "inversiones-planta"
@@ -422,6 +438,10 @@
  "/curso-de-inversion/que-mirar-antes-de-comprar-un-bono": {
   "palabras": "Antes de comprar un bono",
   "dibujo": "curso-bonos"
+ },
+ "/curso-de-inversion/tarjetas-de-credito-y-apr": {
+  "palabras": "Tarjetas de crédito y APR",
+  "dibujo": "cheques-tarjeta"
  },
  "/curso-de-inversion/taxes-de-los-intereses": {
   "palabras": "Taxes de los intereses",
