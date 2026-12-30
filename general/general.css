@@ -169,8 +169,8 @@
 .sec[data-tipo=opinion] .clave.pareja li::before { background-color:var(--suave); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%230A3744' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.3l2.700 2.700L14 7.500'/%3E%3C/svg%3E"); }
 .sec[data-tipo=opinion] .clave.pareja .no li::before { background-color:transparent; box-shadow:inset 0 0 0 1.5px var(--tinte); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23D9F1F3' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6.500 10h7'/%3E%3C/svg%3E"); }
 /* A favor y en contra (Leo, 2026-12-30): dos columnas sin raya vertical, a 48 px; el titulo de cada una pequeno y en mayusculas;
-   cada punto es una fila con raya fina solo entre los puntos, nunca sobre el primero. El bloque arranca 30 px debajo de lo que tenga arriba. En celular, una debajo de la otra a 26 px. */
-.sec[data-modo=caja] .hoja .clave.pareja { gap:0 48px; margin-top:30px; }
+   cada punto es una fila con raya fina solo entre los puntos, nunca sobre el primero. El bloque arranca 38 px debajo de lo que tenga arriba. En celular, una debajo de la otra a 26 px. */
+.sec[data-modo=caja] .hoja .clave.pareja { gap:0 48px; margin-top:38px; }
 .sec[data-modo=caja] .hoja .clave.pareja > div:nth-child(n) { padding:0; border-left:0; }
 .clave.pareja strong.t { font:600 13px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--gris); margin-bottom:12px; }
 .sec[data-tipo=opinion] .clave.pareja strong.t { color:var(--tinte); }
