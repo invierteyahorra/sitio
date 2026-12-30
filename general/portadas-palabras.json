@@ -457,7 +457,7 @@
  },
  "/curso-de-inversion/401k": {
   "palabras": "El 401(k)",
-  "dibujo": "cd-caja-fuerte"
+  "dibujo": "curso-401k"
  },
  "/curso-de-inversion/acciones": {
   "palabras": "Acciones",
@@ -465,11 +465,11 @@
  },
  "/curso-de-inversion/acciones-individuales-en-tu-cartera": {
   "palabras": "Acciones individuales",
-  "dibujo": "inversiones-planta"
+  "dibujo": "curso-acciones-individuales"
  },
  "/curso-de-inversion/cartera-de-berkshire-y-el-13f": {
   "palabras": "Berkshire y el Form 13F",
-  "dibujo": "guia-comparar"
+  "dibujo": "curso-berkshire-13f"
  },
  "/curso-de-inversion/cartera-de-index-funds": {
   "palabras": "Cartera de index funds",
@@ -501,7 +501,7 @@
  },
  "/curso-de-inversion/cuentas-de-retiro": {
   "palabras": "Cuentas de retiro",
-  "dibujo": "ahorro-monedas"
+  "dibujo": "curso-retiro"
  },
  "/curso-de-inversion/fondos-esg": {
   "palabras": "Fondos ESG",
@@ -513,11 +513,11 @@
  },
  "/curso-de-inversion/hsa-y-529": {
   "palabras": "HSA y plan 529",
-  "dibujo": "ahorro-libreta"
+  "dibujo": "curso-hsa-529"
  },
  "/curso-de-inversion/invertir-de-golpe-o-poco-a-poco": {
   "palabras": "¿De golpe o poco a poco?",
-  "dibujo": "guia-escalera"
+  "dibujo": "curso-poco-a-poco"
  },
  "/curso-de-inversion/invertir-fuera-de-estados-unidos": {
   "palabras": "Invertir fuera de Estados Unidos",
@@ -525,7 +525,7 @@
  },
  "/curso-de-inversion/ira-y-roth-ira": {
   "palabras": "IRA y Roth IRA",
-  "dibujo": "cd-plazo-largo"
+  "dibujo": "curso-ira"
  },
  "/curso-de-inversion/mutual-fund-o-etf": {
   "palabras": "Mutual fund o ETF",
@@ -537,11 +537,11 @@
  },
  "/curso-de-inversion/pe-price-to-earnings": {
   "palabras": "El P/E",
-  "dibujo": "guia-calculadora"
+  "dibujo": "curso-pe"
  },
  "/curso-de-inversion/que-es-la-beta": {
   "palabras": "Qué es la beta",
-  "dibujo": "ahorro-alto-rendimiento"
+  "dibujo": "curso-beta"
  },
  "/curso-de-inversion/reits-y-sector-inmobiliario": {
   "palabras": "REITs y sector inmobiliario",
@@ -549,11 +549,11 @@
  },
  "/curso-de-inversion/resultados-de-las-empresas": {
   "palabras": "Resultados de las empresas",
-  "dibujo": "guia-taxes"
+  "dibujo": "curso-earnings"
  },
  "/curso-de-inversion/retiro-si-trabajas-por-tu-cuenta": {
   "palabras": "Retiro si trabajas por tu cuenta",
-  "dibujo": "ahorro-alcancia"
+  "dibujo": "curso-por-tu-cuenta"
  },
  "/curso-de-inversion/ropa-y-moda": {
   "palabras": "Ropa y moda",
@@ -561,7 +561,7 @@
  },
  "/curso-de-inversion/sacar-el-dinero-del-retiro": {
   "palabras": "Sacar el dinero del retiro",
-  "dibujo": "cheques-cajero"
+  "dibujo": "curso-sacar-retiro"
  },
  "/curso-de-inversion/sector-automotriz": {
   "palabras": "El sector automotriz",
@@ -605,7 +605,7 @@
  },
  "/curso-de-inversion/value-y-growth": {
   "palabras": "Value y growth",
-  "dibujo": "guia-balanza"
+  "dibujo": "curso-value-growth"
  },
  "/curso-de-inversion/vehiculos-autonomos": {
   "palabras": "Vehículos autónomos",
