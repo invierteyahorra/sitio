@@ -92,6 +92,17 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "invierteyahorra.vercel.app"
+        }
+      ],
+      "destination": "https://www.invierteyahorra.com/",
+      "permanent": true
+    },
+    {
       "source": "/:ruta*",
       "has": [
         {

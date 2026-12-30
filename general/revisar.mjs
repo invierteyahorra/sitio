@@ -3,6 +3,7 @@
 // Para sumar una regla nueva, agrega una linea en "reglas". Si algo falla, termina con error y lista que pagina y que regla.
 // "consejos" es lo mismo, pero no detiene nada: son mejoras para quien escribe. Para verlos todos: node general/revisar.mjs --consejos
 import { appendFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,10 +38,16 @@ const reglas = [
   [p => p.articulo && autor(p.html), p => /<img class="portada-vista[^"]*" src="\/portadas\/[^"]+-vista\.webp" width="1200" height="675"/.test(p.html), 'no muestra la portada en el artículo'],
   [p => p.articulo && (p.html.match(/<h2[\s>]/g) || []).length > 2, p => { const r = (p.html.match(/<nav class="riel"[\s\S]*?<\/nav>/) || [''])[0], e = [...r.matchAll(/href="#([^"]+)"/g)]; return e.length > 1 && e.every(m => p.html.includes(` id="${m[1]}"`)); }, 'no lleva la columna "En esta página" o un enlace de la columna no llega a su sección'],
   [p => p.articulo && autor(p.html), p => /Actualizad[oa] el <time datetime="\d{4}-\d{2}-\d{2}">/.test(autor(p.html)), 'no dice "Actualizado el" con fecha en el bloque del autor'],
-  [p => p.articulo && autor(p.html), p => /<\/h1><p class="firma">Por <strong>[^<]+<\/strong>.*?Actualizado el <time datetime="\d{4}-\d{2}-\d{2}">/.test(p.html), 'no muestra el autor y la fecha debajo del título'],
+  [p => p.articulo && autor(p.html), p => /<\/h1><p class="firma">Por <strong>(?:<a href="[^"]+">)?[^<]+(?:<\/a>)?<\/strong>.*?Actualizado el <time datetime="\d{4}-\d{2}-\d{2}">/.test(p.html), 'no muestra el autor y la fecha debajo del título'],
   [p => p.articulo && autor(p.html), p => /Publicad[oa] el <time datetime="\d{4}-\d{2}-\d{2}">/.test(autor(p.html)), 'no dice "Publicado el" con fecha'],
   [p => p.articulo && autor(p.html), p => { const d = datos(p.html); return d && d.headline && d.author && d.datePublished && d.dateModified && d.datePublished <= d.dateModified; }, 'le faltan los datos para Google (título, autor y fechas)'],
   [p => p.articulo && autor(p.html), p => { const d = datos(p.html); return !d || !d.dateModified || d.dateModified.slice(0, 10) <= new Date(Date.now() + 864e5).toISOString().slice(0, 10); }, 'la fecha de actualización está en el futuro'],
+  // quien escribe y cuando: lo que se ve y lo que lee Google dicen lo mismo, y el autor tiene su pagina
+  [p => p.articulo && autor(p.html), p => { const d = datos(p.html), v = (p.html.match(/<p class="firma">[\s\S]*?Actualizado el <time datetime="(\d{4}-\d{2}-\d{2})">/) || [])[1]; return !d || !v || d.dateModified.slice(0, 10) === v; }, 'la fecha de actualización que se ve no es la que lee Google'],
+  [p => p.articulo && autor(p.html), p => { const d = datos(p.html), u = d && d.author && d.author.url, o = u && todas.find(x => SITIO + x.url === u); return !!o && (u.endsWith('/nosotros') || todosLosDatos(o.html).some(x => x['@type'] === 'ProfilePage' && x.mainEntity && x.mainEntity.name === d.author.name)); }, 'el autor no tiene página propia con sus datos para Google'],
+  [p => p.articulo && autor(p.html), p => { const d = datos(p.html), u = d && d.author && d.author.url; return !u || p.html.includes(`href="${u.slice(SITIO.length)}"`); }, 'la firma no enlaza a la página del autor'],
+  // quien nos paga: sus enlaces llevan rel="sponsored", como pide Google
+  [p => p.html.includes('class="paga'), p => (p.html.match(/<tr[^>]*>[\s\S]*?<\/tr>/g) || []).filter(f => f.includes('class="paga')).every(f => (f.match(/<a [^>]*href="https?:[^>]*>/g) || []).every(a => /rel="[^"]*\bsponsored\b/.test(a))), 'tiene un enlace a quien nos paga sin rel="sponsored"'],
   // lo que lee Google de todo el sitio
   [() => true, p => (p.html.match(/<link rel="canonical" href="([^"]+)"/) || [0, ''])[1].replace(/\/$/, '') === (SITIO + p.url).replace(/\/$/, ''), 'la dirección oficial (canonical) no es la de esta página'],
   [() => true, p => (p.html.match(/<meta property="og:url" content="([^"]+)"/) || [0, ''])[1].replace(/\/$/, '') === (SITIO + p.url).replace(/\/$/, ''), 'la dirección para compartir (og:url) no es la de esta página'],
@@ -48,8 +55,6 @@ const reglas = [
   [p => p.url === '/', p => /"@type":"WebSite"/.test(p.html) && /"@type":"Organization"/.test(p.html), 'el inicio no dice el nombre del sitio ni quién es'],
   [p => p.articulo, p => todosLosDatos(p.html).some(d => d['@type'] === 'BreadcrumbList' && d.itemListElement.length > 1), 'no lleva la ruta de navegación (miga) para Google'],
   [() => true, p => { const n = [...p.html.slice(p.html.search(/<main/), p.html.lastIndexOf('</main>')).matchAll(/<h([1-6])[\s>]/g)].map(m => +m[1]); return n.every((x, i) => !i || x - n[i - 1] < 2); }, 'se salta un nivel de título (por ejemplo, de h2 a h4)'],
-  [() => true, p => !/<img(?![^>]*\balt=)[^>]*>/.test(p.html), 'tiene una imagen sin texto alternativo (alt)'],
-  [() => true, p => !/<img(?![^>]*\bwidth=)[^>]*>/.test(p.html), 'tiene una imagen sin medidas: la página salta al cargar'],
   [() => true, p => { const i = [...p.html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]); return new Set(i).size === i.length; }, 'tiene un id repetido'],
   [() => true, p => p.html.length < 400000, 'pesa demasiado (más de 400 KB de texto y código)'],
   [() => true, p => /<link rel="stylesheet" href="\/general\/estilos-[0-9a-f]{10}\.css">/.test(p.html), 'no usa la hoja de estilos única, la que hace rápido el sitio'],
@@ -113,6 +118,10 @@ for (const p of todas) {
   else if (d && !linea.includes(`<lastmod>${d.dateModified.slice(0, 10)}</lastmod>`)) fallas.push({ url: p.url, dice: 'su fecha en sitemap.xml no es la del artículo' });
 }
 
+// las imagenes: cada una con su texto alternativo, sus medidas y su descripcion al compartir. Lo revisa general/imagenes.mjs,
+// que dice que pagina, que imagen y como arreglarla. La guia para escribir un alt esta en CLAUDE.md, "Imágenes y texto alternativo".
+for (const f of JSON.parse(execFileSync(process.execPath, [join(raiz, 'general/imagenes.mjs'), '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 }))) if (f.url.startsWith('(') || todas.some(p => p.url === f.url)) fallas.push(f);
+
 // la misma cuenta en dos tablas debe decir lo mismo: si cambia una tasa, cambia en todas (tambien en el inicio)
 const dicho = new Map();
 for (const p of todas) for (const [t] of p.html.matchAll(/<table class="comparar[\s\S]*?<\/table>/g)) {
@@ -132,13 +141,13 @@ for (const p of todas) for (const [t] of p.html.matchAll(/<table class="comparar
 for (const [k, v] of dicho) if (v.size > 1) { const [va, col] = k.split('|'); fallas.push({ url: va, dice: `"${col}" no dice lo mismo en todas las tablas: ${[...v].map(([x, en]) => `${x} en ${en.slice(0, 3).join(', ')}${en.length > 3 ? ` y ${en.length - 3} más` : ''}`).join('; ')}` }); }
 
 const lista = l => l.map(x => `${x.url}: ${x.dice}`).join('\n');
-console.log(`Barrido: ${todas.length} páginas, ${reglas.length + 3} reglas, ${fallas.length} fallas, ${avisos.length} consejos.`);
+console.log(`Barrido: ${todas.length} páginas, ${reglas.length + 4} reglas, ${fallas.length} fallas, ${avisos.length} consejos.`);
 if (fallas.length) console.log('\nFALLAS (hay que arreglarlas):\n' + lista(fallas));
 if (avisos.length && process.argv.includes('--consejos')) console.log('\nCONSEJOS (no detienen nada):\n' + lista(avisos));
 
 // En GitHub: el resumen de la corrida y, en un pull request, el comentario con lo que toca a las paginas que cambiaron.
 const tabla = l => l.map(x => `- \`${x.url}\`: ${x.dice}`).join('\n');
-if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Barrido\n${todas.length} páginas, ${reglas.length + 3} reglas.\n\n### Fallas: ${fallas.length}\n${tabla(fallas) || 'Ninguna.'}\n\n### Consejos: ${avisos.length}\n${tabla(avisos) || 'Ninguno.'}\n`);
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Barrido\n${todas.length} páginas, ${reglas.length + 4} reglas.\n\n### Fallas: ${fallas.length}\n${tabla(fallas) || 'Ninguna.'}\n\n### Consejos: ${avisos.length}\n${tabla(avisos) || 'Ninguno.'}\n`);
 if (process.env.COMENTARIO) {
   const suyas = new Set((process.env.CAMBIADAS || '').split(/\s+/).filter(a => a.endsWith('.html')).map(direccion)), tuyos = avisos.filter(x => suyas.has(x.url));
   if (fallas.length || tuyos.length) writeFileSync(process.env.COMENTARIO, `### Revisión de la página\n${fallas.length ? `**Arréglalo antes de unir:**\n${tabla(fallas.slice(0, 40))}\n\n` : 'Pasa todas las reglas.\n\n'}${tuyos.length ? `**Para que quede mejor (no detiene nada):**\n${tabla(tuyos.slice(0, 40))}\n\n` : ''}Los textos los decide quien lleva la página. Las reglas están en CLAUDE.md.\n`);

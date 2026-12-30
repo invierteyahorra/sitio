@@ -133,3 +133,45 @@ document.querySelectorAll('table.comparar:not(.datos)').forEach((tabla, k) => {
 // los avisos de un dato (zona, fecha, "No lo dice") se cierran al tocar afuera o con Escape
 document.addEventListener('click', e => document.querySelectorAll('details.dato[open]').forEach(d => d.contains(e.target) || (d.open = false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.dato[open]').forEach(d => { d.open = false; }); });
+// medicion: le avisa a Google Tag Manager cuando alguien sale a la pagina de un banco por el boton, usa una calculadora
+// u ordena o filtra una tabla. No manda nada que la persona escriba: solo que lo hizo, en que pagina y con que banco.
+{
+  const dl = window.dataLayer = window.dataLayer || [], seccion = location.pathname.split('/')[1] || 'inicio', hechas = new Set();
+  const una = (clave, dato) => { if (!hechas.has(clave)) { hechas.add(clave); dl.push(dato); } };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.boton[href^="http"]');
+    if (!a || a.host === location.host) return;
+    dl.push({ event: 'ir_al_banco', banco: a.textContent.trim().replace(/^Ir a la página de /, '').slice(0, 60), banco_dominio: a.hostname.replace(/^www\./, ''), seccion, pagado: /\bsponsored\b/.test(a.rel) ? 'si' : 'no' });
+  });
+  const usa = e => {
+    const c = e.target.closest('.calc'), t = e.target.closest('.orden-tabla');
+    if (c) { const n = (c.querySelector('h2,h3')?.textContent || 'calculadora').trim().slice(0, 60); una('c' + n, { event: 'usa_calculadora', calculadora: n, seccion }); }
+    else if (t && e.type === 'change') una(e.target.id, { event: 'usa_tabla', accion: e.target.id.startsWith('ot-') ? 'ordenar' : 'filtrar', seccion });
+  };
+  document.addEventListener('input', usa);
+  document.addEventListener('change', usa);
+}
+// aviso de cookies, solo para quien nos visita desde Europa (se sabe por la zona horaria del navegador). Aceptar prende las cookies
+// de medicion de Google; rechazar las deja apagadas. La eleccion se guarda en el navegador y se puede cambiar en /privacidad.
+{
+  const zona = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
+  const europa = /^Europe\//.test(zona) || ['Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Reykjavik', 'Atlantic/Faroe', 'Arctic/Longyearbyen', 'Asia/Nicosia', 'Asia/Famagusta', 'Africa/Ceuta'].includes(zona);
+  const lee = () => { try { return localStorage.getItem('cookies'); } catch (e) { return null; } };
+  const todo = v => ({ ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+  const elige = si => {
+    try { localStorage.setItem('cookies', si ? 'si' : 'no'); } catch (e) {}
+    window.dataLayer = window.dataLayer || [];
+    (function () { dataLayer.push(arguments); })('consent', 'update', todo(si ? 'granted' : 'denied'));
+    document.querySelector('.cookies')?.remove();
+  };
+  const muestra = () => {
+    if (document.querySelector('.cookies')) return;
+    const a = document.createElement('div');
+    a.className = 'cookies'; a.setAttribute('role', 'region'); a.setAttribute('aria-label', 'Cookies');
+    a.innerHTML = '<p>Usamos cookies de Google para contar las visitas. Tú decides si las aceptas. <a href="/privacidad">Privacidad</a></p><div><button type="button" class="boton" data-c="no">Rechazar</button><button type="button" class="boton" data-c="si">Aceptar</button></div>';
+    a.addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (b) elige(b.dataset.c === 'si'); });
+    document.body.append(a);
+  };
+  if (europa && !lee()) muestra();
+  document.addEventListener('click', e => { if (e.target.closest('[data-cookies]')) { e.preventDefault(); muestra(); } });
+}
