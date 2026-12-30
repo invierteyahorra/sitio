@@ -110,3 +110,9 @@
 .foto-autor { flex:none; width:120px; height:120px; border-radius:50%; object-fit:cover; background:var(--arena); }
 .foto-autor.ini { display:grid; place-items:center; background:var(--petroleo); color:#fff; font:600 40px var(--serif); }
 @media (max-width:600px) { .perfil { gap:16px; } .foto-autor { width:76px; height:76px; } .foto-autor.ini { font-size:26px; } }
+
+/* aviso de cookies (solo sale en Europa): abajo, sin tapar la lectura, con los dos botones iguales */
+.cookies { position:fixed; left:16px; right:16px; bottom:16px; z-index:60; max-width:720px; margin:0 auto; display:flex; gap:16px; align-items:center; justify-content:space-between; padding:16px 18px; background:var(--blanco); border:1px solid var(--linea); border-radius:14px; box-shadow:0 8px 30px rgba(10,55,68,.18); }
+.cookies p { margin:0; font:400 15px/1.45 var(--sans); color:var(--noche); } .cookies p a { color:var(--petroleo); }
+.cookies > div { display:flex; gap:10px; flex:none; } .cookies .boton { min-height:44px; padding:0 18px; font-size:15px; background:var(--petroleo); color:#fff; }
+@media (max-width:600px) { .cookies { flex-direction:column; align-items:stretch; left:10px; right:10px; bottom:10px; } .cookies > div > .boton { flex:1; } }

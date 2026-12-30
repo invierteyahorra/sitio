@@ -102,6 +102,7 @@ Se pone solo al armar. No hay que escribir nada de esto en cada página.
 - **La foto del autor:** guárdala cuadrada, de 480 x 480 o más, en la dirección que dice `foto` en `general/autores.json` (hoy `autores/alfredo-barandiaran.jpg`). Mientras no exista, salen sus iniciales.
 - **Enlaces a quien nos paga:** en la fila de una tabla que lleva la etiqueta "Nos paga", y en el botón de salida de una página cuya cabecera la lleva, el enlace sale con `rel="sponsored"`, como pide Google. El barrido falla si falta.
 - **Medición:** `general/general.js` le avisa a Google Tag Manager de tres cosas: `ir_al_banco` (clic en el botón de salida, con el nombre del banco), `usa_calculadora` y `usa_tabla`. No manda nada que la persona escriba.
+- **Aviso de cookies para Europa:** a quien nos visita desde Europa le sale un aviso con Aceptar y Rechazar (`general/general.js`), y hasta que acepte las cookies de medición de Google quedan apagadas (Consent Mode, en `general/armar.mjs`). En el resto del mundo no sale. La elección se cambia en `/privacidad`.
 - **Fechas en el mapa del sitio:** el inicio, `/guias` y las páginas de autor llevan la fecha de la página más reciente de las que muestran. Una página que no es artículo lleva la suya si dice "Actualizado el".
 
 ## Las tablas para comparar

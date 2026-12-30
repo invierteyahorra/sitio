@@ -210,7 +210,12 @@ function acelerar(html) {
 
 // Google Tag Manager: el contenedor de Leo, en todas las paginas. Es el codigo oficial de Google, sin cambios.
 const GTM = 'GTM-5J33Z3HB';
-const GTM_CABEZA = `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');</script>`;
+// Consentimiento (Consent Mode de Google): para quien nos visita desde Europa (Espacio Economico Europeo, Reino Unido y Suiza), las cookies
+// de medicion empiezan apagadas y solo se prenden si la persona acepta en el aviso (general/general.js). Google decide la region por la visita.
+// En el resto del mundo todo sigue igual. Va antes de Tag Manager para que lo lea al cargar.
+const EUROPA = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ');
+const CONSENTIMIENTO = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:${JSON.stringify(EUROPA)},wait_for_update:500});try{if(localStorage.getItem('cookies')==='si')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}catch(e){}`;
+const GTM_CABEZA = `<script>${CONSENTIMIENTO}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');</script>`;
 const GTM_CUERPO = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
 
 // El inicio se pone al dia solo con las tablas del autor: las cinco primeras filas de cada una y el APY mas alto de cada plazo.
