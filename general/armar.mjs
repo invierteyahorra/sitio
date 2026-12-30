@@ -232,7 +232,7 @@ const GTM = 'GTM-5J33Z3HB';
 // de medicion empiezan apagadas y solo se prenden si la persona acepta en el aviso (general/general.js). Google decide la region por la visita.
 // En el resto del mundo todo sigue igual. Va antes de Tag Manager para que lo lea al cargar.
 const EUROPA = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ');
-const CONSENTIMIENTO = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:${JSON.stringify(EUROPA)},wait_for_update:500});try{if(localStorage.getItem('cookies')==='si')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}catch(e){}`;
+const CONSENTIMIENTO = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:${JSON.stringify(EUROPA)},wait_for_update:500});try{if(localStorage.getItem('cookies')==='si')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}catch(e){}try{var q=location.search.match(/[?&]equipo=(si|no)\\b/);if(q)localStorage.setItem('equipo',q[1]);if(localStorage.getItem('equipo')==='si')dataLayer.push({traffic_type:'internal'});}catch(e){}`;
 const GTM_CABEZA = `<script>${CONSENTIMIENTO}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');</script>`;
 const GTM_CUERPO = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
 
@@ -309,7 +309,7 @@ function paginaDeAutor(html, url) {
   const suyos = escritos().filter(x => x.autor === nombre), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const lista = SECCIONES.map(([c, rotulo]) => { const l = suyos.filter(x => x.c === c).sort((x, y) => (x.url.split('/').length - y.url.split('/').length) || x.titulo.localeCompare(y.titulo, 'es'));
     return l.length ? `<h2 id="en-${c}">${rotulo}: ${l.length} ${l.length === 1 ? 'artículo' : 'artículos'}</h2><div class="filas">${l.map(x => `<a href="${x.url}">${esc(x.titulo)}${flechaLado}</a>`).join('')}</div>` : ''; }).join('');
-  const foto = fotoDe(a) ? `<img class="foto-autor" src="${fotoDe(a)}" width="320" height="320" alt="${nombre}">` : `<span class="foto-autor ini" aria-hidden="true">${a.iniciales || ''}</span>`;
+  const foto = fotoDe(a) ? `<img class="foto-autor" src="${fotoDe(a)}" width="320" height="320" alt="${nombre} sonríe a la cámara">` : `<span class="foto-autor ini" aria-hidden="true">${a.iniciales || ''}</span>`;
   return html.replace('<!--foto-->', foto).replace('<!--cuantos-->', String(suyos.length)).replace('<!--articulos-->', lista);
 }
 
