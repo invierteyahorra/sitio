@@ -151,3 +151,27 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') document.que
   document.addEventListener('input', usa);
   document.addEventListener('change', usa);
 }
+// aviso de cookies, solo para quien nos visita desde Europa (se sabe por la zona horaria del navegador). Aceptar prende las cookies
+// de medicion de Google; rechazar las deja apagadas. La eleccion se guarda en el navegador y se puede cambiar en /privacidad.
+{
+  const zona = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
+  const europa = /^Europe\//.test(zona) || ['Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Reykjavik', 'Atlantic/Faroe', 'Arctic/Longyearbyen', 'Asia/Nicosia', 'Asia/Famagusta', 'Africa/Ceuta'].includes(zona);
+  const lee = () => { try { return localStorage.getItem('cookies'); } catch (e) { return null; } };
+  const todo = v => ({ ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+  const elige = si => {
+    try { localStorage.setItem('cookies', si ? 'si' : 'no'); } catch (e) {}
+    window.dataLayer = window.dataLayer || [];
+    (function () { dataLayer.push(arguments); })('consent', 'update', todo(si ? 'granted' : 'denied'));
+    document.querySelector('.cookies')?.remove();
+  };
+  const muestra = () => {
+    if (document.querySelector('.cookies')) return;
+    const a = document.createElement('div');
+    a.className = 'cookies'; a.setAttribute('role', 'region'); a.setAttribute('aria-label', 'Cookies');
+    a.innerHTML = '<p>Usamos cookies de Google para contar las visitas. Tú decides si las aceptas. <a href="/privacidad">Privacidad</a></p><div><button type="button" class="boton" data-c="no">Rechazar</button><button type="button" class="boton" data-c="si">Aceptar</button></div>';
+    a.addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (b) elige(b.dataset.c === 'si'); });
+    document.body.append(a);
+  };
+  if (europa && !lee()) muestra();
+  document.addEventListener('click', e => { if (e.target.closest('[data-cookies]')) { e.preventDefault(); muestra(); } });
+}
