@@ -116,3 +116,158 @@
 .cookies p { margin:0; font:400 15px/1.45 var(--sans); color:var(--noche); } .cookies p a { color:var(--petroleo); }
 .cookies > div { display:flex; gap:10px; flex:none; } .cookies .boton { min-height:44px; padding:0 18px; font-size:15px; background:var(--petroleo); color:#fff; }
 @media (max-width:600px) { .cookies { flex-direction:column; align-items:stretch; left:10px; right:10px; bottom:10px; } .cookies > div > .boton { flex:1; } }
+
+/* ============ La plantilla de los articulos (Leo, 2026-12-30). Las secciones las arma general/armar.mjs. ============
+   El criterio: lo que se consulta va en caja (hoja sobre franja arena suave); lo que se lee va sobre el papel.
+   Nunca una caja dentro de otra: adentro de una hoja las piezas pierden el borde y se separan con rayas finas. Sin sombras. */
+.art { overflow-x:clip; }
+.sec { --f:var(--papel); position:relative; isolation:isolate; padding:52px 0 56px; scroll-margin-top:90px; }
+/* la franja va de lado a lado de la pantalla, aunque la seccion viva en la columna del texto */
+.sec::after { content:""; position:absolute; z-index:-1; top:0; bottom:0; left:-100vmax; right:-100vmax; background:var(--f); }
+.sec:has(.dato[open]) { z-index:2; }
+.art .sec h2 { margin:0 0 18px; max-width:none; font-size:30px; }
+.art h2[data-n]::before { content:attr(data-n); display:block; margin-bottom:10px; font:600 13px/1 var(--sans); letter-spacing:.08em; color:var(--petroleo); }
+.con-riel > .texto > .bts { margin-bottom:44px; }
+/* dos anchos y nada mas: lectura (70 letras) y bloque (todo el ancho de la columna) */
+.art .ficha-t,.art .faq details,.art .plegar,.art .filas,.art .autor { max-width:none; }
+.art .sec .autor { margin-top:28px; }
+/* "Lo mas importante": la caja que se lee primero, en tinte suave */
+.clave.resumen > div { background:#fff; border-color:var(--linea); }
+.clave.resumen > div:first-child { background:var(--f-tinte); border-color:transparent; }
+.clave.resumen > div:first-child p { font-size:18px; line-height:1.5; max-width:none; }
+/* "Valoracion:": la voz del autor */
+.art p.valor { border-left:3px solid var(--turquesa); padding:2px 0 2px 16px; margin-top:16px; } .art p.valor > strong:first-child { font-weight:600; }
+/* a favor y en contra: marca en vez de punto. Sin verde ni rojo */
+.clave.pareja ul { list-style:none; padding-left:0; }
+.clave.pareja li { position:relative; padding-left:30px; margin-top:10px; }
+.clave.pareja li::before { content:""; position:absolute; left:0; top:3px; width:20px; height:20px; border-radius:50%; background:var(--petroleo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.3l2.700 2.700L14 7.500'/%3E%3C/svg%3E") center/20px no-repeat; }
+.clave.pareja .no li::before { background-color:transparent; box-shadow:inset 0 0 0 1.5px var(--gris); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%2352666C' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6.500 10h7'/%3E%3C/svg%3E"); }
+/* el fondo segun la clase de seccion: arena suave detras de lo que se consulta, papel detras de lo que se lee */
+.sec:is([data-modo=caja],[data-modo=tabla]) { --f:var(--f-arena); }
+.sec[data-modo=caja] { padding:10px 0; }
+.texto > :not([data-modo=caja]) + .sec[data-modo=caja],.texto > .sec[data-modo=caja]:first-child { padding-top:56px; }
+.sec[data-modo=caja]:has(+ :not([data-modo=caja])),.sec[data-modo=caja]:last-child { padding-bottom:60px; }
+.sec[data-modo=caja] + .sec[data-modo=tabla] { padding-top:4px; }
+.sec[data-modo=lee] + .sec[data-modo=lee] { border-top:1px solid var(--linea); }
+.sec[data-modo=lee] .calc { background:#fff; }
+/* el cierre (listas plegadas, fuentes): sobre el fondo, sin caja y sin numero */
+.sec[data-modo=cierre] { padding:32px 0 4px; } .art .sec[data-modo=cierre] h2::before { content:none; } .art .sec[data-modo=cierre] h2 { font-size:25px; margin-bottom:12px; }
+/* la caja */
+.sec[data-modo=caja] .hoja { --raya:var(--linea); background:var(--papel); border:1px solid var(--linea); border-radius:20px; padding:38px 44px 44px; }
+.sec[data-modo=caja] .hoja .clave { gap:0; margin-top:10px; }
+.sec[data-modo=caja] .hoja .clave > div { border:0; border-radius:0; background:none; padding:4px 44px 4px 0; }
+.sec[data-modo=caja] .hoja .clave > div + div { padding:4px 0 4px 44px; border-left:1px solid var(--raya); }
+.sec[data-modo=caja] .hoja .ficha-t { background:none; border:0; border-radius:0; margin-top:0; overflow:visible; }
+.sec[data-modo=caja] .hoja > .sec-c > .calc { background:none; border:0; border-radius:0; padding:0; max-width:none; margin-top:0; }
+.sec[data-modo=caja] .hoja > .sec-c > * + .calc { margin-top:26px; }
+.sec[data-modo=caja] .hoja .faq details:first-child { border-top:0; } .sec[data-modo=caja] .hoja .faq details:last-child { border-bottom:0; }
+.sec[data-modo=caja] .hoja .faq summary { padding-top:14px; padding-bottom:14px; }
+/* opinion: la unica caja oscura, el veredicto */
+.sec[data-tipo=opinion] .hoja { --raya:#ffffff3d; background:linear-gradient(170deg,#0D3D4B,var(--noche) 60%); border-color:transparent; color:#fff; }
+.art .sec[data-tipo=opinion] h2::before { color:var(--suave); }
+.sec[data-tipo=opinion] .nota { color:var(--tinte); } .sec[data-tipo=opinion] a:not(.boton) { color:#fff; } .sec[data-tipo=opinion] :focus-visible { outline-color:var(--turquesa); }
+.sec[data-tipo=opinion] .clave.pareja li::before { background-color:var(--suave); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%230A3744' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.3l2.700 2.700L14 7.500'/%3E%3C/svg%3E"); }
+.sec[data-tipo=opinion] .clave.pareja .no li::before { background-color:transparent; box-shadow:inset 0 0 0 1.5px var(--tinte); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23D9F1F3' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6.500 10h7'/%3E%3C/svg%3E"); }
+/* A favor y en contra (Leo, 2026-12-30): dos columnas sin raya vertical, a 48 px; el titulo de cada una pequeno y en mayusculas;
+   cada punto es una fila con raya fina solo entre los puntos, nunca sobre el primero. El bloque arranca 30 px debajo de lo que tenga arriba. En celular, una debajo de la otra a 26 px. */
+.sec[data-modo=caja] .hoja .clave.pareja { gap:0 48px; margin-top:30px; }
+.sec[data-modo=caja] .hoja .clave.pareja > div:nth-child(n) { padding:0; border-left:0; }
+.clave.pareja strong.t { font:600 13px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; color:var(--gris); margin-bottom:12px; }
+.sec[data-tipo=opinion] .clave.pareja strong.t { color:var(--tinte); }
+.clave.pareja li { margin:0; padding:13px 0 13px 30px; border-top:1px solid var(--raya,var(--linea)); }
+.clave.pareja li::before { top:16px; }
+.clave.pareja li:first-child { border-top:0; padding-top:2px; } .clave.pareja li:first-child::before { top:5px; }
+.sec[data-tipo=opinion] .clave.pareja li { border-top-color:#ffffff33; }
+@media (max-width:760px) { .sec[data-modo=caja] .hoja .clave.pareja > div + div:nth-child(n) { margin-top:26px; padding-top:0; border-top:0; } }
+.sec[data-tipo=opinion] h3 { margin-top:34px; padding-top:28px; border-top:1px solid var(--raya); }
+@media (min-width:761px) {
+  /* condiciones: una sola columna a lo ancho, el nombre a la izquierda y el dato a la derecha */
+  .hoja .ficha-t,.hoja .ficha-t tbody { display:block; }
+  .hoja .ficha-t tr { display:grid; grid-template-columns:34% minmax(0,1fr); column-gap:16px; border-top:1px solid var(--raya); }
+  .hoja .ficha-t th,.hoja .ficha-t td { display:block; width:auto; border:0; padding:13px 0; }
+  /* la fila del banco de esta pagina, en la tabla para comparar: tinte suave y una raya petroleo a la izquierda */
+  .comparar tr.esta td:first-child { box-shadow:inset 4px 0 0 var(--petroleo); }
+}
+.comparar tr.esta td { background:var(--f-tinte); } @media (min-width:761px) { .comparar tr.esta td.activa { background:var(--tinte); } }
+@media (min-width:1000px) {
+  /* los subtitulos, lado a lado */
+  .subs { display:grid; grid-template-columns:1fr 1fr; gap:8px 48px; margin-top:28px; }
+  .subs .sub-b { min-width:0; padding-bottom:20px; } .art .subs .sub-b > h3 { margin-top:0; padding-top:20px; border-top:2px solid var(--noche); font-size:22px; }
+  .sec[data-tipo=opinion] .subs .sub-b > h3 { border-top-color:var(--raya); }
+  /* preguntas: el titulo a un lado y la lista al otro */
+  .sec[data-tipo=faq] .hoja { display:grid; grid-template-columns:250px minmax(0,1fr); column-gap:56px; align-items:start; }
+  .sec[data-tipo=faq] .sec-c > :first-child { margin-top:0; }
+  /* calculadora en dos lados: las preguntas a la izquierda, la respuesta a la derecha en un panel tinte suave */
+  .art .sec[data-tipo=calc] .calc > h3 { font:600 20px/1.3 var(--sans); color:var(--gris); margin:0; }
+  .sec[data-tipo=calc] .calc { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); column-gap:40px; align-items:stretch; }
+  .sec[data-tipo=calc] .calc > :not(.campos,.res) { grid-column:1/-1; } .sec[data-tipo=calc] .calc > .nota { margin-top:16px; }
+  .sec[data-tipo=calc] .calc .campos { grid-template-columns:1fr; gap:16px; margin:20px 0 0; }
+  /* con una o dos preguntas, los campos van juntos arriba */
+  .sec[data-tipo=calc] .calc .campos:not(:has(.campo:nth-child(3))) { align-content:start; gap:22px; }
+  .sec[data-tipo=calc] .calc .res { position:relative; display:flex; flex-direction:column; justify-content:flex-start; border:0; margin-top:20px; padding:28px 30px; background:var(--f-tinte); border-radius:16px; }
+  .sec[data-tipo=calc] .calc .res output { font-size:56px; }
+  .sec[data-tipo=calc] .calc .barra { height:18px; border-radius:9px; margin:22px 0 12px; }
+}
+@media (max-width:999px) {
+  .sec { padding:40px 0 44px; } .art .sec h2 { font-size:25px; }
+  .sec[data-modo=caja] .hoja { padding:26px 18px 28px; border-radius:16px; }
+}
+@media (max-width:760px) {
+  .sec[data-modo=caja] .hoja .clave > div,.sec[data-modo=caja] .hoja .clave > div + div { padding:0; border-left:0; }
+  .sec[data-modo=caja] .hoja .clave > div + div { margin-top:22px; padding-top:22px; border-top:1px solid var(--raya); }
+  .hoja .ficha-t th,.hoja .ficha-t td { padding-left:0; padding-right:0; }
+  .comparar tr.esta { background:var(--f-tinte); border-color:var(--petroleo); } .comparar tr.esta td { background:none; }
+}
+@media print { .sec::after { display:none; } .sec[data-tipo=opinion] .hoja { background:none; color:inherit; } }
+/* "En esta pagina" arranca con aire: a 40 px de la caja de arriba. Al bajar se fija donde siempre (104 px). */
+@media (min-width:1280px) { .riel { margin-top:40px; } }
+
+/* Las graficas del resultado de una calculadora. Lo tuyo en petroleo, lo demas en turquesa, puntas redondas y cada valor con su numero,
+   siempre en tinta de texto. Sin rojo ni verde. El armador deja el lugar hecho (.g-tabs y .graf) y general/general.js las dibuja. */
+.graf { margin-top:22px; min-height:176px; }
+.calc .res:has(.graf) :is(.barra,.ley) { display:none; }
+.graf > div { display:none; } .graf[data-v=g1] .g1,.graf[data-v=g2] .g2,.graf[data-v=g3] .g3 { display:grid; }
+.g1 { gap:16px; }
+.g1 .fila { display:grid; grid-template-columns:1fr auto; gap:6px 12px; align-items:baseline; }
+.g1 .fila span { font-size:14.5px; color:var(--gris); } .g1 .fila small { font-size:13px; white-space:nowrap; } .g1 .fila b { font-size:17px; font-weight:600; }
+.g1 .fila i { grid-column:1/-1; height:12px; border-radius:999px; background:var(--turquesa); }
+.g1 .fila.tu span { color:var(--noche); font-weight:600; } .g1 .fila.tu small { font-weight:400; color:var(--gris); } .g1 .fila.tu i { background:var(--petroleo); }
+.g2 { grid-auto-flow:column; grid-auto-columns:1fr; height:196px; gap:16px; padding:0 8px; border-bottom:2px solid var(--noche); align-items:stretch; }
+.graf[data-v=g2] { padding-bottom:30px; }
+.g2 .col { all:unset; box-sizing:border-box; cursor:pointer; display:grid; grid-template-rows:auto auto; align-content:end; justify-items:center; position:relative; height:100%; min-height:0; min-width:0; }
+.g2 .col b { font-size:14.5px; font-weight:500; color:var(--gris); padding-bottom:6px; white-space:nowrap; }
+.g2 .col i { width:100%; height:calc(var(--alto) * 138px); border-radius:9px 9px 0 0; background:var(--suave); transition:background .15s; }
+.g2 .col span { position:absolute; top:100%; margin-top:9px; font-size:13.5px; color:var(--gris); white-space:nowrap; }
+.g2 .col:hover i { background:var(--turquesa); } .g2 .col.tu i { background:var(--petroleo); }
+.g2 .col.tu b { font-size:17px; font-weight:600; color:var(--noche); } .g2 .col.tu span { color:var(--noche); font-weight:600; }
+.g2 .col:focus-visible { outline:2px solid var(--petroleo); outline-offset:3px; border-radius:6px; }
+.g3 { grid-template-columns:140px 1fr; gap:24px; align-items:center; } .g3 svg { width:140px; height:140px; }
+.g3 dl { margin:0; display:grid; gap:8px; } .g3 dl div { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+.g3 dt { font-size:14.5px; color:var(--gris); } .g3 dd { margin:0; font-size:17px; font-weight:600; }
+.g3 dt i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:8px; } .g3 i.p { background:var(--petroleo); } .g3 i.t { background:var(--turquesa); }
+.g3 .tot { border-top:1px solid var(--linea); padding-top:8px; } .g3 .tot dt { color:var(--noche); font-weight:600; }
+.g1 .fila.txt { display:block; } .g1 .fila.txt span { display:block; margin-bottom:3px; } .g1 .fila.txt b { display:block; font-size:15px; font-weight:500; line-height:1.4; }
+.g1 .fila.txt + .fila.txt { margin-top:14px; padding-top:14px; border-top:1px solid var(--linea); }
+.g1 .fila b { text-align:right; } .g1 .fila.txt b { text-align:left; }
+#graf-amigos { min-height:0; } #graf-amigos:empty { display:none; } .calc .res output.txt,.sec[data-tipo=calc] .calc .res output.txt { font-size:30px; line-height:1.15; }
+.g-linea { display:flex; justify-content:space-between; gap:12px; margin:16px 0 0; padding-top:12px; border-top:1px solid var(--linea); font:500 14px/1.3 var(--sans); color:var(--gris); } .g-linea b { font-size:17px; color:var(--noche); }
+@media (max-width:480px) { .g3 { grid-template-columns:110px 1fr; gap:16px; } .g3 svg { width:110px; height:110px; } }
+/* El selector de graficas. La pestana sirve a la grafica y nunca le quita alto. En celular (y donde no hay panel de color):
+   las palabras con raya turquesa, en su propia fila, encima de la etiqueta de la cifra. */
+.g-tabs { display:flex; align-items:stretch; justify-content:flex-end; gap:14px; height:30px; margin:0 0 8px; }
+.g-tabs button { all:unset; box-sizing:border-box; cursor:pointer; position:relative; display:grid; place-items:center; padding:0 1px; border-bottom:2px solid transparent; font:500 13px/1 var(--sans); color:var(--gris); white-space:nowrap; transition:color .15s; }
+.g-tabs button:hover { color:var(--noche); } .g-tabs button[aria-selected=true] { color:var(--noche); font-weight:600; border-bottom-color:var(--turquesa); }
+.g-tabs button:focus-visible { outline:2px solid var(--petroleo); outline-offset:2px; }
+@media (min-width:1000px) {
+  /* en computador, en la calculadora de dos lados: pestana tipo Chrome, de 28 px, por fuera del panel, arriba a la derecha.
+     Solo la activa tiene forma y el color del panel; las otras son la palabra. */
+  .sec[data-tipo=calc] .g-tabs { position:absolute; bottom:100%; right:16px; height:28px; gap:0; margin:0; }
+  .sec[data-tipo=calc] .g-tabs button { padding:0 13px; border:0; border-radius:10px 10px 0 0; }
+  .sec[data-tipo=calc] .g-tabs button[aria-selected=true] { background:var(--f-tinte); }
+  .sec[data-tipo=calc] .g-tabs button[aria-selected=true]::before,.sec[data-tipo=calc] .g-tabs button[aria-selected=true]::after { content:""; position:absolute; bottom:0; width:10px; height:10px; }
+  .sec[data-tipo=calc] .g-tabs button[aria-selected=true]::before { left:-10px; background:radial-gradient(circle at 0 0,transparent 9.5px,var(--f-tinte) 10px); }
+  .sec[data-tipo=calc] .g-tabs button[aria-selected=true]::after { right:-10px; background:radial-gradient(circle at 100% 0,transparent 9.5px,var(--f-tinte) 10px); }
+  .sec[data-tipo=calc] .g-tabs button:not([aria-selected=true]) + button:not([aria-selected=true])::before { content:""; position:absolute; left:0; top:8px; bottom:8px; width:1px; background:var(--linea); }
+  .sec[data-tipo=calc] .g-tabs button:focus-visible { outline-offset:-3px; }
+}
+@media (prefers-reduced-motion:reduce) { .g2 .col i,.g-tabs button { transition:none; } }
