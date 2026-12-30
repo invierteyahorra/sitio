@@ -369,31 +369,31 @@
  },
  "/curso-de-inversion": {
   "palabras": "Curso de ahorro e inversión",
-  "dibujo": "guia-libro"
+  "dibujo": "inversiones-planta"
  },
  "/curso-de-inversion/bond-funds-de-corto-plazo": {
   "palabras": "Bond funds de corto plazo",
-  "dibujo": "cd-plazo-corto"
+  "dibujo": "curso-bond-funds"
  },
  "/curso-de-inversion/bonos": {
   "palabras": "Bonos",
-  "dibujo": "cd-certificado"
+  "dibujo": "curso-bonos"
  },
  "/curso-de-inversion/bonos-a-largo-plazo": {
   "palabras": "Bonos a 20 y 30 años",
-  "dibujo": "cd-plazo-largo"
+  "dibujo": "curso-bono-largo-plazo"
  },
  "/curso-de-inversion/como-se-calculan-los-intereses": {
   "palabras": "Cómo se calculan los intereses",
-  "dibujo": "guia-calculadora"
+  "dibujo": "guia-apy"
  },
  "/curso-de-inversion/cuando-sube-o-baja-la-fed": {
   "palabras": "La Fed y las tasas",
-  "dibujo": "ahorro-alto-rendimiento"
+  "dibujo": "curso-fed"
  },
  "/curso-de-inversion/curva-de-rendimientos": {
   "palabras": "La curva de rendimientos",
-  "dibujo": "guia-escalera"
+  "dibujo": "curso-curva"
  },
  "/curso-de-inversion/fdic-ncua-sipc": {
   "palabras": "FDIC, NCUA y SIPC",
@@ -401,11 +401,11 @@
  },
  "/curso-de-inversion/inflacion": {
   "palabras": "La inflación",
-  "dibujo": "guia-billetes"
+  "dibujo": "curso-inflacion"
  },
  "/curso-de-inversion/instrumentos-de-inversion": {
   "palabras": "Instrumentos de inversión",
-  "dibujo": "inversiones-torta"
+  "dibujo": "curso-mapa"
  },
  "/curso-de-inversion/interes-compuesto": {
   "palabras": "El interés compuesto",
@@ -413,7 +413,7 @@
  },
  "/curso-de-inversion/money-market-funds": {
   "palabras": "Money market funds",
-  "dibujo": "ahorro-monedas"
+  "dibujo": "curso-money-market"
  },
  "/curso-de-inversion/por-que-invertir": {
   "palabras": "¿Por qué invertir?",
@@ -421,7 +421,7 @@
  },
  "/curso-de-inversion/que-mirar-antes-de-comprar-un-bono": {
   "palabras": "Antes de comprar un bono",
-  "dibujo": "guia-comparar"
+  "dibujo": "curso-bonos"
  },
  "/curso-de-inversion/taxes-de-los-intereses": {
   "palabras": "Taxes de los intereses",
@@ -429,11 +429,11 @@
  },
  "/curso-de-inversion/tips-e-i-bonds": {
   "palabras": "TIPS e I bonds",
-  "dibujo": "cd-candado"
+  "dibujo": "curso-tips"
  },
  "/curso-de-inversion/treasury-bills": {
   "palabras": "Treasury bills",
-  "dibujo": "cd-calendario"
+  "dibujo": "curso-treasury-bills"
  },
  "/curso-de-inversion/401k": {
   "palabras": "El 401(k)",
@@ -441,7 +441,7 @@
  },
  "/curso-de-inversion/acciones": {
   "palabras": "Acciones",
-  "dibujo": "inversiones-planta"
+  "dibujo": "curso-acciones"
  },
  "/curso-de-inversion/acciones-individuales-en-tu-cartera": {
   "palabras": "Acciones individuales",
@@ -489,7 +489,7 @@
  },
  "/curso-de-inversion/gestion-activa-o-pasiva": {
   "palabras": "Gestión activa o pasiva",
-  "dibujo": "guia-balanza"
+  "dibujo": "curso-indice"
  },
  "/curso-de-inversion/hsa-y-529": {
   "palabras": "HSA y plan 529",
@@ -501,7 +501,7 @@
  },
  "/curso-de-inversion/invertir-fuera-de-estados-unidos": {
   "palabras": "Invertir fuera de Estados Unidos",
-  "dibujo": "inversiones-torta"
+  "dibujo": "curso-mundo"
  },
  "/curso-de-inversion/ira-y-roth-ira": {
   "palabras": "IRA y Roth IRA",
@@ -577,7 +577,7 @@
  },
  "/curso-de-inversion/sp-500-y-los-indices": {
   "palabras": "El S&P 500 y los índices",
-  "dibujo": "guia-escalera"
+  "dibujo": "curso-indice"
  },
  "/curso-de-inversion/taxes-de-las-inversiones": {
   "palabras": "Taxes de las inversiones",
