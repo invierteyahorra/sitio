@@ -1,0 +1,37 @@
+{
+  "banco": "U.S. Bank",
+  "¿Acepta ITIN?": "Sí",
+  "cuentas": {
+    "/cuentas-de-ahorro/us-bank": {
+      "nombre": "U.S. Bank",
+      "detalle": "Bank Smartly Savings · Banco con sucursales · FDIC",
+      "APY": "0.05%",
+      "Cargo mensual": "$5, o $0 con condiciones",
+      "Para abrir": "$25",
+      "Qué te piden": "Nada",
+      "Ganas en 1 año con $10,000": "$5"
+    },
+    "/certificados-de-deposito/us-bank": {
+      "nombre": "U.S. Bank",
+      "detalle": "Bank Smartly CD · FDIC",
+      "APY a 6 meses": "3.25%",
+      "Ganas con $10,000": {
+        "APY a 6 meses": "$161",
+        "APY a 12 meses": "$375"
+      },
+      "Mínimo para abrir": "$1,000",
+      "APY a 12 meses": "3.75%",
+      "APY a 5 años": {
+        "nota": "No tiene"
+      }
+    },
+    "/cuentas-de-cheques/us-bank": {
+      "nombre": "U.S. Bank",
+      "detalle": "Bank Smartly Checking · Banco con sucursales",
+      "Cargo mensual": "$12",
+      "Cómo evitarlo": "$1,500 al mes por direct deposit, o $1,500 de saldo promedio. No lo cobra los dos primeros meses",
+      "Para abrir": "$25",
+      "Sobregiro": "$36 por sobregiro, máximo 3 al día. Sin cargo si te pasas por $50 o menos, o si vuelves a $0 antes de las 11 de la noche, hora del Este"
+    }
+  }
+}

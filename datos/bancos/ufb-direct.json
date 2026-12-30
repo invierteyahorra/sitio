@@ -1,0 +1,18 @@
+{
+  "banco": "UFB Direct",
+  "¿Acepta ITIN?": {
+    "dice": "No lo dice",
+    "aviso": "El banco no publica este dato en su página. No quiere decir que no lo acepte: pregunta al banco antes de abrir."
+  },
+  "cuentas": {
+    "/cuentas-de-ahorro/ufb-direct": {
+      "nombre": "UFB Direct",
+      "detalle": "Portfolio Savings · Banco por internet · FDIC",
+      "APY": "3.26%",
+      "Cargo mensual": "$0",
+      "Para abrir": "$0",
+      "Qué te piden": "Nada",
+      "Ganas en 1 año con $10,000": "$326"
+    }
+  }
+}

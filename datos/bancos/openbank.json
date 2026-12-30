@@ -1,0 +1,15 @@
+{
+  "banco": "Openbank",
+  "¿Acepta ITIN?": "Poco probable",
+  "cuentas": {
+    "/cuentas-de-ahorro/openbank": {
+      "nombre": "Openbank",
+      "detalle": "High Yield Savings · Banco por internet · FDIC",
+      "APY": "4.00%",
+      "Cargo mensual": "$0",
+      "Para abrir": "$500",
+      "Qué te piden": "$500 para abrir",
+      "Ganas en 1 año con $10,000": "$400"
+    }
+  }
+}

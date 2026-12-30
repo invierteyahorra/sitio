@@ -1,0 +1,23 @@
+{
+  "banco": "Navy Federal Credit Union",
+  "¿Acepta ITIN?": "Poco probable",
+  "codigo amigo": {
+    "banco": "Navy Federal",
+    "bono": "Sin bono",
+    "quien invita gana": "$100 por cada nuevo miembro, hasta 5",
+    "quien abre gana": "No se indica bono para quien entra",
+    "que pide": "Qué pide: es el Senior Enlisted Reward Program: solo vale para invitar a suboficiales superiores (Senior NCO), que al hacerse miembros deben dar el nombre y el Access Number de quien los invita. Cómo se comparte: nombre y Access Number del miembro.",
+    "enlace": "https://www.navyfederal.org/srenlisted/",
+    "codigos": []
+  },
+  "cuentas": {
+    "/cuentas-de-cheques/navy-federal": {
+      "nombre": "Navy Federal Credit Union",
+      "detalle": "Free Easy Checking · Credit union",
+      "Cargo mensual": "$0",
+      "Cómo evitarlo": "No hace falta",
+      "Para abrir": "No lo dice",
+      "Sobregiro": "No lo dice en la página que leímos"
+    }
+  }
+}

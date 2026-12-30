@@ -1,0 +1,17 @@
+{
+  "banco": "Fifth Third Bank",
+  "¿Acepta ITIN?": {
+    "dice": "No lo dice",
+    "aviso": "El banco no publica este dato en su página. No quiere decir que no lo acepte: pregunta al banco antes de abrir."
+  },
+  "cuentas": {
+    "/cuentas-de-cheques/fifth-third": {
+      "nombre": "Fifth Third Bank",
+      "detalle": "Momentum Checking · Banco con sucursales",
+      "Cargo mensual": "$0",
+      "Cómo evitarlo": "No hace falta",
+      "Para abrir": "$0",
+      "Sobregiro": "$35 por sobregiro, máximo 3 al día. Te da hasta la medianoche del siguiente día hábil para volver a $0 y no pagarlo"
+    }
+  }
+}

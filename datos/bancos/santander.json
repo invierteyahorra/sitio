@@ -1,0 +1,14 @@
+{
+  "banco": "Santander Bank",
+  "¿Acepta ITIN?": "Sí",
+  "cuentas": {
+    "/cuentas-de-cheques/santander": {
+      "nombre": "Santander Bank",
+      "detalle": "Simply Right Checking · Banco con sucursales",
+      "Cargo mensual": "$10",
+      "Cómo evitarlo": "Un movimiento al mes: un depósito, un retiro, una transferencia o un pago. O que un dueño tenga menos de 26 años",
+      "Para abrir": "$25",
+      "Sobregiro": "$15 por pago. Sin cargo si te pasas por $100 o menos"
+    }
+  }
+}
