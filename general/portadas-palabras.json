@@ -1,0 +1,418 @@
+{
+ "/certificados-de-deposito": {
+  "palabras": "Mejores CDs",
+  "dibujo": "cd-calendario"
+ },
+ "/certificados-de-deposito/a-5-anos": {
+  "palabras": "CDs a 5 años",
+  "dibujo": "cd-plazo-largo"
+ },
+ "/certificados-de-deposito/a-6-meses": {
+  "palabras": "CDs a 6 meses",
+  "dibujo": "cd-plazo-corto"
+ },
+ "/certificados-de-deposito/alliant": {
+  "palabras": "CD de Alliant",
+  "dibujo": "cd-caja-fuerte"
+ },
+ "/certificados-de-deposito/ally": {
+  "palabras": "CD de Ally",
+  "dibujo": "cd-candado"
+ },
+ "/certificados-de-deposito/american-express": {
+  "palabras": "CD de American Express",
+  "dibujo": "cd-certificado"
+ },
+ "/certificados-de-deposito/bank-of-america": {
+  "palabras": "CD de Bank of America",
+  "dibujo": "cd-reloj-de-arena"
+ },
+ "/certificados-de-deposito/barclays": {
+  "palabras": "CD de Barclays",
+  "dibujo": "cd-calendario"
+ },
+ "/certificados-de-deposito/bread-savings": {
+  "palabras": "CD de Bread Savings",
+  "dibujo": "cd-caja-fuerte"
+ },
+ "/certificados-de-deposito/capital-one": {
+  "palabras": "CD de Capital One",
+  "dibujo": "cd-candado"
+ },
+ "/certificados-de-deposito/chase": {
+  "palabras": "CD de Chase",
+  "dibujo": "cd-certificado"
+ },
+ "/certificados-de-deposito/citi": {
+  "palabras": "CD de Citi",
+  "dibujo": "cd-reloj-de-arena"
+ },
+ "/certificados-de-deposito/citizens-access": {
+  "palabras": "CD de Citizens Access",
+  "dibujo": "cd-calendario"
+ },
+ "/certificados-de-deposito/everbank": {
+  "palabras": "CD de EverBank",
+  "dibujo": "cd-caja-fuerte"
+ },
+ "/certificados-de-deposito/happen-bank": {
+  "palabras": "CD de Happen Bank",
+  "dibujo": "cd-candado"
+ },
+ "/certificados-de-deposito/marcus": {
+  "palabras": "CD de Marcus",
+  "dibujo": "cd-certificado"
+ },
+ "/certificados-de-deposito/penfed": {
+  "palabras": "CD de PenFed",
+  "dibujo": "cd-reloj-de-arena"
+ },
+ "/certificados-de-deposito/pnc": {
+  "palabras": "CD de PNC",
+  "dibujo": "cd-calendario"
+ },
+ "/certificados-de-deposito/popular-direct": {
+  "palabras": "CD de Popular Direct",
+  "dibujo": "cd-caja-fuerte"
+ },
+ "/certificados-de-deposito/sin-deposito-minimo": {
+  "palabras": "CDs sin depósito mínimo",
+  "dibujo": "cd-sin-minimo"
+ },
+ "/certificados-de-deposito/td-bank": {
+  "palabras": "CD de TD Bank",
+  "dibujo": "cd-candado"
+ },
+ "/certificados-de-deposito/truist": {
+  "palabras": "CD de Truist",
+  "dibujo": "cd-certificado"
+ },
+ "/certificados-de-deposito/us-bank": {
+  "palabras": "CD de U.S. Bank",
+  "dibujo": "cd-reloj-de-arena"
+ },
+ "/certificados-de-deposito/vio-bank": {
+  "palabras": "CD de Vio Bank",
+  "dibujo": "cd-calendario"
+ },
+ "/certificados-de-deposito/wells-fargo": {
+  "palabras": "CD de Wells Fargo",
+  "dibujo": "cd-caja-fuerte"
+ },
+ "/cuentas-de-ahorro": {
+  "palabras": "Mejores cuentas de ahorro",
+  "dibujo": "ahorro-monedas"
+ },
+ "/cuentas-de-ahorro/alliant": {
+  "palabras": "Alliant: cuenta de ahorro",
+  "dibujo": "ahorro-frasco"
+ },
+ "/cuentas-de-ahorro/ally": {
+  "palabras": "Ally: cuenta de ahorro",
+  "dibujo": "ahorro-alcancia"
+ },
+ "/cuentas-de-ahorro/american-express": {
+  "palabras": "American Express: cuenta de ahorro",
+  "dibujo": "ahorro-cofre"
+ },
+ "/cuentas-de-ahorro/axos-bank": {
+  "palabras": "Axos Bank: cuenta de ahorro",
+  "dibujo": "ahorro-libreta"
+ },
+ "/cuentas-de-ahorro/bank-of-america": {
+  "palabras": "Bank of America: cuenta de ahorro",
+  "dibujo": "ahorro-monedas"
+ },
+ "/cuentas-de-ahorro/barclays": {
+  "palabras": "Barclays: cuenta de ahorro",
+  "dibujo": "ahorro-frasco"
+ },
+ "/cuentas-de-ahorro/bask-bank": {
+  "palabras": "Bask Bank: cuenta de ahorro",
+  "dibujo": "ahorro-alcancia"
+ },
+ "/cuentas-de-ahorro/bread-savings": {
+  "palabras": "Bread Savings: cuenta de ahorro",
+  "dibujo": "ahorro-cofre"
+ },
+ "/cuentas-de-ahorro/capital-one": {
+  "palabras": "Capital One: cuenta de ahorro",
+  "dibujo": "ahorro-libreta"
+ },
+ "/cuentas-de-ahorro/chase": {
+  "palabras": "Chase: cuenta de ahorro",
+  "dibujo": "ahorro-monedas"
+ },
+ "/cuentas-de-ahorro/cit-bank": {
+  "palabras": "CIT Bank: cuenta de ahorro",
+  "dibujo": "ahorro-frasco"
+ },
+ "/cuentas-de-ahorro/citi": {
+  "palabras": "Citi: cuenta de ahorro",
+  "dibujo": "ahorro-alcancia"
+ },
+ "/cuentas-de-ahorro/citizens-access": {
+  "palabras": "Citizens Access: cuenta de ahorro",
+  "dibujo": "ahorro-cofre"
+ },
+ "/cuentas-de-ahorro/con-promocion": {
+  "palabras": "Ahorro con promoción",
+  "dibujo": "ahorro-con-promocion"
+ },
+ "/cuentas-de-ahorro/everbank": {
+  "palabras": "EverBank: cuenta de ahorro",
+  "dibujo": "ahorro-libreta"
+ },
+ "/cuentas-de-ahorro/happen-bank": {
+  "palabras": "Happen Bank: cuenta de ahorro",
+  "dibujo": "ahorro-monedas"
+ },
+ "/cuentas-de-ahorro/marcus": {
+  "palabras": "Marcus: cuenta de ahorro",
+  "dibujo": "ahorro-frasco"
+ },
+ "/cuentas-de-ahorro/openbank": {
+  "palabras": "Openbank: cuenta de ahorro",
+  "dibujo": "ahorro-alcancia"
+ },
+ "/cuentas-de-ahorro/penfed": {
+  "palabras": "PenFed: cuenta de ahorro",
+  "dibujo": "ahorro-cofre"
+ },
+ "/cuentas-de-ahorro/pnc": {
+  "palabras": "PNC: cuenta de ahorro",
+  "dibujo": "ahorro-libreta"
+ },
+ "/cuentas-de-ahorro/popular-direct": {
+  "palabras": "Popular Direct: cuenta de ahorro",
+  "dibujo": "ahorro-monedas"
+ },
+ "/cuentas-de-ahorro/sin-condiciones": {
+  "palabras": "Ahorro sin condiciones",
+  "dibujo": "ahorro-sin-condiciones"
+ },
+ "/cuentas-de-ahorro/sofi": {
+  "palabras": "SoFi: cuenta de ahorro",
+  "dibujo": "ahorro-frasco"
+ },
+ "/cuentas-de-ahorro/td-bank": {
+  "palabras": "TD Bank: cuenta de ahorro",
+  "dibujo": "ahorro-alcancia"
+ },
+ "/cuentas-de-ahorro/truist": {
+  "palabras": "Truist: cuenta de ahorro",
+  "dibujo": "ahorro-cofre"
+ },
+ "/cuentas-de-ahorro/ufb-direct": {
+  "palabras": "UFB Direct: cuenta de ahorro",
+  "dibujo": "ahorro-libreta"
+ },
+ "/cuentas-de-ahorro/upgrade": {
+  "palabras": "Upgrade: cuenta de ahorro",
+  "dibujo": "ahorro-monedas"
+ },
+ "/cuentas-de-ahorro/us-bank": {
+  "palabras": "U.S. Bank: cuenta de ahorro",
+  "dibujo": "ahorro-frasco"
+ },
+ "/cuentas-de-ahorro/varo": {
+  "palabras": "Varo: cuenta de ahorro",
+  "dibujo": "ahorro-alcancia"
+ },
+ "/cuentas-de-ahorro/vio-bank": {
+  "palabras": "Vio Bank: cuenta de ahorro",
+  "dibujo": "ahorro-cofre"
+ },
+ "/cuentas-de-ahorro/wells-fargo": {
+  "palabras": "Wells Fargo: cuenta de ahorro",
+  "dibujo": "ahorro-libreta"
+ },
+ "/cuentas-de-ahorro/wells-fargo-platinum": {
+  "palabras": "Wells Fargo Platinum Savings",
+  "dibujo": "ahorro-monedas"
+ },
+ "/cuentas-de-cheques": {
+  "palabras": "Mejores cuentas de cheques",
+  "dibujo": "cheques-tarjeta"
+ },
+ "/cuentas-de-cheques/alliant": {
+  "palabras": "Alliant: cuenta de cheques",
+  "dibujo": "cheques-celular"
+ },
+ "/cuentas-de-cheques/ally": {
+  "palabras": "Ally: cuenta de cheques",
+  "dibujo": "cheques-cheque"
+ },
+ "/cuentas-de-cheques/american-express": {
+  "palabras": "American Express: cuenta de cheques",
+  "dibujo": "cheques-cajero"
+ },
+ "/cuentas-de-cheques/axos-bank": {
+  "palabras": "Axos Bank: cuenta de cheques",
+  "dibujo": "cheques-billetera"
+ },
+ "/cuentas-de-cheques/bank-of-america": {
+  "palabras": "Bank of America: cuenta de cheques",
+  "dibujo": "cheques-tarjeta"
+ },
+ "/cuentas-de-cheques/bank-of-america-safebalance": {
+  "palabras": "Bank of America SafeBalance",
+  "dibujo": "cheques-celular"
+ },
+ "/cuentas-de-cheques/capital-one": {
+  "palabras": "Capital One: cuenta de cheques",
+  "dibujo": "cheques-cheque"
+ },
+ "/cuentas-de-cheques/charles-schwab": {
+  "palabras": "Charles Schwab: cuenta de cheques",
+  "dibujo": "cheques-cajero"
+ },
+ "/cuentas-de-cheques/chase": {
+  "palabras": "Chase: cuenta de cheques",
+  "dibujo": "cheques-billetera"
+ },
+ "/cuentas-de-cheques/chase-secure-banking": {
+  "palabras": "Chase Secure Banking",
+  "dibujo": "cheques-tarjeta"
+ },
+ "/cuentas-de-cheques/chime": {
+  "palabras": "Chime: cuenta de cheques",
+  "dibujo": "cheques-celular"
+ },
+ "/cuentas-de-cheques/cit-bank": {
+  "palabras": "CIT Bank: cuenta de cheques",
+  "dibujo": "cheques-cheque"
+ },
+ "/cuentas-de-cheques/citi": {
+  "palabras": "Citi: cuenta de cheques",
+  "dibujo": "cheques-cajero"
+ },
+ "/cuentas-de-cheques/citi-access": {
+  "palabras": "Citi Access Checking",
+  "dibujo": "cheques-billetera"
+ },
+ "/cuentas-de-cheques/everbank": {
+  "palabras": "EverBank: cuenta de cheques",
+  "dibujo": "cheques-tarjeta"
+ },
+ "/cuentas-de-cheques/fifth-third": {
+  "palabras": "Fifth Third: cuenta de cheques",
+  "dibujo": "cheques-celular"
+ },
+ "/cuentas-de-cheques/huntington": {
+  "palabras": "Huntington: cuenta de cheques",
+  "dibujo": "cheques-cheque"
+ },
+ "/cuentas-de-cheques/navy-federal": {
+  "palabras": "Navy Federal: cuenta de cheques",
+  "dibujo": "cheques-cajero"
+ },
+ "/cuentas-de-cheques/penfed": {
+  "palabras": "PenFed: cuenta de cheques",
+  "dibujo": "cheques-billetera"
+ },
+ "/cuentas-de-cheques/pnc": {
+  "palabras": "PNC: cuenta de cheques",
+  "dibujo": "cheques-tarjeta"
+ },
+ "/cuentas-de-cheques/regions": {
+  "palabras": "Regions: cuenta de cheques",
+  "dibujo": "cheques-celular"
+ },
+ "/cuentas-de-cheques/santander": {
+  "palabras": "Santander: cuenta de cheques",
+  "dibujo": "cheques-cheque"
+ },
+ "/cuentas-de-cheques/sin-mensualidad": {
+  "palabras": "Cheques sin cargo mensual",
+  "dibujo": "cheques-sin-cargo"
+ },
+ "/cuentas-de-cheques/sofi": {
+  "palabras": "SoFi: cuenta de cheques",
+  "dibujo": "cheques-cajero"
+ },
+ "/cuentas-de-cheques/td-bank": {
+  "palabras": "TD Bank: cuenta de cheques",
+  "dibujo": "cheques-billetera"
+ },
+ "/cuentas-de-cheques/td-beyond": {
+  "palabras": "TD Beyond Checking",
+  "dibujo": "cheques-tarjeta"
+ },
+ "/cuentas-de-cheques/td-essential": {
+  "palabras": "TD Essential Banking",
+  "dibujo": "cheques-celular"
+ },
+ "/cuentas-de-cheques/truist": {
+  "palabras": "Truist: cuenta de cheques",
+  "dibujo": "cheques-cheque"
+ },
+ "/cuentas-de-cheques/upgrade": {
+  "palabras": "Upgrade: cuenta de cheques",
+  "dibujo": "cheques-cajero"
+ },
+ "/cuentas-de-cheques/us-bank": {
+  "palabras": "U.S. Bank: cuenta de cheques",
+  "dibujo": "cheques-billetera"
+ },
+ "/cuentas-de-cheques/varo": {
+  "palabras": "Varo: cuenta de cheques",
+  "dibujo": "cheques-tarjeta"
+ },
+ "/cuentas-de-cheques/wells-fargo": {
+  "palabras": "Wells Fargo: cuenta de cheques",
+  "dibujo": "cheques-celular"
+ },
+ "/cuentas-de-cheques/wells-fargo-clear-access": {
+  "palabras": "Wells Fargo Clear Access",
+  "dibujo": "cheques-cheque"
+ },
+ "/guias": {
+  "palabras": "Guías",
+  "dibujo": "guia-libro"
+ },
+ "/guias/abrir-cuenta-de-ahorro-con-itin": {
+  "palabras": "Cuenta de ahorro con ITIN",
+  "dibujo": "guia-itin"
+ },
+ "/guias/cd-o-cuenta-de-ahorro": {
+  "palabras": "CD o cuenta de ahorro",
+  "dibujo": "guia-balanza"
+ },
+ "/guias/certificados-de-deposito": {
+  "palabras": "Certificados de depósito",
+  "dibujo": "cd-certificado"
+ },
+ "/guias/cuanto-gana-10000-dolares": {
+  "palabras": "Cuánto ganan $10,000",
+  "dibujo": "guia-billetes"
+ },
+ "/guias/cuenta-de-ahorro-de-alto-rendimiento": {
+  "palabras": "Ahorro de alto rendimiento",
+  "dibujo": "ahorro-alto-rendimiento"
+ },
+ "/guias/cuentas-de-ahorro": {
+  "palabras": "Cuentas de ahorro",
+  "dibujo": "ahorro-alcancia"
+ },
+ "/guias/cuentas-de-cheques": {
+  "palabras": "Cuentas de cheques",
+  "dibujo": "cheques-cheque"
+ },
+ "/guias/escalera-de-cds": {
+  "palabras": "Escalera de CDs",
+  "dibujo": "guia-escalera"
+ },
+ "/guias/que-es-el-apy": {
+  "palabras": "Qué es el APY",
+  "dibujo": "guia-apy"
+ },
+ "/guias/seguro-fdic": {
+  "palabras": "Seguro FDIC",
+  "dibujo": "guia-seguro"
+ },
+ "/guias/taxes-intereses-de-ahorro": {
+  "palabras": "Taxes sobre intereses",
+  "dibujo": "guia-taxes"
+ }
+}
