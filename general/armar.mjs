@@ -112,7 +112,91 @@ function columna(html) {
     return todo;
   });
   if (enlaces.length < 2) return html;
-  return html.slice(0, ini) + resto.slice(0, ancla.a) + `<div class="con-riel"><div class="texto">${zona}</div><nav class="riel" aria-label="Secciones de esta página"><strong>En esta página</strong>${enlaces.join('')}</nav></div>` + resto.slice(fin);
+  // un titulo que quedo arriba, a lo ancho (el de la tabla que abre un comparativo), es la seccion 01: lleva su numero y las de abajo siguen la cuenta
+  let ya = 0;
+  const arribaDe = resto.slice(0, ancla.a).replace(/<h2(?![^>]*data-n=)/g, (t, pos) => suelto(pos) ? `<h2 data-n="${String(++ya).padStart(2, '0')}"` : t);
+  return html.slice(0, ini) + arribaDe + `<div class="con-riel"><div class="texto">${secciones(zona, ya)}</div><nav class="riel" aria-label="Secciones de esta página"><strong>En esta página</strong>${enlaces.join('')}</nav></div>` + resto.slice(fin);
+}
+
+// La plantilla de los articulos (Leo, 2026-12-30). Lo que se consulta va en caja; lo que se lee va sobre el fondo.
+// Cada h2 con lo que le sigue es una seccion, numerada. La clase de seccion sale de las piezas que trae, asi que el autor
+// no escribe nada distinto. No cambia ningun texto: solo envuelve y pone clases. Los estilos estan en general/general.css.
+const VACIOS = new Set(['br', 'img', 'input', 'hr', 'meta', 'link', 'source', 'wbr', 'col', 'area', 'base', 'embed', 'track']);
+const ETIQUETA = /<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>|<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;
+// los hijos directos de un pedazo de pagina: [{ tag, clase, de, a }]. Si las etiquetas no cuadran, devuelve null y la pagina queda como venia.
+function hijos(s) {
+  const lista = [], pila = [];
+  let m, abre = null;
+  ETIQUETA.lastIndex = 0;
+  while ((m = ETIQUETA.exec(s))) {
+    if (!m[3]) { if (m[1] && !pila.length) lista.push({ tag: m[1], clase: '', de: m.index, a: m.index + m[0].length }); continue; }
+    const tag = m[3].toLowerCase(), fin = m.index + m[0].length;
+    if (m[2]) {
+      if (pila.at(-1) !== tag) { if (!pila.includes(tag)) return null; while (pila.at(-1) !== tag) pila.pop(); }
+      pila.pop();
+      if (!pila.length && abre) { abre.a = fin; lista.push(abre); abre = null; }
+    } else if (VACIOS.has(tag) || /\/\s*$/.test(m[4])) { if (!pila.length) lista.push({ tag, clase: (m[4].match(/class="([^"]*)"/) || [0, ''])[1], de: m.index, a: fin }); }
+    else { if (!pila.length) abre = { tag, clase: (m[4].match(/class="([^"]*)"/) || [0, ''])[1], de: m.index, dentro: fin }; pila.push(tag); }
+  }
+  return pila.length ? null : lista;
+}
+const tiene = (h, c) => h.clase.split(' ').includes(c);
+function secciones(zona, ya = 0) {
+  const todo = hijos(zona);
+  if (!todo) return zona;
+  const h2s = todo.filter(h => h.tag === 'h2');
+  if (!h2s.length) return zona;
+  let sale = zona.slice(0, h2s[0].de);
+  h2s.forEach((h2, i) => {
+    const hasta = i + 1 < h2s.length ? h2s[i + 1].de : zona.length, n = String(ya + i + 1).padStart(2, '0');
+    let cuerpo = zona.slice(h2.a, hasta);
+    const piezas = todo.filter(x => x.de >= h2.a && x.a <= hasta), titulo = texto(zona.slice(h2.de, h2.a));
+    // la clase de seccion sale de lo que trae adentro
+    const tipo = /<table class="comparar/.test(cuerpo) ? 'tabla' : /<table class="ficha-t/.test(cuerpo) ? 'ficha' : /<div class="faq"/.test(cuerpo) ? 'faq'
+      : piezas.some(x => tiene(x, 'plegar') || tiene(x, 'fuentes') || tiene(x, 'filas')) ? 'cierre' : piezas.some(x => tiene(x, 'calc')) && piezas.length <= 2 ? 'calc' : /^opini[oó]n/i.test(titulo) ? 'opinion' : 'texto';
+    const pareja = tipo === 'texto' && piezas.some(x => tiene(x, 'clave'));
+    const modo = tipo === 'tabla' ? 'tabla' : tipo === 'cierre' ? 'cierre' : tipo === 'texto' && !pareja ? 'lee' : 'caja';
+    // dos subtitulos o mas: cada h3 con lo que le sigue es un bloque, para ponerlos lado a lado
+    const h3s = piezas.filter(x => x.tag === 'h3');
+    if (h3s.length >= 2 && tipo !== 'tabla') {
+      const base = h2.a, cortes = [...h3s.map(x => x.de - base), cuerpo.length];
+      cuerpo = cuerpo.slice(0, cortes[0]) + '<div class="subs">' + h3s.map((_, k) => `<div class="sub-b">${cuerpo.slice(cortes[k], cortes[k + 1])}</div>`).join('') + '</div>';
+    }
+    const cabeza = zona.slice(h2.de, h2.a).replace(/^<h2/, `<h2 data-n="${n}"`);
+    sale += `<section class="sec" data-n="${n}" data-tipo="${tipo}" data-modo="${modo}"><div class="hoja">${cabeza}<div class="sec-c">${cuerpo}</div></div></section>`;
+  });
+  return sale;
+}
+// Piezas que se marcan solas en el articulo, sin tocar el texto: "Lo mas importante" (la primera caja), las parejas a favor y en contra,
+// el parrafo de "Valoracion:" y, en la tabla para comparar, la fila del banco de la pagina (la unica sin enlace a otro analisis).
+function marcas(html) {
+  const a = html.indexOf('<article class="art">'), z = html.lastIndexOf('</article>');
+  if (a < 0 || z < a) return html;
+  let art = html.slice(a, z);
+  art = art.replace('<div class="clave">', '<div class="clave resumen">');
+  art = art.replace(/<div class="clave">(<div>\s*<strong class="t">([^<]*)<\/strong>[\s\S]*?)(<div>(\s*<strong class="t">)([^<]*)<\/strong>)/g, (t, uno, t1, dos, abre, t2) =>
+    /favor|convenir/i.test(t1) && /contra|no es para ti/i.test(t2) && !/<strong class="t">/.test(uno.slice(uno.indexOf('</strong>')))
+      ? `<div class="clave pareja">${uno.replace(/^<div>/, '<div class="si">')}${dos.replace(/^<div>/, '<div class="no">')}` : t);
+  art = art.replace(/<p>Valoración:/g, '<p class="valor"><strong>Valoración:</strong>');
+  art = art.replace(/<table class="comparar[^>]*>[\s\S]*?<\/table>/g, t => t.replace(/<tr>(\s*<td[^>]*>\s*<strong>)((?:(?!<\/tr>)[\s\S])*<\/tr>)/g, (f, ini, resto) => /class="boton/.test(resto) ? f : `<tr class="esta">${ini}${resto}`));
+  return html.slice(0, a) + art + html.slice(z);
+}
+
+// Las graficas del resultado de las calculadoras (Leo, 2026-12-30). Ahorro y CD: Comparar, Con el tiempo y Total, en pestanas.
+// Cuenta de cheques: una sola (Con el tiempo) y la linea de la cuenta sin mensualidad. Codigos amigos: una sola, quien abre y quien invita.
+// Aqui se deja el lugar ya hecho (las pestanas y el espacio de la grafica), para que nada salte al cargar; general/general.js las dibuja
+// con los mismos datos que la calculadora ya trae (sus listas de APY y de plazo). Solo hay pestanas si hay mas de una grafica.
+// En el inicio el programa de la pagina mueve todas las listas de pestanas que encuentra: ahi el rol lo pone general/general.js.
+const pestanas = (id, vistas, rol) => (vistas.length > 1 ? `<div class="g-tabs"${rol ? ' role="tablist"' : ''} aria-label="Cómo ver el resultado">${vistas.map((v, n) => `<button type="button" role="tab" id="${id}-t${n}" aria-controls="${id}" aria-selected="${!n}"${n ? ' tabindex="-1"' : ''}>${v}</button>`).join('')}</div>` : '');
+const grafica = (id, vistas, v = 'g1') => `<div class="graf num" id="${id}"${vistas.length > 1 ? ' role="tabpanel"' : ''} data-v="${v}"></div>`;
+function graficas(html) {
+  if (html.includes('class="graf')) return html;
+  const rol = !html.includes("querySelectorAll('[role=tablist]')"), tres = ['Comparar', 'Con el tiempo', 'Total'];
+  const pon = (k, vistas, v, mas = '') => { html = html.replace(new RegExp(`(<div class="res[^"]*">)((?:(?!</div>)[\\s\\S])*?<output id="r-${k}">[^<]*</output>)`), (_, abre, dentro) => abre + pestanas('graf-' + k, vistas, rol) + dentro + grafica('graf-' + k, vistas, v) + mas); };
+  pon('ahorrar', tres);
+  pon('cd', tres);
+  pon('cheques', ['Con el tiempo'], 'g2', '<p class="g-linea num"><span>Con una cuenta sin mensualidad</span><b>$0</b></p>');
+  return html.replace(/<div class="ley" id="ca-ley">(?:(?!<\/div>)[\s\S])*<\/div>/, m => m + grafica('graf-amigos', ['Quién gana']));
 }
 
 // Portada y fechas, para la gente y para Google. No cambia lo que escribio el autor: marca sus fechas y suma la de publicacion.
@@ -234,7 +318,7 @@ const GTM = 'GTM-5J33Z3HB';
 // de medicion empiezan apagadas y solo se prenden si la persona acepta en el aviso (general/general.js). Google decide la region por la visita.
 // En el resto del mundo todo sigue igual. Va antes de Tag Manager para que lo lea al cargar.
 const EUROPA = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ');
-const CONSENTIMIENTO = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:${JSON.stringify(EUROPA)},wait_for_update:500});try{if(localStorage.getItem('cookies')==='si')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}catch(e){}`;
+const CONSENTIMIENTO = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:${JSON.stringify(EUROPA)},wait_for_update:500});try{if(localStorage.getItem('cookies')==='si')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}catch(e){}try{var q=location.search.match(/[?&]equipo=(si|no)\\b/);if(q)localStorage.setItem('equipo',q[1]);if(localStorage.getItem('equipo')==='si')dataLayer.push({traffic_type:'internal'});}catch(e){}`;
 const GTM_CABEZA = `<script>${CONSENTIMIENTO}(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');</script>`;
 const GTM_CUERPO = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
 
@@ -311,7 +395,7 @@ function paginaDeAutor(html, url) {
   const suyos = escritos().filter(x => x.autor === nombre), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const lista = SECCIONES.map(([c, rotulo]) => { const l = suyos.filter(x => x.c === c).sort((x, y) => (x.url.split('/').length - y.url.split('/').length) || x.titulo.localeCompare(y.titulo, 'es'));
     return l.length ? `<h2 id="en-${c}">${rotulo}: ${l.length} ${l.length === 1 ? 'artículo' : 'artículos'}</h2><div class="filas">${l.map(x => `<a href="${x.url}">${esc(x.titulo)}${flechaLado}</a>`).join('')}</div>` : ''; }).join('');
-  const foto = fotoDe(a) ? `<img class="foto-autor" src="${fotoDe(a)}" width="320" height="320" alt="${nombre}">` : `<span class="foto-autor ini" aria-hidden="true">${a.iniciales || ''}</span>`;
+  const foto = fotoDe(a) ? `<img class="foto-autor" src="${fotoDe(a)}" width="320" height="320" alt="${nombre} sonríe a la cámara">` : `<span class="foto-autor ini" aria-hidden="true">${a.iniciales || ''}</span>`;
   return html.replace('<!--foto-->', foto).replace('<!--cuantos-->', String(suyos.length)).replace('<!--articulos-->', lista);
 }
 
@@ -363,7 +447,7 @@ function vestir(html, nombre) {
   html = pagados(html);
   // el icono para Google: ademas del .ico, uno en PNG de 96 x 96 (Google recomienda mas de 48)
   if (existsSync(join(raiz, 'favicon-96.png')) && !html.includes('/favicon-96.png')) html = html.replace(/(<link rel="icon" href="\/favicon\.ico[^>]*>)/, '$1<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=3">');
-  html = columna(html);
+  html = graficas(marcas(columna(html)));
   if (dir(nombre) === '/') html = lleno(cuentas(alDia(html)));
   html = datosDelSitio(html, dir(nombre));
   html = datosALaVista(html, dir(nombre));

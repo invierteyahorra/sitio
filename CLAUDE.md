@@ -103,6 +103,7 @@ Se pone solo al armar. No hay que escribir nada de esto en cada página.
 - **Enlaces a quien nos paga:** en la fila de una tabla que lleva la etiqueta "Nos paga", y en el botón de salida de una página cuya cabecera la lleva, el enlace sale con `rel="sponsored"`, como pide Google. El barrido falla si falta.
 - **Medición:** `general/general.js` le avisa a Google Tag Manager de tres cosas: `ir_al_banco` (clic en el botón de salida, con el nombre del banco), `usa_calculadora` y `usa_tabla`. No manda nada que la persona escriba.
 - **Aviso de cookies para Europa:** a quien nos visita desde Europa le sale un aviso con Aceptar y Rechazar (`general/general.js`), y hasta que acepte las cookies de medición de Google quedan apagadas (Consent Mode, en `general/armar.mjs`). En el resto del mundo no sale. La elección se cambia en `/privacidad`.
+- **Marca de equipo:** quien trabaja en el sitio abre una vez `/?equipo=si` en cada navegador que usa y sus visitas dejan de contarse en Analytics (`traffic_type: internal`, en `general/armar.mjs`). Con `/?equipo=no` se quita.
 - **Fechas en el mapa del sitio:** el inicio, `/guias` y las páginas de autor llevan la fecha de la página más reciente de las que muestran. Una página que no es artículo lleva la suya si dice "Actualizado el".
 
 ## Las tablas para comparar
@@ -131,6 +132,21 @@ La página se abre hasta 1280 px y ahí se queda: no crece sin límite. El texto
 - Lo ancho sigue de lado a lado: la cabecera, los puntos clave, el índice y la primera tabla `comparar`. La columna empieza debajo.
 - La arma `general/armar.mjs` sola. No hay que escribir nada en la página: basta con que las secciones sean `<h2>`. Si un `<h2>` no trae `id`, se le pone uno.
 - El barrido revisa que cada artículo la lleve y que sus enlaces lleguen a su sección.
+
+## La plantilla de los artículos
+Desde el 2026-12-30 todo artículo sale con la misma plantilla, sin que el autor escriba nada distinto. La arma `general/armar.mjs` (funciones `secciones`, `marcas` y `graficas`) y los estilos están en `general/general.css`. No cambia ningún texto: envuelve y pone clases.
+- **El criterio:** lo que se consulta va en caja; lo que se lee va sobre el fondo. Ficha de condiciones, a favor y en contra, calculadora, preguntas y opinión van en una hoja (esquinas de 20 px) sobre una franja arena suave. La tabla para comparar es su propia caja, sobre la misma franja. El texto corrido va directo sobre el papel, a ancho de lectura. La opinión es la única caja oscura. El cierre (listas plegadas, fuentes) va sobre el fondo, sin caja.
+- **Cada `<h2>` con lo que le sigue es una sección, numerada** (01, 02...). La clase de sección sale de lo que trae adentro: `table.ficha-t` (ficha), `table.comparar` (tabla), `.faq` (preguntas), una `.calc` sola o con un párrafo (calculadora), listas plegadas, `.filas` o `.fuentes` (cierre), un título que empieza por "Opinión" (opinión). Lo demás es texto. Una sección de texto con una `.clave` adentro también va en caja.
+- **Nunca una caja dentro de otra:** adentro de una hoja las piezas pierden el borde y se separan con rayas finas. Sin sombras. Sin verde ni rojo. Ningún botón durazno nuevo.
+- **Dos subtítulos o más** (`<h3>`) en una sección van lado a lado en computador, cada uno con lo que le sigue.
+- **Se marcan solos:** "Lo más importante" (la primera `.clave`, en tinte suave), el párrafo que empieza por "Valoración:" (raya turquesa y la palabra en seminegrita), las parejas a favor y en contra (marca en vez de punto: el primer título dice "favor" o "convenir" y el segundo "contra" o "no es para ti") y, en la tabla para comparar, la fila del banco de la página (la que no lleva botón "Ver").
+- **A favor y en contra:** dos columnas sin raya vertical, a 48 px. El título de cada columna va pequeño y en mayúsculas (13 px, gris; tinte en la caja oscura). Cada punto es una fila con raya fina solo entre los puntos, nunca sobre el primero. En celular, una columna debajo de la otra.
+- **Condiciones:** una sola columna a lo ancho, el nombre a la izquierda (34%) y el dato a la derecha.
+- **Calculadora:** en computador (desde 1000 px) va en dos lados: las preguntas a la izquierda y la respuesta a la derecha, en un panel tinte suave. La cifra grande siempre a la vista y debajo la gráfica.
+- **Gráficas:** lo tuyo en petróleo, lo demás en turquesa, puntas redondas, cada valor con su número escrito en tinta de texto. Si hay más de una gráfica, van en pestañas (`role="tablist"`, se mueven con las flechas): pestaña tipo Chrome de 28 px por fuera del panel en computador; en celular (y en el inicio), las palabras con raya turquesa en su propia fila, encima de la etiqueta de la cifra. La pestaña nunca le quita alto a la gráfica. Ahorro y CD llevan tres: Comparar, Con el tiempo y Total. Cuenta de cheques lleva una sola (Con el tiempo) y la línea de la cuenta sin mensualidad. Códigos amigos lleva una sola: quien abre y quien invita, con barra si los dos datos son cifras y en palabras si alguno es texto (la respuesta grande baja a 30 px). Con una o dos preguntas, los campos van juntos arriba. Las dibuja `general/general.js` con los datos que la calculadora ya trae (las listas de APY y de plazo); una gráfica nueva se suma en `hechas` (en `general/general.js`) y su lugar en `graficas` (en `general/armar.mjs`).
+- **"En esta página"** arranca a 40 px de la caja de arriba y al bajar se fija a 104 px.
+- **Si una página no arma sus secciones,** casi siempre es una etiqueta sin cerrar. El barrido lo marca como falla.
+- La maqueta y las decisiones están en la carpeta de Marca y diseño; las reglas, en la sección Piezas del manual.
 
 ## Páginas cortas: tablas de 10 en 10 y listas plegadas
 Para que ninguna página quede larguísima, la capa general hace dos cosas sola, en todo el sitio. No hay que escribir nada distinto en la página.

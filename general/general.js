@@ -130,6 +130,55 @@ document.querySelectorAll('table.comparar:not(.datos)').forEach((tabla, k) => {
   pagina = paginar(tabla, barra);
   if (inicial) { actual = inicial; orden.value = cols.indexOf(inicial); marca(); } else orden.selectedIndex = -1;
 });
+// las graficas del resultado de una calculadora. El lugar (.g-tabs y .graf) lo deja hecho general/armar.mjs; aqui se dibujan con los datos
+// que la calculadora ya tiene, y se vuelven a dibujar cuando la persona cambia algo. Las pestanas se mueven con las flechas.
+{
+  const usd = n => '$' + Math.round(n).toLocaleString('en-US'), gana = (m, a, meses) => m * (Math.pow(1 + a / 100, meses / 12) - 1), num = v => +String(v).replace(/[^\d.]/g, '') || 0;
+  // una fila: [nombre, dato chico, valor, es la tuya, lo que se lee]. Sin valor (null) va en palabras y sin barra.
+  const filas = l => { const tope = Math.max(...l.map(f => f[2] || 0), 1); return '<div class="g1">' + l.map(f => f[2] == null ? `<div class="fila txt${f[3] ? ' tu' : ''}"><span>${f[0]}</span><b>${f[4]}</b></div>` : `<div class="fila${f[3] ? ' tu' : ''}"><span>${f[0]}${f[1] ? ` <small>${f[1]}</small>` : ''}</span><b>${f[4] || usd(f[2])}</b><i style="width:${Math.max(f[2] / tope * 100, 1.5)}%"></i></div>`).join('') + '</div>'; };
+  const columnas = (l, que = 'ganas') => { const tope = Math.max(...l.map(p => p[2]), 1); return '<div class="g2">' + l.map(p => `<button type="button" class="col${p[3] ? ' tu' : ''}" data-m="${p[1]}" aria-pressed="${!!p[3]}" aria-label="${p[0]}: ${que} ${usd(p[2])}"><b>${usd(p[2])}</b><i style="--alto:${Math.max(p[2] / tope, .02)}"></i><span>${p[0]}</span></button>`).join('') + '</div>'; };
+  const torta = (m, v) => { const parte = m + v ? v / (m + v) : 0, r = 54, c = 2 * Math.PI * r, hueco = 3, arco = Math.max(parte * c - hueco, 1.5);
+    return `<div class="g3"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="${r}" fill="none" stroke="#006580" stroke-width="22" stroke-dasharray="${c - arco - 2 * hueco} ${arco + 2 * hueco}" stroke-dashoffset="${-(arco + hueco)}" transform="rotate(-90 70 70)"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="#6CD3DC" stroke-width="22" stroke-dasharray="${arco} ${c - arco}" transform="rotate(-90 70 70)"/></svg><dl><div><dt><i class="p"></i>Tu dinero</dt><dd>${usd(m)}</dd></div><div><dt><i class="t"></i>Interés</dt><dd>${usd(v)}</dd></div><div class="tot"><dt>Al final tienes</dt><dd>${usd(m + v)}</dd></div></dl></div>`; };
+  // cada grafica: de donde lee y que dibuja. "plazo" es la lista que cambia al tocar una columna de "Con el tiempo".
+  const hechas = {
+    'graf-ahorrar': () => { const mon = document.getElementById('mon'), pl = document.getElementById('pl'), apy = document.getElementById('apy');
+      return mon && pl && apy && { campos: [mon, pl, apy], plazo: pl, pinta: () => {
+        const m = num(mon.value), meses = +pl.value, a = +apy.value, ops = [...apy.options], alto = Math.max(...ops.map(o => +o.value)), pais = ops.find(o => /promedio/.test(o.textContent));
+        return filas([['Con este APY', a.toFixed(2) + '%', gana(m, a, meses), true], ['Con el APY más alto de nuestra tabla', alto.toFixed(2) + '%', gana(m, alto, meses)], ...(pais ? [['Con el promedio del país', (+pais.value).toFixed(2) + '%', gana(m, +pais.value, meses)]] : [])])
+          + columnas([...pl.options].map(o => [o.textContent, +o.value, gana(m, a, +o.value), +o.value === meses])) + torta(m, gana(m, a, meses)); } }; },
+    // CD: cada plazo de la lista con su APY; se compara con la cuenta de ahorro mas alta de la tabla y con el promedio del pais (los trae la lista de APY de la calculadora de ahorro)
+    'graf-cd': () => { const mon = document.getElementById('cdm'), pl = document.getElementById('cdp'), apy = document.getElementById('apy');
+      return mon && pl && { campos: [mon, pl], plazo: pl, pinta: () => {
+        const m = num(mon.value), o = pl.selectedOptions[0], meses = +pl.value, a = +o.dataset.apy, ops = apy ? [...apy.options] : [], alto = Math.max(...ops.map(x => +x.value)), pais = ops.find(x => /promedio/.test(x.textContent));
+        return filas([['Con este CD', a.toFixed(2) + '%', gana(m, a, meses), true], ...(ops.length ? [['En la cuenta de ahorro más alta de nuestra tabla', alto.toFixed(2) + '%', gana(m, alto, meses)]] : []), ...(pais ? [['Con el promedio del país', (+pais.value).toFixed(2) + '%', gana(m, +pais.value, meses)]] : [])])
+          + columnas([...pl.options].map(x => [x.textContent, +x.value, gana(m, +x.dataset.apy, +x.value), x === o])) + torta(m, gana(m, a, meses)); } }; },
+    // cuenta de cheques: lo que pagas en mensualidades en 1, 3 y 5 anos
+    'graf-cheques': () => { const mon = document.getElementById('chm'), t = document.getElementById('cht');
+      return mon && t && { campos: [mon, t], plazo: t, pinta: () => { const m = num(mon.value) * 12; return columnas([...t.options].map(x => [x.textContent, +x.value, m * +x.value, x.value === t.value]), 'pagas'); } }; },
+    // codigos amigos: quien abre y quien invita. Si los dos datos son cifras van con barra; si alguno es texto, en palabras y la respuesta grande baja de tamano
+    'graf-amigos': () => { const s = document.getElementById('ca-banco'), inv = document.getElementById('ca-inv'), nue = document.getElementById('ca-nue'), cod = document.getElementById('ca-cod');
+      const cifra = x => { const k = /^\$([\d,]+)/.exec(x); return k ? +k[1].replace(/,/g, '') : null; };
+      return s && inv && nue && cod && { campos: [], mira: [inv, nue, cod], pinta: () => { cod.classList.toggle('txt', cifra(cod.textContent) == null);
+        if (!s.value) return ''; const a = cifra(nue.textContent), b = cifra(inv.textContent), dos = a != null && b != null;
+        return filas([['Quien abre gana', '', dos ? a : null, true, nue.textContent], ['Quien invita gana', '', dos ? b : null, false, inv.textContent]]); } }; },
+  };
+  document.querySelectorAll('.graf[id]').forEach(g => {
+    const c = hechas[g.id]?.();
+    if (!c) return;
+    const tabs = [...(g.closest('.res')?.querySelectorAll('.g-tabs button') || [])];
+    tabs[0]?.parentNode.setAttribute('role', 'tablist');
+    const elige = n => { g.dataset.v = 'g' + (n + 1); tabs.forEach((b, k) => { b.setAttribute('aria-selected', k === n); b.tabIndex = k === n ? 0 : -1; }); if (tabs[n]) g.setAttribute('aria-labelledby', tabs[n].id); };
+    tabs.forEach((b, n) => { b.addEventListener('click', () => elige(n));
+      b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const k = (n + d + tabs.length) % tabs.length; elige(k); tabs[k].focus(); }); });
+    g.addEventListener('click', e => { const b = e.target.closest('.g2 button'); if (!b || !c.plazo) return; c.plazo.value = b.dataset.m; c.plazo.dispatchEvent(new Event('input', { bubbles: true })); c.plazo.dispatchEvent(new Event('change', { bubbles: true })); g.querySelector('.g2 .tu')?.focus({ preventScroll: true }); });
+    let antes;
+    const pinta = () => { const h = c.pinta(); if (h !== antes) g.innerHTML = antes = h; };
+    c.campos.forEach(e => { e.addEventListener('input', pinta); e.addEventListener('change', pinta); });
+    if (c.mira) { const ojo = new MutationObserver(pinta); c.mira.forEach(e => ojo.observe(e, { childList: true, characterData: true, subtree: true })); }
+    if (tabs.length) elige(0);
+    pinta();
+  });
+}
 // los avisos de un dato (zona, fecha, "No lo dice") se cierran al tocar afuera o con Escape
 document.addEventListener('click', e => document.querySelectorAll('details.dato[open]').forEach(d => d.contains(e.target) || (d.open = false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.dato[open]').forEach(d => { d.open = false; }); });
@@ -174,4 +223,17 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') document.que
   };
   if (europa && !lee()) muestra();
   document.addEventListener('click', e => { if (e.target.closest('[data-cookies]')) { e.preventDefault(); muestra(); } });
+}
+// marca de equipo: quien abre el sitio con ?equipo=si deja su navegador marcado como interno y Analytics no cuenta sus visitas
+// (la marca se pone en la cabeza de la pagina, en armar.mjs). Con ?equipo=no se quita. Aqui solo se le confirma a la persona.
+{
+  const q = location.search.match(/[?&]equipo=(si|no)\b/);
+  if (q) {
+    const a = document.createElement('div');
+    a.className = 'cookies'; a.setAttribute('role', 'status');
+    a.innerHTML = '<p>' + (q[1] === 'si' ? 'Listo: las visitas desde este navegador ya no se cuentan.' : 'Listo: las visitas desde este navegador se vuelven a contar.') + '</p><div><button type="button" class="boton">Entendido</button></div>';
+    a.querySelector('button').addEventListener('click', () => a.remove());
+    document.querySelector('.cookies')?.remove();
+    document.body.append(a);
+  }
 }
