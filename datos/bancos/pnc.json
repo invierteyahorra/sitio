@@ -1,0 +1,36 @@
+{
+  "banco": "PNC Bank",
+  "¿Acepta ITIN?": "Sí",
+  "cuentas": {
+    "/cuentas-de-ahorro/pnc": {
+      "nombre": "PNC Bank",
+      "detalle": "Standard Savings · Banco con sucursales · FDIC",
+      "APY": "0.03%",
+      "Cargo mensual": "$5, o $0 con $300 de saldo",
+      "Para abrir": "$0",
+      "Qué te piden": "Nada",
+      "Ganas en 1 año con $10,000": "$3"
+    },
+    "/certificados-de-deposito/pnc": {
+      "nombre": "PNC Bank",
+      "detalle": "Fixed Rate CD · FDIC",
+      "APY a 5 años": "0.02%",
+      "Ganas con $10,000": {
+        "APY a 5 años": "$10",
+        "APY a 6 meses": "$1",
+        "APY a 12 meses": "$2"
+      },
+      "Mínimo para abrir": "$1,000",
+      "APY a 6 meses": "0.02%",
+      "APY a 12 meses": "0.02%"
+    },
+    "/cuentas-de-cheques/pnc": {
+      "nombre": "PNC Bank",
+      "detalle": "Virtual Wallet · Banco con sucursales",
+      "Cargo mensual": "$7",
+      "Cómo evitarlo": "$500 al mes por direct deposit, o $500 de saldo promedio, o tener 62 años o más",
+      "Para abrir": "$0 por internet, $25 en sucursal",
+      "Sobregiro": "$36 por sobregiro, máximo 1 al día. Te da al menos 24 horas para volver a $0 antes de cobrar"
+    }
+  }
+}

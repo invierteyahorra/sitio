@@ -1,0 +1,35 @@
+{
+  "banco": "Varo Bank",
+  "¿Acepta ITIN?": {
+    "dice": "No lo dice",
+    "aviso": "El banco no publica este dato en su página. No quiere decir que no lo acepte: pregunta al banco antes de abrir."
+  },
+  "codigo amigo": {
+    "banco": "Varo",
+    "bono": "$100",
+    "quien invita gana": "$100",
+    "quien abre gana": "$100",
+    "que pide": "Qué pide: abrir una Varo Bank Account nueva con la invitación; los requisitos exactos están en la app. Cómo se comparte: invitación desde la app.",
+    "enlace": "https://www.finder.com/savings-account-signup-bonus",
+    "codigos": []
+  },
+  "cuentas": {
+    "/cuentas-de-ahorro/varo": {
+      "nombre": "Varo Bank",
+      "detalle": "Savings Account · Banco por internet · FDIC",
+      "APY": "1.00%",
+      "Cargo mensual": "$0",
+      "Para abrir": "$0",
+      "Qué te piden": "Tener antes una Varo Bank Account",
+      "Ganas en 1 año con $10,000": "$100"
+    },
+    "/cuentas-de-cheques/varo": {
+      "nombre": "Varo Bank",
+      "detalle": "Bank Account · Banco por internet",
+      "Cargo mensual": "$0",
+      "Cómo evitarlo": "No hace falta",
+      "Para abrir": "$0, según Bankrate",
+      "Sobregiro": "No cobra. Si no hay saldo, rechaza el pago"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "banco": "Regions Bank",
+  "¿Acepta ITIN?": "Sí",
+  "cuentas": {
+    "/cuentas-de-cheques/regions": {
+      "nombre": "Regions Bank",
+      "detalle": "LifeGreen Checking · Banco con sucursales",
+      "Cargo mensual": "$8",
+      "Cómo evitarlo": "Un direct deposit de $500 o más, o $1,000 entre varios, o $1,500 de saldo promedio",
+      "Para abrir": "$25",
+      "Sobregiro": "$36 por sobregiro, máximo 3 al día. Sin cargo si te pasas por $5 o menos, y te da tiempo extra para depositar"
+    }
+  }
+}

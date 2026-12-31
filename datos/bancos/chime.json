@@ -1,0 +1,23 @@
+{
+  "banco": "Chime",
+  "¿Acepta ITIN?": "No",
+  "codigo amigo": {
+    "banco": "Chime",
+    "bono": "$100",
+    "quien invita gana": "$100",
+    "quien abre gana": "$100",
+    "que pide": "Qué pide: abrir la cuenta con la invitación y recibir un direct deposit de $200 o más en los primeros 45 días. Cómo se comparte: invitación desde la app de Chime, en Settings.",
+    "enlace": "https://money.slickdeals.net/articles/banks-with-strong-referral-bonuses/",
+    "codigos": []
+  },
+  "cuentas": {
+    "/cuentas-de-cheques/chime": {
+      "nombre": "Chime",
+      "detalle": "Checking Account · Empresa de tecnología financiera",
+      "Cargo mensual": "$0",
+      "Cómo evitarlo": "No hace falta",
+      "Para abrir": "$0",
+      "Sobregiro": "No cobra. SpotMe cubre desde $20 hasta $200 si recibes $200 al mes por direct deposit"
+    }
+  }
+}

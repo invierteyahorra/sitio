@@ -1,0 +1,17 @@
+{
+  "banco": "Charles Schwab",
+  "¿Acepta ITIN?": {
+    "dice": "No lo dice",
+    "aviso": "El banco no publica este dato en su página. No quiere decir que no lo acepte: pregunta al banco antes de abrir."
+  },
+  "cuentas": {
+    "/cuentas-de-cheques/charles-schwab": {
+      "nombre": "Charles Schwab",
+      "detalle": "Investor Checking · Banco por internet",
+      "Cargo mensual": "$0",
+      "Cómo evitarlo": "No hace falta",
+      "Para abrir": "$0",
+      "Sobregiro": "No cobra. Se cubre desde la cuenta de inversión enlazada"
+    }
+  }
+}

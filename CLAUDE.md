@@ -30,13 +30,13 @@ Un sitio en español para comparar mortgages, inversiones y ahorro en Estados Un
 
 ## Cómo crear una página nueva
 1. **Dónde va:** un archivo `.html` en la carpeta de su producto (`cuentas-de-ahorro/`, `certificados-de-deposito/`, `cuentas-de-cheques/`) o en `guias/`. El `index.html` de cada carpeta es su comparativa principal. Nombre corto, en minúsculas, sin tildes y con guiones: `guias/rate-y-apr.html` queda en `/guias/rate-y-apr`. Alfredo decide la estructura y las direcciones, por el SEO. Una página publicada no cambia de dirección sin una redirección en `vercel.json`.
-2. **Qué se copia de `index.html`, sin cambiarlo:** los enlaces de letras, íconos y estilos del `<head>`, y nada más: el logo, el menú, el pie y la flecha de volver arriba se ponen solos (ver "La capa general"). El script del home no se copia entero: solo la parte que la página use.
+2. **Qué se copia de `index.html`, sin cambiarlo:** los enlaces de letras, íconos y estilos del `<head>`, y nada más: el logo, el menú, el pie y la flecha de volver arriba se ponen solos (ver "La capa general"). No se copia ningún script: la calculadora de los artículos y el menú se ponen solos desde `general/calculadora.js`.
 3. **Qué se escribe para cada página:** `<title>`, descripción, `og:title`, `og:description` y `og:url`. Un solo `<h1>`.
 4. **El orden de una guía:** la respuesta en la primera frase, el dato con su fecha y su ejemplo, la explicación, la tabla o la calculadora si ayuda, el autor (`.autor`), las fuentes y la nota de que es información, no asesoría personal.
 5. **El orden de un comparativo:** el título, con qué dato se ordena y la fecha, el aviso de quién nos paga arriba de la tabla (`.aviso`), la tabla (`.comparar`), cómo leerla y las fuentes.
 6. **Las piezas:** se usan las de `marca/piezas.html` y las del home, con su misma clase. El texto corrido va en líneas de hasta 70 letras. Todavía no hay una plantilla aprobada de guía ni de comparativo: quien haga la primera página de cada tipo arma su distribución sobre el manual y queda como modelo.
 7. **Al publicarla, enlázala:** agrégala a la comparativa de su producto o a `guias/index.html`. El mapa para Google (`sitemap.xml`) se arma solo.
-8. **Si cambia una tasa,** revisa también el home y las otras páginas que repiten la tabla.
+8. **Si cambia una tasa,** se cambia en el archivo del banco (ver "Un archivo por banco") y todas las tablas se ponen al día solas. Lo que está escrito a mano (el título, la descripción, la ficha y el texto) se cambia en la página.
 
 ## La capa general
 El menú (fijo arriba al bajar), el logo con su enlace al inicio, el pie, la flecha de volver arriba y el estilo de la estrella de lo provisional viven en `general/`. Al publicar, Vercel corre `general/armar.mjs` y los pone en todas las páginas, también en las nuevas.
@@ -65,7 +65,7 @@ Claude: haz esta lista completa antes de abrir el pull request, y dile a la pers
 2. **Título (`<title>`):** lo que la gente busca va primero, y lo importante cabe en 65 letras, porque Google corta el resto. No repitas el nombre del banco: "Chase Savings", no "Chase Chase Savings".
 3. **Descripción:** entre 70 y 170 letras, con el dato principal y su número. Distinta en cada página.
 4. **La respuesta va en la primera frase.** Después, el dato con su fecha, el ejemplo y la explicación.
-5. **Si cambia una tasa,** busca el banco en todo el sitio y cámbiala en todas las tablas. El barrido compara APY, mensualidad y mínimo para abrir entre tablas, y falla si no dicen lo mismo.
+5. **Si cambia una tasa,** cámbiala en `datos/bancos/<banco>.json`: las tablas de todas las páginas salen de ahí. Después cambia lo que la repite a mano en la página de esa cuenta: el título, la descripción, la ficha y el texto. El barrido falla si la ficha o el título dicen otro valor que el archivo.
 6. **Fecha:** si cambió un dato, "Actualizado el" lleva la fecha de hoy. Si solo corregiste una coma, no la cambies: Google pide que esa fecha sea la del último cambio importante.
 7. **Fuentes:** cada número con su enlace a la página del banco o de la agencia, en `<ul class="fuentes">`.
 8. **Enlaces:** a otras páginas del sitio, con la dirección corta y sin barra al final (`/cuentas-de-ahorro/ally`). La página nueva se enlaza desde su comparativa y desde una guía que venga al caso.
@@ -112,6 +112,19 @@ Toda tabla `<table class="comparar">` con 4 filas o más recibe sola, desde la c
 - El orden en que escribes las filas es el que se ve al llegar. Lo que no tiene número ("No lo dice") va al final.
 - "Mostrar" sale de lo que dice cada fila debajo del nombre: Banco por internet, Banco con sucursales, Credit union, NCUA.
 - Una tabla que no es para comparar bancos lleva `class="comparar datos"` y se queda como está.
+- **La frase de arriba** (`<div class="tabla-top"><span>Ordenadas por APY, de mayor a menor. Revisada el ...</span>`) dice con qué dato se ordena y la fecha. Cuando la persona reordena la tabla, la frase cambia sola. El barrido falla si las filas no cumplen el orden que dice la frase.
+
+### Un archivo por banco
+Cada dato de un banco se escribe una sola vez, en `datos/bancos/<banco>.json`. Las tablas para comparar se arman desde ahí al publicar, así que una tasa nunca queda distinta entre dos páginas.
+- **En la página, una fila es una línea corta:** `<tr data-cuenta="/cuentas-de-ahorro/ally"></tr>`. La cabecera (`<thead>`) y el orden de las filas se escriben en la página, como siempre: tú decides qué columnas van y en qué orden salen los bancos.
+- **En el archivo del banco:** el nombre del banco, `¿Acepta ITIN?` (vale para todas sus cuentas) y, por cada cuenta, su dirección, `nombre`, `detalle` (lo que va debajo del nombre) y un dato por columna, con el mismo nombre que la columna: `"APY": "3.35%"`.
+- **Un dato con aviso:** `{"dice": "No lo dice", "aviso": "El banco no lo publica."}`. **Una nota en vez del dato:** `{"nota": "Sin plazo de 5 años"}`.
+- **CDs:** "Ganas con $10,000" se guarda por plazo (`"Ganas con $10,000": {"APY a 12 meses": "$460"}`) y cada tabla toma el de su primera columna.
+- **"El más alto"** se pone solo en la fila con el número más alto de la tabla. "Esta página" y el botón "Ver" también.
+- **Cambiar una tasa:** se cambia en el archivo del banco y nada más. **Banco o cuenta nueva:** se agrega al archivo (o se crea el archivo) y se pone su fila corta en las tablas donde va.
+- **Código amigo:** los datos del programa de referidos de cada banco van en su archivo, en `"codigo amigo"`.
+- Una fila escrita completa a mano sigue funcionando (así está la tabla de promociones). Si una fila corta nombra una cuenta o una columna que no está en el archivo, el sitio no se arma y el error dice cuál.
+- Para medir: `node general/datos.mjs --medir` cuenta las tablas, las filas y los datos con más de un valor.
 
 ## Ancho de la página y columna "En esta página"
 La página se abre hasta 1280 px y ahí se queda: no crece sin límite. El texto corrido no se ensancha (unas 70 letras por línea), porque más ancho cuesta leerlo.
@@ -172,6 +185,8 @@ Los números de la tabla son de ejemplo, para mostrar la forma.
 
 ## El barrido diario
 Todos los días a las 6 a.m. de Miami, y en cada pull request, GitHub revisa todas las páginas contra las reglas: título, descripción, portada propia, listas largas plegadas, "Publicado el" y "Actualizado el", datos para Google, enlaces rotos, títulos repetidos, tasas que no coinciden entre tablas, menú y pie.
+- **Las reglas de las tablas** (`general/tablas.mjs`) fallan cuando hay: un enlace a "#" o vacío; una variable de plantilla sin llenar (`{title}`, `${bono}`); un número en el texto que no cuadra con las filas ("con las 30 cuentas", "puesto 4 de 21"); una oferta con la fecha de fin pasada ("hasta el 30 de diciembre de 2026"); una tabla que no cumple el orden que dice; o un dato de un banco con dos valores. Cada mensaje dice la página, la fila y cómo arreglarlo. Una fecha que vence en los próximos 7 días sale como consejo, para cambiarla a tiempo.
+- `node general/prueba-reglas.mjs` le pone un error a la vez a una copia del sitio y comprueba que cada regla lo encuentre.
 - Hay **fallas** (dejan la revisión en rojo) y **consejos** (no detienen nada). Los consejos son para quien escribe: `node general/revisar.mjs --consejos`.
 - Lo que puede arreglar solo (portadas y fechas de publicación que falten) lo propone en un pull request llamado "Barrido".
 - Lo que no puede arreglar queda en rojo en la pestaña Actions, con la lista de páginas y la regla que falla.

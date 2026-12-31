@@ -1,0 +1,45 @@
+{
+  "banco": "Capital One",
+  "¿Acepta ITIN?": "Sí",
+  "codigo amigo": {
+    "banco": "Capital One",
+    "bono": "Oferta pública",
+    "quien invita gana": "$50 por invitado, hasta $500 al año",
+    "quien abre gana": "La misma oferta de bienvenida que Capital One tenga abierta al público",
+    "que pide": "Qué pide: abrir 360 Checking desde el enlace de quien te invita y cumplir los requisitos de esa oferta. Cómo se comparte: enlace personal, desde la sección Refer a Friend de su cuenta.",
+    "enlace": "https://www.uscreditcardguide.com/capital-one-360-checking-account/",
+    "codigos": []
+  },
+  "cuentas": {
+    "/cuentas-de-ahorro/capital-one": {
+      "nombre": "Capital One",
+      "detalle": "360 Performance Savings · Banco con sucursales · FDIC",
+      "APY": "3.35%",
+      "Cargo mensual": "$0",
+      "Para abrir": "$0",
+      "Qué te piden": "Nada",
+      "Ganas en 1 año con $10,000": "$335"
+    },
+    "/certificados-de-deposito/capital-one": {
+      "nombre": "Capital One",
+      "detalle": "360 CD · FDIC",
+      "APY a 5 años": "4.70%",
+      "Ganas con $10,000": {
+        "APY a 5 años": "$2,582",
+        "APY a 6 meses": "$164",
+        "APY a 12 meses": "$470"
+      },
+      "Mínimo para abrir": "$0",
+      "APY a 6 meses": "3.30%",
+      "APY a 12 meses": "4.70%"
+    },
+    "/cuentas-de-cheques/capital-one": {
+      "nombre": "Capital One",
+      "detalle": "360 Checking · Banco con sucursales",
+      "Cargo mensual": "$0",
+      "Cómo evitarlo": "No hace falta",
+      "Para abrir": "$0",
+      "Sobregiro": "No cobra por sobregiro"
+    }
+  }
+}

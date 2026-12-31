@@ -1,0 +1,32 @@
+{
+  "banco": "SoFi",
+  "¿Acepta ITIN?": "Sí",
+  "codigo amigo": {
+    "banco": "SoFi",
+    "bono": "$25",
+    "quien invita gana": "$75",
+    "quien abre gana": "$25",
+    "que pide": "Qué pide: abrir la cuenta y ponerle al menos $50 dentro de los 21 días siguientes a recibir el enlace. Cómo se comparte: enlace personal.",
+    "enlace": "https://financebuzz.com/best-bank-referral-programs",
+    "codigos": []
+  },
+  "cuentas": {
+    "/cuentas-de-ahorro/sofi": {
+      "nombre": "SoFi",
+      "detalle": "Checking and Savings · Banco por internet · FDIC",
+      "APY": "3.50%",
+      "Cargo mensual": "$0",
+      "Para abrir": "$0",
+      "Qué te piden": "Direct deposit, o $5,000 en depósitos cada 31 días",
+      "Ganas en 1 año con $10,000": "$350"
+    },
+    "/cuentas-de-cheques/sofi": {
+      "nombre": "SoFi",
+      "detalle": "Checking and Savings · Banco por internet",
+      "Cargo mensual": "$0",
+      "Cómo evitarlo": "No hace falta",
+      "Para abrir": "$0, según Forbes",
+      "Sobregiro": "No cobra. Cubre hasta $50 en compras con débito si recibes $1,000 al mes por direct deposit"
+    }
+  }
+}

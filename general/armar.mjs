@@ -8,10 +8,11 @@ import { existsSync, cpSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { conDatos, sinCalculadoraPegada, calculadoraLlena, programaCalculadora } from './datos.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const salida = join(raiz, 'publico');
-const fuera = new Set(['general', 'marca', 'publico', 'node_modules', 'CLAUDE.md', 'README.md', 'vercel.json']);
+const fuera = new Set(['general', 'marca', 'datos', 'publico', 'node_modules', 'CLAUDE.md', 'README.md', 'vercel.json']);
 const lee = p => readFileSync(join(raiz, p), 'utf8');
 const arriba = lee('general/arriba.html').trim();
 const abajo = lee('general/abajo.html').trim();
@@ -304,6 +305,7 @@ function acelerar(html) {
   const css = conHuella('estilos', 'css', hojas.map(lee).join('\n').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n'));
   return html.replace('<!--estilos-->', `<link rel="stylesheet" href="${css}">`)
     .replace('<script src="/general/general.js" defer>', () => `<script src="${conHuella('general', 'js', lee('general/general.js'))}" defer>`)
+    .replace('<script src="/general/calculadora.js" defer>', () => `<script src="${conHuella('calculadora', 'js', programaCalculadora())}" defer>`)
     .replace(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">/, '')
     .replace(/<link href="(https:\/\/fonts\.googleapis\.com\/[^"]+)" rel="stylesheet">/, (_, u) => `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${u}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${u}"></noscript>`)
     // al pasar por un enlace del sitio, el navegador prepara esa pagina y abre al instante
@@ -321,7 +323,7 @@ const GTM_CABEZA = `<script>${CONSENTIMIENTO}(function(w,d,s,l,i){w[l]=w[l]||[];
 const GTM_CUERPO = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
 
 // El inicio se pone al dia solo con las tablas del autor: las cinco primeras filas de cada una y el APY mas alto de cada plazo.
-const tablaDe = carpeta => (lee(`${carpeta}/index.html`).match(/<table class="comparar[\s\S]*?<\/table>/) || [''])[0];
+const tablaDe = carpeta => (conDatos(lee(`${carpeta}/index.html`), '/' + carpeta).match(/<table class="comparar[\s\S]*?<\/table>/) || [''])[0];
 const filasTabla = t => t.split('</thead>').pop().match(/<tr[\s>][\s\S]*?<\/tr>/g) || [];
 const soloTexto = s => s.replace(/<small[\s\S]*?<\/small>|<span class="senal[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').trim();
 function masAlto(t, columna) {
@@ -371,7 +373,7 @@ function lleno(html) {
 }
 
 // El inicio dice cuantas cuentas hay en cada tabla ("Compara 30 cuentas de ahorro...", "Ver los 21 CDs"): el numero sale de la tabla misma.
-const filasDe = carpeta => { const t = (lee(`${carpeta}/index.html`).match(/<table class="comparar[\s\S]*?<\/table>/) || [''])[0]; return (t.split('</thead>').pop().match(/<tr[\s>]/g) || []).length; };
+const filasDe = carpeta => { const t = (conDatos(lee(`${carpeta}/index.html`), '/' + carpeta).match(/<table class="comparar[\s\S]*?<\/table>/) || [''])[0]; return (t.split('</thead>').pop().match(/<tr[\s>]/g) || []).length; };
 function cuentas(html) {
   const a = filasDe('cuentas-de-ahorro'), c = filasDe('certificados-de-deposito'), q = filasDe('cuentas-de-cheques');
   const pon = (patron, n) => { if (n) html = html.replace(patron, (_, antes, despues) => `${antes || ''}${n}${despues}`); };
@@ -409,6 +411,11 @@ function pagados(html) {
 
 function vestir(html, nombre) {
   if (!/<body[^>]*>/.test(html) || !html.includes('</head>') || !html.includes('</body>')) throw new Error(`${nombre}: le falta <body>, </head> o </body>`);
+  // las filas de las tablas para comparar salen de datos/bancos/ (general/datos.mjs)
+  html = conDatos(html, dir(nombre));
+  // la calculadora de los articulos es un solo archivo (general/calculadora.js): la copia que traiga la pagina sale, y el resultado va ya escrito
+  const sinCopia = sinCalculadoraPegada(html), calculadora = /[\\/]/.test(nombre) && !/^autores[\\/]/.test(nombre) && !/<script>/.test(sinCopia);
+  if (calculadora) html = calculadoraLlena(sinCopia);
   // quita lo que traiga la pagina
   html = html
     .replace(/<svg[^>]*>\s*<symbol id="a1"[\s\S]*?<\/symbol>\s*<\/svg>/, '')
@@ -454,7 +461,7 @@ function vestir(html, nombre) {
   html = pie.test(html) ? html.replace(pie, () => abajo) : html.replace('</body>', () => abajo + '\n</body>');
   html = html.replace(/<body[^>]*>/, b => b + GTM_CUERPO + arriba);
   const piezas = html.includes('/estilos/piezas.css') ? '' : '<link rel="stylesheet" href="/estilos/piezas.css">';
-  return acelerar(html.replace('</head>', () => piezas + '<link rel="stylesheet" href="/general/general.css"><script src="/general/general.js" defer></script>' + GTM_CABEZA + '</head>'));
+  return acelerar(html.replace('</head>', () => piezas + '<link rel="stylesheet" href="/general/general.css">' + (calculadora ? '<script src="/general/calculadora.js" defer></script>' : '') + '<script src="/general/general.js" defer></script>' + GTM_CABEZA + '</head>'));
 }
 
 rmSync(salida, { recursive: true, force: true });

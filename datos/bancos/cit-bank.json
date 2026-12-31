@@ -1,0 +1,23 @@
+{
+  "banco": "CIT Bank",
+  "¿Acepta ITIN?": "Sí",
+  "cuentas": {
+    "/cuentas-de-ahorro/cit-bank": {
+      "nombre": "CIT Bank",
+      "detalle": "Platinum Savings · Banco por internet · FDIC",
+      "APY": "3.75%",
+      "Cargo mensual": "$0",
+      "Para abrir": "$100",
+      "Qué te piden": "$400 o más de saldo",
+      "Ganas en 1 año con $10,000": "$375"
+    },
+    "/cuentas-de-cheques/cit-bank": {
+      "nombre": "CIT Bank",
+      "detalle": "eChecking · Banco por internet",
+      "Cargo mensual": "$0",
+      "Cómo evitarlo": "No hace falta",
+      "Para abrir": "$100",
+      "Sobregiro": "No cobra por sobregiro"
+    }
+  }
+}

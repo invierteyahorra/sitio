@@ -1,0 +1,35 @@
+{
+  "banco": "Upgrade",
+  "¿Acepta ITIN?": {
+    "dice": "No lo dice",
+    "aviso": "El banco no publica este dato en su página. No quiere decir que no lo acepte: pregunta al banco antes de abrir."
+  },
+  "codigo amigo": {
+    "banco": "Upgrade",
+    "bono": "$200",
+    "quien invita gana": "$50",
+    "quien abre gana": "$200",
+    "que pide": "Qué pide: abrir Rewards Checking con el enlace y recibir $1,000 o más por direct deposit en los primeros 45 días. Cómo se comparte: enlace personal, desde la app.",
+    "enlace": "https://www.upgrade.com/help/refer-a-friend-bonuses/refer-a-friend/when-will-i-see-my-refer-a-friend-bonus-in-my-account",
+    "codigos": []
+  },
+  "cuentas": {
+    "/cuentas-de-ahorro/upgrade": {
+      "nombre": "Upgrade",
+      "detalle": "Premier Savings · Banco por internet · FDIC",
+      "APY": "3.55%",
+      "Cargo mensual": "$0",
+      "Para abrir": "No lo dice",
+      "Qué te piden": "$1,000 o más de saldo",
+      "Ganas en 1 año con $10,000": "$355"
+    },
+    "/cuentas-de-cheques/upgrade": {
+      "nombre": "Upgrade",
+      "detalle": "Rewards Checking Preferred · Empresa de tecnología financiera",
+      "Cargo mensual": "$0",
+      "Cómo evitarlo": "No hace falta",
+      "Para abrir": "No lo dice",
+      "Sobregiro": "No cobra por sobregiro"
+    }
+  }
+}
