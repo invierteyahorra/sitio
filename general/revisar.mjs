@@ -74,6 +74,8 @@ const reglas = [
   [() => true, p => !vencidas(p).length, p => `anuncia una fecha que ya pasó: ${vencidas(p).join('; ')}. Quita la oferta o pon la fecha nueva`],
   [() => true, p => !desorden(p).length, p => desorden(p).join('; ')],
   [() => true, p => !otroValor(p).length, p => `el mismo dato tiene dos valores: ${otroValor(p).join('; ')}`],
+  // el <title> no repite una palabra seguida ("Bank Bank"): es lo que Google muestra
+  [() => true, p => !/(?:^|\s)(\S{2,}) \1(?=[\s:,.]|$)/i.test(titulo(p.html)), p => `el <title> repite una palabra seguida: "${titulo(p.html)}". Quita la repetida (el nombre del banco va una sola vez)`],
 ];
 
 // Consejos para quien escribe. No detienen nada: salen en el pull request para mejorar la pagina antes de unirla.
